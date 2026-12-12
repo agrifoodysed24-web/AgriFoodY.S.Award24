@@ -1,0 +1,6 @@
+# AgriFoodY.S.Award24
+
+育秀杯 24 屆食農教材。
+
+- **[▶ 線上玩「麥鬧啊！拯救麥田大作戰」](https://agrifoodysed24-web.github.io/AgriFoodY.S.Award24/%E8%82%B2%E7%A7%80%E6%9D%AF24%E5%B1%86%E9%A3%9F%E8%BE%B2%E6%95%99%E6%9D%90-%E8%B3%A3%E9%AC%A7%E5%95%8A%E6%8B%AF%E6%95%91%E9%BA%A5%E7%94%B0%E5%A4%A7%E4%BD%9C%E6%88%B0%E6%95%99%E6%9D%90%E9%81%8A%E6%88%B2app/%E9%81%8A%E6%88%B2demo/%E9%81%8A%E6%88%B2%E7%A8%8B%E5%BC%8F%E6%AA%94%E6%A1%88/)**
+- 檔案都在 [`育秀杯24屆食農教材-賣鬧啊拯救麥田大作戰教材遊戲app`](%E8%82%B2%E7%A7%80%E6%9D%AF24%E5%B1%86%E9%A3%9F%E8%BE%B2%E6%95%99%E6%9D%90-%E8%B3%A3%E9%AC%A7%E5%95%8A%E6%8B%AF%E6%95%91%E9%BA%A5%E7%94%B0%E5%A4%A7%E4%BD%9C%E6%88%B0%E6%95%99%E6%9D%90%E9%81%8A%E6%88%B2app/) 資料夾
