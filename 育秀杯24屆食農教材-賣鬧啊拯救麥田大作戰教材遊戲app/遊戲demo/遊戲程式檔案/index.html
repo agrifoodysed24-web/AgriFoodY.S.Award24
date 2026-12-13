@@ -707,7 +707,8 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 .dpager{position:absolute;left:0;right:0;top:322px!important;color:#5c3d2e;font-weight:700}
 .dpager button{background:#fff0cc;border:2px solid #fff;border-radius:8px;color:#6b4423}
 #dexLock{background:#8c6a4a!important;border:3px solid #fff;border-radius:10px!important}
-#dexLock img{filter:brightness(0) invert(1)}
+#dexLock img[src*="icon_lock"]{filter:brightness(0) invert(1)}/* 只有鎖頭變白，做出來的麥食保持原色 */
+#dexLock img:not([src*="icon_lock"]){width:48px;height:48px;object-fit:contain}
 #dexHint{color:#4a3020!important;top:290px!important;font-weight:700}
 .dtab{left:772px!important;width:58px!important;height:46px!important;border:none!important;border-radius:0 !important;background:#e8553e!important;color:#fff!important;font-size:14px!important;font-weight:700;box-shadow:2px 3px 4px rgba(90,30,10,.25)!important;clip-path:polygon(0 0,100% 0,82% 50%,100% 100%,0 100%);padding-right:10px;z-index:1}
 .dtab[data-tab=L]{top:85px!important}.dtab[data-tab=M]{top:160px!important}.dtab[data-tab=H]{top:235px!important}
