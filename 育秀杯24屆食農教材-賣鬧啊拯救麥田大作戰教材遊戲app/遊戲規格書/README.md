@@ -3,7 +3,7 @@
 「麥鬧啊！拯救麥田大作戰」的遊戲規格，內容對應目前的網頁版（2026-12-13）。
 
 - **`遊戲規格書.pdf`**：給評審與老師看的版本，有專案概要、故事與角色、遊戲流程、畫面一覽，以及每個功能的詳細規格。
-- `specs/`：用 [OpenSpec](https://github.com/Fission-AI/openspec) 寫的原始規格，共 11 份、72 條需求，PDF 第 5 章就是由這裡產生的。
+- `specs/`：用 [OpenSpec](https://github.com/Fission-AI/openspec) 寫的原始規格，共 11 份、73 條需求，PDF 第 5 章就是由這裡產生的。
   - `story-popup-book` 開場與立體書對話、`world-map` 關卡地圖
   - `level1-farming` 第一關農事、`level1-crisis-battle` 危機 PK、`level1-crisis-match` 危機消消樂
   - `level2-flour-factory` 第二關麵粉工廠、`level3-food-lab` 第三關麥食實驗所

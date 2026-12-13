@@ -645,6 +645,21 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 @keyframes stampIn{0%{transform:scale(3) rotate(-30deg);opacity:0}100%{transform:scale(1) rotate(-12deg);opacity:1}}
 #mapStamps{position:absolute;right:14px;top:12px;z-index:6;display:flex;gap:6px;align-items:center;background:rgba(255,253,247,.92);border:2px solid var(--ink);border-radius:18px;padding:5px 10px;box-shadow:3px 3px 0 var(--ink);font-weight:900;font-size:13px;color:var(--ink)}
 #mapStamps i{font-style:normal;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:3px dashed #bbb;color:#bbb;font-size:14px}
+/* ===== 市集集章確認（工作人員用） ===== */
+#mktBtn{position:absolute;right:14px;top:66px;z-index:6;background:#fff4dc;border:2px solid var(--ink);border-radius:18px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);font-weight:900;font-size:16px;color:var(--ink)}
+#mktBtn .newDot{position:absolute;right:-6px;top:-6px;width:14px;height:14px;border-radius:50%;background:#e04848;display:none}#mktBtn.due .newDot{display:block}
+#mktOv .panel{position:absolute;left:118px;top:18px;width:720px;height:404px;border-radius:18px;padding:18px 26px;box-sizing:border-box;background:#fff7e6!important;border:3px solid #b5655a!important;box-shadow:0 8px 0 rgba(120,60,40,.25)}
+#mkClose{position:absolute;right:14px;top:12px;width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:20px;font-weight:900;color:var(--ink)}
+.mkTitle{font-size:26px;font-weight:900;color:var(--ink);text-align:center}.mkSub{font-size:14px;color:#7a5a46;text-align:center;margin:2px 0 10px}
+.mkRow{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #e3cdb6;border-radius:12px;padding:6px 12px;margin-bottom:7px;height:46px;box-sizing:border-box}
+.mkRow em{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;font-weight:900;display:grid;place-items:center}
+.mkRow b{flex:1;font-size:17px;color:var(--ink)}.mkRow small{font-size:13px;color:#7a5a46;font-weight:700;margin-left:6px}
+.mkSt{font-size:14px;font-weight:900;min-width:92px;text-align:center}.mkSt.no{color:#aaa}.mkSt.ok{color:#2e8b57}
+.mkRow button{height:34px;padding:0 12px;border-radius:17px;border:2px solid var(--ink);background:#ffd76a;font-weight:900;font-size:14px;color:var(--ink)}
+.mkRow button:disabled{opacity:.35}.mkDone{min-width:118px;text-align:center;font-weight:900;font-size:14px;color:#e04848;border:2px solid #e04848;border-radius:8px;padding:2px 6px;transform:rotate(-4deg);background:#fff}
+#mkPin{display:none;align-items:center;justify-content:center;gap:8px;margin-top:4px;font-weight:900;color:var(--ink)}#mkPin.on{display:flex}
+#mkPin input{width:96px;height:36px;font-size:22px;text-align:center;border:2px solid var(--ink);border-radius:8px;letter-spacing:6px}
+#mkPin .btn{position:static;height:38px;padding:0 16px;font-size:16px}
 #mapStamps i.on{border:3px solid #e04848;color:#e04848;background:#fff;transform:rotate(-10deg)}
 #caringOv .panel{position:absolute;left:178px;top:28px;width:600px;height:384px;border-radius:24px;padding:22px 30px;text-align:center;color:var(--ink);background:repeating-linear-gradient(115deg,#fdeecb 0 70px,#fff6dc 70px 120px);border:1.5px solid #b5655a;box-shadow:10px 10px 0 var(--uiR,#b5655a)}
 #caringOv h2{margin:0 0 6px;font-size:30px;color:#b5655a}
@@ -958,6 +973,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
   <img class="a" src="assets/map/map_bg.jpg" alt="" draggable="false" style="inset:0;width:956px;height:440px">
   <svg class="a" style="inset:0;pointer-events:none" width="956" height="440" viewBox="0 0 956 440"><path id="road" d="M205 205 C185 275 200 360 270 396 C330 426 420 420 470 412 C560 400 640 432 700 414 C790 388 832 322 805 266 C792 240 778 226 760 214" fill="none" stroke="#c84a24" stroke-width="13" stroke-linecap="round" stroke-dasharray="26 22"/><path d="M600 84 C540 28 440 20 372 64" fill="none" stroke="#c84a24" stroke-width="13" stroke-linecap="round" stroke-dasharray="26 22"/></svg>
   <button class="ib" style="left:94px;top:48px;z-index:6" data-act="home" aria-label="返回主頁"><img class="ico" src="assets/ui/icon_home.svg" alt="" draggable="false">返回主頁</button>
+  <button id="mktBtn" data-act="mkt" aria-label="市集集章確認">集章確認<b class="newDot"></b></button>
   <button id="mapStamps" data-act="stamps" aria-label="字章">字章<i data-s="farm">勤慎</i><i data-s="factory">誠</i><i data-s="lab">樸</i></button>
   <div id="mapNodes"></div>
   <div id="truck"><img src="assets/map/truck_art.png" alt="" draggable="false"></div>
@@ -1091,6 +1107,13 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
   <div id="qzZoom"></div>
 </section>
 <div class="ov" id="stampOv"><div class="big" id="stampZ"></div><div class="stCap" id="stampCap"></div></div>
+<div class="ov" id="mktOv"><div class="panel">
+  <div class="mkTitle">市集集章確認</div>
+  <div class="mkSub">每完成一關，把這個畫面給工作人員看，蓋章後由工作人員按確認</div>
+  <div id="mkRows"></div>
+  <div id="mkPin"><span id="mkPinT">工作人員密碼</span><input id="mkPinIn" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><button class="btn" data-act="mkOk">確認</button><button class="btn gray" data-act="mkCancel">取消</button></div>
+  <button id="mkClose" data-act="closeMkt" aria-label="關閉">✕</button>
+</div></div>
 <div class="ov" id="caringOv"><div class="panel">
   <h2>關懷社會</h2>
   <div class="row"><b>勤慎</b><b>誠</b><b>樸</b></div>
@@ -1418,7 +1441,7 @@ $('#mapNodes').addEventListener('click',e=>{
   const go=()=>{if(i===0)startLevel();else if(i===1)startFactory();else startLab()};
   if(i!==save.truck)drive(i,()=>setTimeout(go,250));else go();
 });
-function openMap(just){show('map');if(!stops.length)buildStops();renderMap(just)}
+function openMap(just){show('map');if(!stops.length)buildStops();renderMap(just);$('#mktBtn').classList.toggle('due',mktDue())}
 
 
 /* ===== 統一的動效模板：依按鈕大小調整旋轉與壓扁幅度、數字變動彈一下、子元素重疊錯開進場 ===== */
@@ -2096,6 +2119,19 @@ const STAMP={farm:{z:'勤慎',n:'第一關',m:'勤：四季不間斷照顧麥田
 const QLIM={q:150,o:50,n:6};
 const qEsc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const stamps=()=>(save.stamps=save.stamps||{});
+/* 市集集章確認：工作人員輸入密碼後標記「已蓋章」，避免同一關重複蓋章；三關都蓋完可確認兌換折價券 */
+const STAFF_PIN='2026';   // 工作人員密碼，活動前可改成自己的四位數
+const MK=[{k:'farm',n:2,t:'四季麥田',sub:'第一關'},{k:'factory',n:3,t:'麵粉工廠',sub:'第二關＋找標章商品'},{k:'lab',n:4,t:'麥食實驗所',sub:'第三關＋麵食試吃'}];
+const mkt=()=>(save.market=save.market||{});
+let mkPending=null;
+const hm=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+function renderMkt(){const M=mkt(),all=MK.every(r=>M[r.k]);
+  const row=(n,t,sub,done,stampT,act,label)=>`<div class="mkRow"><em>${n}</em><b>${t}<small>${sub}</small></b><span class="mkSt ${done?'ok':'no'}">${done?'✓ 已完成':'尚未完成'}</span>${stampT?`<span class="mkDone">${label} ${hm(stampT)}</span>`:`<button data-act="mkStamp" data-k="${act}" ${done?'':'disabled'}>工作人員${act==='redeem'?'確認兌換':'蓋章'}</button>`}</div>`;
+  $('#mkRows').innerHTML=MK.map((r,i)=>row(r.n,r.t,r.sub,nodeDone(i),M[r.k],r.k,'已蓋章')).join('')+row(6,'兌換小農折價券','三關都蓋章後到服務台',all,M.redeem,'redeem','已兌換');
+  $('#mkPin').classList.toggle('on',!!mkPending);if(mkPending){$('#mkPinT').textContent=`工作人員密碼（${mkPending==='redeem'?'兌換':MK.find(r=>r.k===mkPending).t}）`;$('#mkPinIn').value='';setTimeout(()=>$('#mkPinIn').focus(),50)}}
+function mktDue(){const M=mkt();return MK.some((r,i)=>nodeDone(i)&&!M[r.k])}
+function mkConfirm(){if(!mkPending)return;if($('#mkPinIn').value!==STAFF_PIN){toast('密碼不對，請工作人員再輸入一次',1600);beep(180,.12);$('#mkPinIn').value='';return}
+  mkt()[mkPending]=Date.now();store();beep(660,.08);setTimeout(()=>beep(990,.12),100);toast(mkPending==='redeem'?'已兌換折價券':'已蓋章 ✓',1200);mkPending=null;renderMkt();$('#mktBtn').classList.toggle('due',mktDue())}
 function quizList(lv){
   const Q=window.QUIZ;if(!Q){console.warn('[問答] 讀不到 quiz.js，略過問答');return[]}
   const arr=Array.isArray(Q[lv])?Q[lv]:[],out=[];
@@ -2381,6 +2417,7 @@ const ACT={
  dexPrev(){const n=FOODS.filter(f=>f.t===LB.dexTab).length;LB.dexIdx=(LB.dexIdx+n-1)%n;renderDex()},dexNext(){const n=FOODS.filter(f=>f.t===LB.dexTab).length;LB.dexIdx=(LB.dexIdx+1)%n;renderDex()},dexSel(){bump($('#dexLock'))},unlockOk(){closeUnlock()},
  resMap(){ov('resOv',false);if(LB&&LB.toMap){LB.toMap=false;goMap('麥食實驗所完成！圖鑑可以繼續收集');return}const f=G&&G.first;G=null;goMap(f)},
  caringClose(){ov('caringOv',false)},
+ mkt(){mkPending=null;renderMkt();ov('mktOv',true)},closeMkt(){mkPending=null;ov('mktOv',false);$('#mktBtn').classList.toggle('due',mktDue())},mkStamp(e){},mkOk(){mkConfirm()},mkCancel(){mkPending=null;renderMkt()},
  stamps(){if(allStamps())ov('caringOv',true);else{const st=stamps(),miss=['farm','factory','lab'].filter(k=>!st[k]).map(k=>`${STAMP[k].n}「${STAMP[k].z}」`);toast(`還差 ${miss.join('、')} 章，答完關卡問答就能拿到！`,2600)}},
  pbPrev(){if(PB&&!PB.busy&&PB.i>0)pbGo(PB.i-1)},pbNext(){pbNext()},pbSkip(){pbEnd()}
 };
@@ -2388,6 +2425,8 @@ const ACT={
 (function(){const w=$('#tPart');if(!w)return;let h='';for(let i=0;i<26;i++){const husk=i%6===0,d=(10+Math.random()*12).toFixed(1);h+=`<span class="pt${husk?' husk':''}" style="--d:${d}s;--dl:-${(Math.random()*d).toFixed(1)}s;--y:${(40+Math.random()*380).toFixed(0)}px;--z:${(3+Math.random()*6).toFixed(1)}px;--o:${(.45+Math.random()*.5).toFixed(2)}"><i></i></span>`}w.innerHTML=h})();
 window.__lab={get G(){return G},showRes,runQuiz,giveStamp,quizList,get QZ(){return QZ},get FOODS(){return FOODS},popBook,savePoint,get slots(){return slots},get LB(){return LB},renderLab,startLab,ACT,ING_ORDER,get save(){return save}}; // 測試用
 stage.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=ACT[b.dataset.act];if(a){beep(560,.05);buzz(12);a()}});
+$('#mkRows').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b||b.disabled)return;mkPending=b.dataset.k;renderMkt()});
+$('#mkPinIn').addEventListener('keydown',e=>{if(e.key==='Enter')mkConfirm()});
 // 左右滑動切換角色
 let sx=null;$('#select').addEventListener('pointerdown',e=>{if(e.target.closest('.info,button'))return;sx=e.clientX});
 $('#select').addEventListener('pointerup',e=>{if(sx==null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>40){d<0?ACT.nextC():ACT.prevC()}});
