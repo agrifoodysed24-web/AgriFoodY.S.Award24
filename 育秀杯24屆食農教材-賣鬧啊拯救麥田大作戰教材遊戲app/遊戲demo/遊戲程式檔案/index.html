@@ -1141,7 +1141,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 <!-- 地圖 -->
 <section class="scr" id="map">
   <img class="a" src="assets/map/map_bg.jpg" alt="" draggable="false" style="inset:0;width:956px;height:440px">
-  <svg class="a" style="inset:0;pointer-events:none" width="956" height="440" viewBox="0 0 956 440"><path id="road" d="M372 124 C415 80 470 58 530 60 C570 62 600 85 625 100 L760 222 C785 238 798 255 805 285 C815 330 780 395 700 412 C620 425 560 410 480 410" fill="none" stroke="none"/><defs><clipPath id="truckGap"><rect x="522" y="40" width="88" height="70"/></clipPath></defs><image href="assets/map/road_d.png" x="0" y="0" width="956" height="440"/><path clip-path="url(#truckGap)" d="M530 57 C565 58 590 76 612 98" fill="none" stroke="#c84a24" stroke-width="13" stroke-linecap="round" stroke-dasharray="24 16"/></svg>
+  <svg class="a" style="inset:0;pointer-events:none" width="956" height="440" viewBox="0 0 956 440"><path id="road" d="M222 232 C212 300 230 370 300 400 C340 416 370 412 392 408 C450 400 520 395 570 400 C600 412 640 422 700 412 C780 395 815 330 805 285 C798 255 785 238 760 222" fill="none" stroke="none"/><image href="assets/map/road_d.png" x="0" y="0" width="956" height="440"/><path d="M386 112 C412 84 450 64 500 58 C548 54 590 70 610 104" fill="none" stroke="#c84a24" stroke-width="15" stroke-dasharray="26 18"/></svg>
   <button class="ib" style="left:94px;top:48px;z-index:6" data-act="home" aria-label="返回主頁"><img class="ico" src="assets/ui/icon_home.svg" alt="" draggable="false">返回主頁</button>
   <button id="mktBtn" data-act="mkt" aria-label="市集集章確認">集章確認<b class="newDot"></b></button>
   <button id="mapStamps" data-act="stamps" aria-label="字章">字章<i data-s="farm">勤慎</i><i data-s="factory">誠</i><i data-s="lab">樸</i></button>
@@ -1585,7 +1585,7 @@ $('#scene').onclick=()=>{const t=scenes[opIdx].t;clearTimeout(opTimer);if($('#ca
 const nodes=[{x:206,y:38,w:180,h:168,img:'field',lab:[207,170,105],st:[0,1,2],n:'小麥田',full:'阿麥伯的田'},{x:611,y:75,w:190,h:137,img:'factory',lab:[603,175,117],st:[3,4,5],n:'加工廠',full:'阿勇伯的工廠'},{x:345,y:179,w:217,h:183,img:'lab',lab:[408,344,140],st:[6,7,8],n:'麥食實驗所',full:'麥食實驗所'}];
 const MSTAR=[[190,190,33],[224,205,33],[257,220,33],[594,204,33],[628,220,33],[661,235,33],[425,394,34],[462,391,33],[498,388,34]];
 const roadEl=$('#road');let stops=[],driving=false;
-function buildStops(){const L=roadEl.getTotalLength();const pts=[[578,68],[625,100],[480,410]];stops=pts.map(([x,y])=>{let b=0,bd=1e9;for(let l=0;l<=L;l+=2){const p=roadEl.getPointAtLength(l),d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;b=l}}return b})}
+function buildStops(){const L=roadEl.getTotalLength();const pts=[[222,236],[762,224],[480,402]];stops=pts.map(([x,y])=>{let b=0,bd=1e9;for(let l=0;l<=L;l+=2){const p=roadEl.getPointAtLength(l),d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;b=l}}return b})}
 const unlocked=i=>i===0||(i===1&&save.cleared)||(i===2&&!!(save.factory&&save.factory.cleared));
 const nodeStars=i=>i===0?save.stars:i===1&&save.factory?save.factory.stars:i===2&&save.lab?save.lab.stars:0;
 const nodeDone=i=>i===0?save.cleared:i===1?!!(save.factory&&save.factory.cleared):!!(save.lab&&save.lab.cleared);
