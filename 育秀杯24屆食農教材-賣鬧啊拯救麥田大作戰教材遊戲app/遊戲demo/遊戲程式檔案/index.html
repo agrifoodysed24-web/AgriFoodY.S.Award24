@@ -1499,7 +1499,12 @@ function startSynthBgm(){
 // 第一次點畫面就開始放音樂（瀏覽器規定要互動後才能出聲）
 document.addEventListener('pointerdown',()=>startBgm(),{once:true,capture:true});
 function setBgmVol(){if(bgmGain)bgmGain.gain.value=opt.mute?0:opt.bgm;const a=bgmCur&&BGMT[bgmCur];if(a){clearInterval(a._f);a.volume=bgmVol()}}
-const buzz=ms=>{if(navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}};
+// 震動反饋：Android 用 navigator.vibrate；iPhone（iOS 18 以上 Safari）用開關元件觸發觸覺回饋
+const HAPI=(()=>{try{const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');l.appendChild(i);l.style.cssText='position:fixed;left:-99px;top:-99px;width:1px;height:1px;opacity:0;pointer-events:none';document.body.appendChild(l);return l}catch(e){return null}})();
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const buzz=ms=>{if(opt&&opt.mute)return;
+  if(navigator.vibrate){try{navigator.vibrate(ms)}catch(e){}return}
+  if(IOS&&HAPI){const n=Array.isArray(ms)?Math.ceil(ms.length/2):1;for(let k=0;k<n;k++)setTimeout(()=>{try{HAPI.click()}catch(e){}},k*90)}};
 function toast(t,ms=1800){const d=document.createElement('div');d.className='toast';d.textContent=t;stage.appendChild(d);setTimeout(()=>d.remove(),ms)}
 
 /* ===== 設定畫面 ===== */
@@ -1933,7 +1938,7 @@ function crisisWon(r){
   const row=$('#clrRow');row.className='clrRow';
   if(S.crisis.kind==='battle')row.innerHTML=BATTLES[key].helpers.map(k=>pic(k)).join('');
   else{row.className='clrRow tiles';row.innerHTML=MATCHES[key].types.map(t=>`<img src="${IMG[t.img]}" alt="">`).join('')}
-  $('#clrGo').textContent=NEXT[G.season];show('clear');[659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.15,'triangle'),i*120));
+  $('#clrGo').textContent=NEXT[G.season];show('clear');buzz([30,50,30]);[659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.15,'triangle'),i*120));
   $('#clrGo').onclick=()=>{beep(620,.08);
     if(S.post){G.plots.forEach(p=>p.s=S.postStart??S.start);$('#field').className='';show('game');renderField();startTasks(S.post,finishSeason)}else finishSeason()};
 }
@@ -2030,7 +2035,7 @@ async function attack(){
   if(BT.foes[BT.tgt].hp<=0){nextAlive();renderBattle()}
   for(const f of BT.foes){if(f.hp<=0)continue;if(f.stun){f.stun=false;floatTxt('暈眩中',f.x+10,f.y-10,'#7a5fd0');continue}
     const fe=$(`[data-f="${BT.foes.indexOf(f)}"] .fi`);if(fe)fe.animate([{transform:'none'},{transform:'translateX(16px) scale(1.12,.86)',offset:.3,easing:'ease-out'},{transform:'translate(-110px,-46px) scale(.9,1.12)',offset:.58,easing:'ease-in'},{transform:'translate(-150px,0) scale(1.14,.86)',offset:.72},{transform:'translateX(-30px) scale(.97,1.03)',offset:.88},{transform:'none'}],{duration:520});await wait(330);{const dm=Math.round(f.atk*BT.def);BT.hp=Math.max(0,BT.hp-dm);floatTxt('-'+dm,210,150,BT.def>1?'#e04848':BT.def<1?'#3a8a3a':null)}hero.classList.remove('hurt');void hero.offsetWidth;hero.classList.add('hurt');floatTxt('-'+f.atk,260,150);beep(150,.12,'sawtooth');buzz(40);$('#pkMsg').textContent=`${f.n}攻擊！`;renderBattle();await wait(420)}
-  if(BT.hp<=0){$('#pkMsg').textContent='撐不住了…再試一次！';beep(200,.4,'sawtooth',-120);await wait(1200);openSelect(BT.key);toast('換個幫手或抓準時機再挑戰！',2200);return}
+  if(BT.hp<=0){buzz([80,40,80]);$('#pkMsg').textContent='撐不住了…再試一次！';beep(200,.4,'sawtooth',-120);await wait(1200);openSelect(BT.key);toast('換個幫手或抓準時機再挑戰！',2200);return}
   BT.turn++;buildZones(BT.turn);BT.busy=false;BT.t0=performance.now();$('#pkMsg').textContent=BT.turn>=2?'色塊會亂跑了！看準綠色再點':'換你了！點畫面讓圓圈停下';
 }
 
@@ -2077,7 +2082,7 @@ async function trySwap(a,b){
       starTo(host,x,y,bx+(Math.random()*60-30),by+(Math.random()*40-20),120+n*45,()=>{M.shown=Math.max(0,M.shown-1);renderMInfo();beep(900+Math.random()*500,.04,'triangle');
         $('#boss').animate([{transform:'translateX(-6px) scale(1.06,.94)',filter:'brightness(1.6)'},{transform:'translateX(5px)'},{transform:'none',filter:'none'}],{duration:180})});n++;
       M.grid[r][c]=null});
-    M.left-=s.size;renderMInfo();
+    buzz(combo>1?[25,30,25]:20);M.left-=s.size;renderMInfo();
     if(combo>1){const cb=document.createElement('div');cb.className='combo';cb.textContent=`COMBO ×${combo}`;host.appendChild(cb);cb.animate([{transform:'translateX(-50%) scale(.2) rotate(-12deg)',opacity:0},{transform:'translateX(-50%) scale(1.3) rotate(4deg)',opacity:1,offset:.35},{transform:'translateX(-50%) scale(1) rotate(-2deg)',offset:.55},{transform:'translateX(-50%) translateY(-30px) scale(1)',opacity:0}],{duration:900,easing:'ease-out'}).onfinish=()=>cb.remove();
       $('#board').animate([{transform:'translate(4px,-3px)'},{transform:'translate(-4px,3px)'},{transform:'translate(2px,0)'},{transform:'none'}],{duration:220});await wait(70)}beep(600+combo*120,.12,'triangle',200);buzz(20);
     $('#boss').animate([{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],{duration:260});
@@ -2633,7 +2638,9 @@ const ACT={
 
 (function(){const w=$('#tPart');if(!w)return;let h='';for(let i=0;i<26;i++){const husk=i%6===0,d=(10+Math.random()*12).toFixed(1);h+=`<span class="pt${husk?' husk':''}" style="--d:${d}s;--dl:-${(Math.random()*d).toFixed(1)}s;--y:${(40+Math.random()*380).toFixed(0)}px;--z:${(3+Math.random()*6).toFixed(1)}px;--o:${(.45+Math.random()*.5).toFixed(2)}"><i></i></span>`}w.innerHTML=h})();
 window.__lab={get G(){return G},showRes,runQuiz,giveStamp,quizList,get QZ(){return QZ},get FOODS(){return FOODS},popBook,savePoint,get slots(){return slots},get LB(){return LB},renderLab,startLab,ACT,ING_ORDER,get save(){return save}}; // 測試用
-stage.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=ACT[b.dataset.act];if(a){beep(560,.05);buzz(12);a()}});
+stage.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=ACT[b.dataset.act];if(a){beep(560,.05);a()}});
+// 所有按鈕按下時輕震一下
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('button,.slot,.mn,.tool,[data-act]'))buzz(12)},{passive:true});
 $('#mkRows').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b||b.disabled)return;mkPending=b.dataset.k;renderMkt()});
 $('#mkPinIn').addEventListener('keydown',e=>{if(e.key==='Enter')mkConfirm()});
 // 左右滑動切換角色
