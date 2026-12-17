@@ -2640,7 +2640,8 @@ const ACT={
 window.__lab={get G(){return G},showRes,runQuiz,giveStamp,quizList,get QZ(){return QZ},get FOODS(){return FOODS},popBook,savePoint,get slots(){return slots},get LB(){return LB},renderLab,startLab,ACT,ING_ORDER,get save(){return save}}; // 測試用
 stage.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=ACT[b.dataset.act];if(a){beep(560,.05);a()}});
 // 所有按鈕按下時輕震一下
-stage.addEventListener('pointerdown',e=>{if(e.target.closest('button,.slot,.mn,.tool,[data-act]'))buzz(12)},{passive:true});
+// iPhone 的觸覺回饋只在「點擊」事件裡有效，所以按鈕震動改在 click 觸發（Android 也一樣有效）
+document.addEventListener('click',e=>{if(e.target.closest('button,.slot,.mn,.tool,[data-act]'))buzz(12)},true);
 $('#mkRows').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b||b.disabled)return;mkPending=b.dataset.k;renderMkt()});
 $('#mkPinIn').addEventListener('keydown',e=>{if(e.key==='Enter')mkConfirm()});
 // 左右滑動切換角色
