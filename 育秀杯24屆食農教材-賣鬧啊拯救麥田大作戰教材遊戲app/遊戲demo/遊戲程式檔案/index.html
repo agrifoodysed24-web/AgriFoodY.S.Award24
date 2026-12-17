@@ -1841,7 +1841,7 @@ function beginSeason(){
 function drawDial(){
   // 四季輪盤：使用者設計圖（assets/season/dial_*.png，左下角為圓心），箭頭依剩餘時間轉動
   const S=SEASONS[G.season];const k=G.limit?1-G.t/G.limit:0,ang=(-80+70*k)*Math.PI/180;
-  const col=S.k==='winter'?'#000':'#8e6a40',inward=S.k==='winter';
+  const col='#8e6a40',inward=false;  // 四季箭頭都是咖啡色、往外指（使用者設計）
   const r0=inward?150:92,r1=inward?100:140;  // 箭頭從 r0 指向 r1
   const ux=Math.cos(ang),uy=Math.sin(ang),px=-uy,py=ux,cy=200;
   const P=(r,o)=>[(ux*r+px*o).toFixed(1),(cy+uy*r+py*o).toFixed(1)].join(' ');
