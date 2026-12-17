@@ -1096,10 +1096,12 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 #match .board{left:455px!important;top:50px!important;width:363px!important;height:365px!important;background:#ecd097!important;border:4px solid #5d3d2e!important;border-radius:22px!important;box-shadow:none!important;box-sizing:border-box}
 
 /* ===== Frame_47 地圖 ===== */
-#mapNodes .mn[data-node="2"] img{transform:scaleX(-1)}
-#mapNodes .mlab[src*=label_lab]{transform:rotate(-16deg)}
-#truck{width:104px!important;height:82px!important;margin:-42px 0 0 -52px!important}
-.mst{position:absolute;width:44px;height:44px;margin:-5px 0 0 -5px;z-index:3;pointer-events:none;overflow:visible;filter:drop-shadow(0 2px 2px rgba(60,80,30,.3))}
+#mapNodes .mn[data-node="2"] img{transform:rotate(16deg) scaleX(-1)}
+#mapNodes .mlab[src*=label_lab]{transform:rotate(-24deg)}
+#map>.ib,#mktBtn,#mapStamps{display:none!important}
+#truck{width:106px!important;height:84px!important;margin:-42px 0 0 -53px!important}
+#mapNodes .mn:not(.lock){filter:none}
+.mst{position:absolute;height:auto;z-index:3;pointer-events:none}
 .mst path{fill:#e3e3d8;stroke:#fff;stroke-width:2.4}.mst.on path{fill:#fbe36a}
 </style>
 </head>
@@ -1139,7 +1141,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 <!-- 地圖 -->
 <section class="scr" id="map">
   <img class="a" src="assets/map/map_bg.jpg" alt="" draggable="false" style="inset:0;width:956px;height:440px">
-  <svg class="a" style="inset:0;pointer-events:none" width="956" height="440" viewBox="0 0 956 440"><path id="road" d="M372 124 C415 80 470 58 530 60 C570 62 600 85 625 100 L760 222 C785 238 798 255 805 285 C815 330 780 395 700 412 C620 425 560 410 480 410" fill="none" stroke="none"/><g fill="none" stroke="#c84a24" stroke-width="13" stroke-linecap="round" stroke-dasharray="26 22"><path d="M380 118 C415 80 470 58 530 60 C570 62 600 85 620 100"/><path d="M760 222 C785 238 798 255 805 285 C815 330 780 395 700 412 C640 422 600 412 570 400"/><path d="M222 232 C212 300 230 370 300 400 C340 416 370 412 392 408"/></g></svg>
+  <svg class="a" style="inset:0;pointer-events:none" width="956" height="440" viewBox="0 0 956 440"><path id="road" d="M372 124 C415 80 470 58 530 60 C570 62 600 85 625 100 L760 222 C785 238 798 255 805 285 C815 330 780 395 700 412 C620 425 560 410 480 410" fill="none" stroke="none"/><defs><clipPath id="truckGap"><rect x="522" y="40" width="88" height="70"/></clipPath></defs><image href="assets/map/road_d.png" x="0" y="0" width="956" height="440"/><path clip-path="url(#truckGap)" d="M530 57 C565 58 590 76 612 98" fill="none" stroke="#c84a24" stroke-width="13" stroke-linecap="round" stroke-dasharray="24 16"/></svg>
   <button class="ib" style="left:94px;top:48px;z-index:6" data-act="home" aria-label="返回主頁"><img class="ico" src="assets/ui/icon_home.svg" alt="" draggable="false">返回主頁</button>
   <button id="mktBtn" data-act="mkt" aria-label="市集集章確認">集章確認<b class="newDot"></b></button>
   <button id="mapStamps" data-act="stamps" aria-label="字章">字章<i data-s="farm">勤慎</i><i data-s="factory">誠</i><i data-s="lab">樸</i></button>
@@ -1580,9 +1582,10 @@ function turnScene(i){if(cur!=='opening'||opIdx!==i||TURN)return;clearTimeout(op
 $('#scene').onclick=()=>{const t=scenes[opIdx].t;clearTimeout(opTimer);if($('#cap').textContent.length<t.length){clearInterval(opType);$('#cap').textContent=t;opTimer=setTimeout(()=>turnScene(opIdx),500)}else turnScene(opIdx)};
 
 /* ===== 地圖 ===== */
-const nodes=[{x:213,y:38,w:172,h:160,img:'field',lab:[200,160,118],st:[[205,208],[238,222],[270,237]],n:'小麥田',full:'阿麥伯的田'},{x:597,y:70,w:197,h:143,img:'factory',lab:[594,164,114],st:[[612,220],[645,236],[677,252]],n:'加工廠',full:'阿勇伯的工廠'},{x:322,y:150,w:236,h:200,img:'lab',lab:[404,343,160],st:[[440,412],[477,410],[515,406]],n:'麥食實驗所',full:'麥食實驗所'}];
+const nodes=[{x:206,y:38,w:180,h:168,img:'field',lab:[207,170,105],st:[0,1,2],n:'小麥田',full:'阿麥伯的田'},{x:611,y:75,w:190,h:137,img:'factory',lab:[603,175,117],st:[3,4,5],n:'加工廠',full:'阿勇伯的工廠'},{x:345,y:179,w:217,h:183,img:'lab',lab:[408,344,140],st:[6,7,8],n:'麥食實驗所',full:'麥食實驗所'}];
+const MSTAR=[[190,190,33],[224,205,33],[257,220,33],[594,204,33],[628,220,33],[661,235,33],[425,394,34],[462,391,33],[498,388,34]];
 const roadEl=$('#road');let stops=[],driving=false;
-function buildStops(){const L=roadEl.getTotalLength();const pts=[[566,62],[625,100],[480,410]];stops=pts.map(([x,y])=>{let b=0,bd=1e9;for(let l=0;l<=L;l+=2){const p=roadEl.getPointAtLength(l),d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;b=l}}return b})}
+function buildStops(){const L=roadEl.getTotalLength();const pts=[[578,68],[625,100],[480,410]];stops=pts.map(([x,y])=>{let b=0,bd=1e9;for(let l=0;l<=L;l+=2){const p=roadEl.getPointAtLength(l),d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;b=l}}return b})}
 const unlocked=i=>i===0||(i===1&&save.cleared)||(i===2&&!!(save.factory&&save.factory.cleared));
 const nodeStars=i=>i===0?save.stars:i===1&&save.factory?save.factory.stars:i===2&&save.lab?save.lab.stars:0;
 const nodeDone=i=>i===0?save.cleared:i===1?!!(save.factory&&save.factory.cleared):!!(save.lab&&save.lab.cleared);
@@ -1590,7 +1593,7 @@ function renderMap(just){
   const nx=save.cleared?(save.factory&&save.factory.cleared?2:1):0;
   $('#mapNodes').innerHTML=nodes.map((n,i)=>`<button class="mn ${unlocked(i)?'':'lock'} ${unlocked(i)&&!nodeDone(i)&&i===nx?'nudge':''}" style="left:${n.x}px;top:${n.y}px;width:${n.w}px;height:${n.h}px" data-node="${i}" aria-label="${n.full}${unlocked(i)?'':'（未解鎖）'}"><img src="assets/map/${n.img}.png" alt="" draggable="false"></button>
    <img class="mlab" src="assets/map/label_${n.img}.png" alt="" draggable="false" style="left:${n.lab[0]}px;top:${n.lab[1]}px;width:${n.lab[2]}px">
-   ${n.st.map(([x,y],k)=>`<svg class="mst ${k<nodeStars(i)?'on':''}" style="left:${x-17}px;top:${y-17}px" viewBox="0 0 34 34"><path d="M17 3.5 L20.6 11.6 L29.5 12.4 L22.8 18.3 L24.8 27 L17 22.4 L9.2 27 L11.2 18.3 L4.5 12.4 L13.4 11.6Z" stroke-linejoin="round"/></svg>`).join('')}`).join('');
+   ${n.st.map((q,k)=>`<img class="mst" src="assets/map/stars/s${q}${k<nodeStars(i)?'':'_off'}.png" alt="" style="left:${MSTAR[q][0]}px;top:${MSTAR[q][1]}px;width:${MSTAR[q][2]}px">`).join('')}`).join('');
   if(!driving)parkTruck(save.truck);
   renderStamps();if(allStamps()&&!save.caring){save.caring=1;store();setTimeout(()=>ov('caringOv',true),just?2900:600)}
   if(just)setTimeout(()=>{toast(typeof just==='string'?just:'「工廠」解鎖了！點它讓小貨車開過去',2600);beep(660,.1);setTimeout(()=>beep(990,.15),120)},500);
