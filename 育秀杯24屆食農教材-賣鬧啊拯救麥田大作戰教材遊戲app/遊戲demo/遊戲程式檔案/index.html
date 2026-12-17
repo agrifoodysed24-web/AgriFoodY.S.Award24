@@ -215,7 +215,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 #world{position:absolute;left:0;top:0;width:5736px;height:440px;will-change:transform}
 .st{position:absolute;top:0;width:956px;height:440px}
 .st>svg{position:absolute;left:0;top:0}
-.pkb{position:absolute;background:#ffcfcf;border-radius:22px;padding:5px 18px;font-size:16px;transform:rotate(-12deg);z-index:2}
+.pkb{position:absolute;background:#ffcfcf;border-radius:24px;padding:8px 22px;font-size:19px;transform:rotate(-12deg);z-index:2}
 .pkb::after{content:'';position:absolute;right:12px;bottom:-12px;border:7px solid transparent;border-top:13px solid #ffcfcf}
 .wc{position:absolute;border-radius:50%;background:#fff7f7;border:1px solid #6b3a3a;touch-action:none;z-index:4;transition:box-shadow .3s}
 .wc.done{box-shadow:0 0 0 6px #a1ebc4}
@@ -353,7 +353,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 .tile{box-shadow:0 3px 0 rgba(0,0,0,.25)}
 #mHp{border:2.5px solid var(--ink)}
 .toast{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink);color:var(--ink)}
-.pkb{border:2px solid var(--ink)}.pkb::after{border-top-color:#ffcfcf}
+.pkb{border:2px solid var(--ink)}#world .pkb{border:none}#world .pkb::after{border-top-color:#ffcfcf}.pkb::after{border-top-color:#ffcfcf}
 .wc{border:2.5px solid var(--ink)}
 #fSteps{border:2px solid var(--ink)}#fTip{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
 #mInfo b,#mLeft,#mMoves{display:inline-block}
@@ -1908,8 +1908,8 @@ function stationHTML(){
  const s=[];
  // 1 下麥・篩選
  s[0]=`${im('st1_art.jpg',0,0,956,440)}<div id="hopper"></div>
-  <div style="position:absolute;inset:0;z-index:4;pointer-events:none">${im('magnifier.svg',602,214,110,134,'','mag','transition:filter .3s')}</div>
-  ${pkb('下麥',176,14)}${pkb('篩選',548,162)}
+  <div style="position:absolute;inset:0;z-index:4;pointer-events:none">${im('magnifier.svg',628,196,112,136,'','mag','transition:filter .3s')}</div>
+  ${pkb('下麥',192,6,12)}${pkb('篩選',566,150,-10)}
   <div class="wc" id="wSwitch" style="left:292px;top:15px;width:160px;height:160px"><img id="swImg" src="${FA}switch_off.svg" alt="" draggable="false" style="width:160px;height:160px;pointer-events:none"></div>
   <div class="wl" style="left:318px;top:192px">啟動機器</div>
   <div class="wl" style="left:792px;top:2px">把石頭挑走</div>
@@ -1923,30 +1923,30 @@ function stationHTML(){
   <div class="wc" id="wValve" style="left:733px;top:95px;width:160px;height:160px"><svg width="160" height="160" style="position:absolute;inset:0;pointer-events:none"><circle cx="80" cy="80" r="66" fill="none" stroke="#f1dede" stroke-width="6"/><circle id="vProg" cx="80" cy="80" r="66" fill="none" stroke="#7fd3a8" stroke-width="6" stroke-dasharray="0 999" transform="rotate(-90 80 80)"/><path d="M134 54 q12 22 2 46" stroke="#000" stroke-width="1.5" fill="none"/><path d="M136 100 l-6 -6 M136 100 l3 -8" stroke="#000" stroke-width="1.5"/></svg><img id="valveG" src="${FA}valve.svg" alt="" draggable="false" style="position:absolute;inset:0;width:160px;height:160px;transform-origin:80px 80px;pointer-events:none"></div>`;
  // 3 研磨
  s[2]=`${im('st3_art.jpg',0,0,956,440)}
-  <div id="grinder" style="position:absolute;left:0;top:0;width:956px;height:440px;pointer-events:none">${im('needle.svg',399,208,12,70,'','needle','transform-origin:6px 60px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)')}</div>
-  ${pkb('研磨',218,86)}
+  <div id="grinder" style="position:absolute;left:0;top:0;width:956px;height:440px;pointer-events:none">${im('needle.svg',466,205,12,70,'','needle','transform-origin:6px 60px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)')}</div>
+  ${pkb('研磨',220,82,-10)}
   <div class="wl" style="left:745px;top:70px">在紅色範圍點選</div>
   <div class="wc" id="wGrind" style="left:580px;top:33px;width:160px;height:160px"><svg width="160" height="160"><text x="46" y="62" font-size="22" text-anchor="middle">↑</text><text x="46" y="122" font-size="22" text-anchor="middle">↓</text><rect x="66" y="25" width="30" height="110" fill="${GR}"/><rect id="gZone" x="66" y="62" width="30" height="34" fill="#f08585"/><path id="gPtr" d="M42 0 L56 -8 L56 8Z" fill="#999"/></svg></div>`;
  // 4 麥篩
- s[3]=`${im('st4_art.jpg',0,0,956,440)}<div style="position:absolute;inset:0;z-index:4;pointer-events:none">${im('sieve_art.png',311.5,202.5,297.5,24,'','sieve')}</div>
-  ${pkb('麥篩',332,133)}
+ s[3]=`${im('st4_art.jpg',0,0,956,440)}<div style="position:absolute;inset:0;z-index:4;pointer-events:none">${im('sieve_art.png',392.5,221.5,257.5,19.5,'','sieve')}</div>
+  ${pkb('麥篩',332,132,-15)}
   <div class="wl" style="left:640px;top:33px">推動紅色搖桿讓篩麥器左右搖晃</div>
   <div class="wc" id="wStick" style="left:683px;top:62px;width:160px;height:160px"><div class="stSq"></div><div id="knobG"></div><svg width="160" height="160" style="position:absolute;inset:0;pointer-events:none"><rect x="40" y="136" width="80" height="7" rx="3.5" fill="#eee"/><rect id="sProg" x="40" y="136" width="0" height="7" rx="3.5" fill="#7fd3a8"/></svg></div>`;
  // 5 調配
  s[4]=`${im('st5_art.jpg',0,0,956,440)}
-  ${pkb('調配',332,133)}
+  ${pkb('調配',218,130,-12)}
   <div class="wl" style="left:648px;top:33px">移動滑桿選擇調配低中高麵粉</div>
-  <div class="orderCard" id="order" style="left:40px;top:150px;width:240px"></div>
+  <div class="orderCard" id="order" style="left:600px;top:240px;width:300px"></div>
   <div class="wc" id="wMix" style="left:683px;top:62px;width:160px;height:160px"><svg width="160" height="160" style="position:absolute;inset:0;pointer-events:none"><text x="38" y="58" font-size="17" text-anchor="middle" fill="#333">低</text><text x="80" y="58" font-size="17" text-anchor="middle" fill="#333">中</text><text x="122" y="58" font-size="17" text-anchor="middle" fill="#333">高</text><rect x="22" y="74" width="39" height="16" rx="8" fill="#f6d2d2"/><rect x="61" y="74" width="40" height="16" fill="#f8f19a"/><rect x="101" y="74" width="39" height="16" rx="8" fill="#d4f3d6"/><circle id="mixKnob" cx="38" cy="82" r="12" fill="#fff" stroke="#999" stroke-width="1.5"/></svg></div>`;
  // 6 分裝
- s[5]=`${im('st6_art.jpg',0,0,956,440)}<svg width="956" height="440" style="position:absolute;left:0;top:0;pointer-events:none"><rect id="stream" x="468" y="186" width="20" height="0" fill="#f7f1e1"/></svg>
-  ${im('flour_bag_empty.svg',378,238,206,180)}
-  <div id="bagMask" style="position:absolute;left:378px;top:238px;width:206px;height:180px;-webkit-mask:url(${FA}flour_bag_empty.svg) 0 0/100% 100% no-repeat;mask:url(${FA}flour_bag_empty.svg) 0 0/100% 100% no-repeat"><div id="bagFill" style="position:absolute;left:0;right:0;bottom:0;height:0;background:#e9dfc4"></div></div>
-  <svg width="956" height="440" style="position:absolute;left:0;top:0;pointer-events:none"><path d="M330 288 H630" stroke="#9fd1c8" stroke-width="5" stroke-dasharray="14 9" stroke-linecap="round"/></svg>
-  ${pkb('分裝',577,178)}
+ s[5]=`${im('st6_art.jpg',0,0,956,440)}<svg width="956" height="440" style="position:absolute;left:0;top:0;pointer-events:none"><rect id="stream" x="418" y="200" width="20" height="0" fill="#f7f1e1"/></svg>
+  ${im('flour_bag_empty.svg',322,238,206,180)}
+  <div id="bagMask" style="position:absolute;left:322px;top:238px;width:206px;height:180px;-webkit-mask:url(${FA}flour_bag_empty.svg) 0 0/100% 100% no-repeat;mask:url(${FA}flour_bag_empty.svg) 0 0/100% 100% no-repeat"><div id="bagFill" style="position:absolute;left:0;right:0;bottom:0;height:0;background:#e9dfc4"></div></div>
+  <svg width="956" height="440" style="position:absolute;left:0;top:0;pointer-events:none"><path d="M272 288 H575" stroke="#9fd1c8" stroke-width="5" stroke-dasharray="14 9" stroke-linecap="round"/></svg>
+  ${pkb('分裝',577,175,15)}
   <div class="wl" style="left:686px;top:302px">點擊按鈕到綠線時分裝</div>
   <button id="bagBtn" aria-label="分裝按鈕" style="position:absolute;left:786px;top:328px;width:64px;height:46px;background:#e8573a;border:none;border-radius:16px 16px 4px 4px;box-shadow:inset -6px -6px 0 rgba(0,0,0,.12),inset 6px 6px 0 rgba(255,255,255,.18);z-index:4"></button>
-  <div class="orderCard" style="left:676px;top:150px;width:230px" id="bagInfo"></div>`;
+  <div class="orderCard" style="left:640px;top:226px;width:290px" id="bagInfo"></div>`;
  return s.map((h,i)=>`<div class="st" style="left:${i*SW}px">${h}</div>`).join('')+`<div id="lump"></div><img class="hand" id="hand" src="${IMG.hand}" alt="" style="display:none">`;
 }
 const FSTEPS=['下麥篩選','潤麥','研磨','麥篩','調配','分裝'];
@@ -1971,7 +1971,7 @@ function miss(msg){F.mist++;toast(msg,1800);beep(180,.12);buzz([20,40,20])}
 
 async function startFactory(){
   const tok={};F={tok,mist:0,paused:false,cam:0,camT:0,lx:0,ly:0};
-  $('#world').innerHTML=stationHTML();$('#world').className='';setLump(-150,33,{op:1,bg:'#fbd38f',w:140,h:40,rot:0});steps(0);show('factory');requestAnimationFrame(fLoop);
+  $('#world').innerHTML=stationHTML();$('#world').className='';setLump(-150,22,{op:1,bg:'#fbd38f',w:140,h:40,rot:0});steps(0);show('factory');requestAnimationFrame(fLoop);
   try{
     await s1(tok);await s2(tok);await s3(tok);await s4(tok);await s5(tok);await s6(tok);
     factoryDone();
@@ -1992,14 +1992,14 @@ async function s1(tok){
   $('#swImg').src=FA+'switch_on.svg';$('#wSwitch').classList.add('done');
   beep(660,.08);setTimeout(()=>beep(990,.12),100);buzz(30);$('#world').classList.add('belt-on');$('#hopper').classList.add('shk');
   tip('機器啟動！麥子倒進進料斗（下麥）……');
-  await moveLump([[150,38]],200,tok,false);await moveLump([[150,80]],160,tok,false);setLump(150,80,{op:0});await moveLump([[150,200]],260,tok,false);clank();await fwait(600,tok);
-  setLump(95,312,{op:1});$('#hopper').classList.remove('shk');
-  tip('麥子跟著輸送帶前進……');await moveLump([[560,312]],170,tok);
+  await moveLump([[100,22]],200,tok,false);await moveLump([[100,70]],160,tok,false);setLump(100,70,{op:0});await moveLump([[100,200]],260,tok,false);clank();await fwait(600,tok);
+  setLump(100,298,{op:1});$('#hopper').classList.remove('shk');
+  tip('麥子跟著輸送帶前進……');await moveLump([[560,298]],170,tok);
   tip('篩選：放大鏡正在檢查麥子裡有沒有混進奇怪的東西……');$('#mag').style.filter='hue-rotate(-25deg) saturate(2.2) brightness(1.05) drop-shadow(0 0 8px #8ff0e0)';await fwait(1300,tok);$('#mag').style.filter='';
-  await moveLump([[690,312]],170,tok);F.camT=0;
+  await moveLump([[712,298]],170,tok);F.camT=0;
   tip('發現小石頭！點圓圈裡的<b>灰色石頭</b>把它們挑走');hand(860,140);
   await stones(tok);hand();$('#wStone').classList.add('done');
-  tip('乾淨了！繼續前進');await fwait(400,tok);await moveLump([[SW+60,308]],190,tok);
+  tip('乾淨了！繼續前進');await fwait(400,tok);await moveLump([[SW+70,302]],190,tok);
 }
 function stones(tok){return new Promise(res=>{
   const box=$('#wStone');box.classList.add('live');let left=4;
@@ -2034,7 +2034,7 @@ async function s3(tok){
   await grind(tok);hand();$('#wGrind').classList.add('done');$('#grinder').classList.remove('shk');
   tip('麥子被滾輪磨成粉了！');await fwait(600,tok);
   setLump(2*SW+640,326,{op:0,bg:'#f3e3c0'});await moveLump([[3*SW-30,326]],200,tok);
-  await moveLump([[3*SW+472,150]],420,tok);setLump(3*SW+472,150,{op:1});await moveLump([[3*SW+472,276]],300,tok,false);clank();
+  await moveLump([[3*SW+458,150]],420,tok);setLump(3*SW+458,150,{op:1});await moveLump([[3*SW+458,183]],200,tok,false);clank();
 }
 function grind(tok){return new Promise(res=>{
   const w=$('#wGrind'),ptr=$('#gPtr'),zone=$('#gZone'),nd=$('#needle');w.classList.add('live');$('#grinder').classList.add('shk');
@@ -2052,7 +2052,7 @@ async function s4(tok){
   tip('麥篩：<b>左右推動</b>紅色搖桿，讓篩子搖晃，把麩皮篩出來！');hand(780,180);
   await sieve(tok);hand();$('#wStick').classList.add('done');
   tip('麩皮被篩掉了，留下白白細細的麵粉！');setLump(F.lx,F.ly,{bg:'#f9f4e6'});await fwait(1200,tok);
-  setLump(F.lx,F.ly,{op:0});await moveLump([[4*SW+460,268]],420,tok);setLump(4*SW+460,268,{op:1,bg:'#f9f4e6',w:140,h:40});
+  setLump(F.lx,F.ly,{op:0});await moveLump([[4*SW+352,250]],420,tok);setLump(4*SW+352,250,{op:1,bg:'#f9f4e6',w:140,h:40});
 }
 function sieve(tok){return new Promise(res=>{
   const w=$('#wStick'),kn=$('#knobG'),sv=$('#sieve'),pg=$('#sProg');w.classList.add('live');
@@ -2060,7 +2060,7 @@ function sieve(tok){return new Promise(res=>{
   let f=1;w.onpointerdown=e=>{if(F.paused)return;on=true;f=w.getBoundingClientRect().width/160;sx=e.clientX-off*f;try{w.setPointerCapture(e.pointerId)}catch(_){}};
   w.onpointermove=e=>{if(!on||F.paused)return;off=Math.max(-22,Math.min(22,(e.clientX-sx)/f));kn.style.transform=`translateX(${off}px)`;sv.style.transform=`translateX(${off*2.4}px)`;
     const nd=off>15?1:off<-15?-1:0;if(nd&&nd!==dir){dir=nd;swings++;hand();clank();buzz(12);pg.setAttribute('width',100*Math.min(1,swings/need));
-      for(let i=0;i<3;i++){const b=document.createElement('div');b.className='bran';b.style.left=(3*SW+(nd>0?560:350)+rnd(-10,10))+'px';b.style.top='225px';$('#world').appendChild(b);requestAnimationFrame(()=>{b.style.transform=`translate(${nd*rnd(30,90)}px,${rnd(80,150)}px) rotate(${rnd(-90,90)}deg)`;b.style.opacity=0});setTimeout(()=>b.remove(),760)}
+      for(let i=0;i<3;i++){const b=document.createElement('div');b.className='bran';b.style.left=(3*SW+(nd>0?625:405)+rnd(-10,10))+'px';b.style.top='238px';$('#world').appendChild(b);requestAnimationFrame(()=>{b.style.transform=`translate(${nd*rnd(30,90)}px,${rnd(80,150)}px) rotate(${rnd(-90,90)}deg)`;b.style.opacity=0});setTimeout(()=>b.remove(),760)}
       if(swings>=need){on=false;w.onpointerdown=w.onpointermove=w.onpointerup=null;w.classList.remove('live');kn.style.transform='';sv.style.transform='';beep(660,.1);setTimeout(()=>beep(990,.14),100);res()}}};
   w.onpointerup=()=>{on=false};
 })}
@@ -2071,7 +2071,7 @@ async function s5(tok){
   tip('調配：拖動圓圈裡的滑桿，選<b>低、中、高筋</b>其中一種');hand(780,180);
   await mix(o,tok);hand();$('#wMix').classList.add('done');
   $('#order').innerHTML=`<b>答對了！</b><br>${o.why}`;
-  for(let i=0;i<14;i++){const b=document.createElement('div');b.className='bran';b.style.background='#fff';b.style.border='1px solid #e6dcc0';b.style.left=(4*SW+380+[0,54,107][i%3]+rnd(-6,6))+'px';b.style.top='170px';$('#world').appendChild(b);setTimeout(()=>{b.style.transform=`translateY(${rnd(60,80)}px)`;b.style.opacity=0},i*40);setTimeout(()=>b.remove(),1300)}
+  for(let i=0;i<14;i++){const b=document.createElement('div');b.className='bran';b.style.background='#fff';b.style.border='1px solid #e6dcc0';b.style.left=(4*SW+345+[0,50,98][i%3]+rnd(-6,6))+'px';b.style.top='178px';$('#world').appendChild(b);setTimeout(()=>{b.style.transform=`translateY(${rnd(60,80)}px)`;b.style.opacity=0},i*40);setTimeout(()=>b.remove(),1300)}
   await fwait(3200,tok);setLump(F.lx,F.ly,{op:0});
   await moveLump([[5*SW+400,120]],420,tok);
 }
