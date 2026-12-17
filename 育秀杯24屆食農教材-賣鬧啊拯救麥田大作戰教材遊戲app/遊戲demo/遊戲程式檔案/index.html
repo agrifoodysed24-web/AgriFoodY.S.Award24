@@ -1104,6 +1104,25 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 #mapNodes .mn:not(.lock){filter:none}
 .mst{position:absolute;height:auto;z-index:3;pointer-events:none}
 .mst path{fill:#e3e3d8;stroke:#fff;stroke-width:2.4}.mst.on path{fill:#fbe36a}
+
+/* ===== 戰鬥 HUD（使用者新設計：橘色緞帶標籤、紅色 VS、彩色時機條）===== */
+#battle .trap{top:28px!important;width:435px!important;height:76px!important;background:#fab75e!important;right:auto!important}
+#battle .trap.l{left:6px!important;clip-path:polygon(0 0,100% 0,93% 50%,100% 100%,0 100%)!important}
+#battle .trap.r{left:515px!important;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,7% 50%)!important}
+#battle #pkIcL,#battle #pkIcR{top:20px!important;width:91px!important;height:91px!important;box-sizing:border-box;border-radius:50%!important;background:#fff!important;border:5px solid #f4c7aa!important;overflow:hidden;display:grid!important;place-items:center;z-index:2}
+#battle #pkIcL{left:10px!important}#battle #pkIcR{left:855px!important}
+#battle #pkIcL img,#battle #pkIcR img{max-width:64px!important;max-height:64px!important;width:auto!important;height:auto!important;position:static!important;margin:0!important}
+#battle #pkNameL,#battle #pkNameR{top:34px!important;font-size:23px!important;color:#3a2a20;transform:none!important;z-index:2}
+#battle #pkNameL{left:141px!important}#battle #pkNameR{left:auto!important;right:141px!important;text-align:right}
+#battle>.hb.g:not(.s),#battle>.hb.rd{top:68px!important;width:233px!important;height:22px!important;border-radius:11px!important;background:#fff6f6!important;z-index:2}
+#battle>.hb.g:not(.s){left:122px!important}#battle>.hb.rd{left:601px!important}
+#battle>.hb.g:not(.s) i{background:#7fe48d!important;border-radius:11px!important}#battle>.hb.rd i{background:#e47f7f!important;border-radius:11px!important}
+#battle #pkTxt{display:none!important}
+#battle #vsBadge{display:block!important;position:absolute;left:428px!important;top:0!important;width:100px!important;height:99px!important;background:url(assets/ui/vs_badge.png) 0 0/100% 100% no-repeat!important;border:0!important;clip-path:none!important;filter:none!important;font-size:0!important;color:transparent!important;padding:0!important}
+#battle #foeBanner,#battle .hudPill{display:none!important}
+#battle #meter{left:99px!important;top:370px!important;width:757px!important;height:39px!important;border-radius:20px!important;background:#fff!important;overflow:hidden}
+#battle #meter #mzw i{border-radius:0!important}
+#battle #ringEl{width:86px!important;height:86px!important;margin-left:-43px!important;top:346px!important;box-sizing:border-box;border:8px solid #fff!important}
 </style>
 </head>
 <body>
@@ -1952,13 +1971,10 @@ const TYPE_IC={
  '魔法師':'<svg viewBox="0 0 40 40"><g fill="#fff"><circle cx="20" cy="9" r="6"/><circle cx="30.5" cy="16.6" r="6"/><circle cx="26.5" cy="29" r="6"/><circle cx="13.5" cy="29" r="6"/><circle cx="9.5" cy="16.6" r="6"/></g></svg>'};
 const RARE={R:{hp:120,def:.8},SR:{hp:100,def:1},SSR:{hp:80,def:1.25}};
 // 時機條：紅、黃、綠拆成一塊塊，每出招一次就隨機換位置、綠色變窄；第 3 招起色塊還會左右滑動
-function buildZones(turn){const L=757,g=Math.max(36,150-turn*22),y=Math.max(40,96-turn*10),r=56;
-  const pieces=[],free=(x,w)=>pieces.every(p=>x+w+8<=p.x||x>=p.x+p.w+8);
-  const put=(w,k,n)=>{for(let j=0;j<n;j++){for(let t=0;t<200;t++){const x=Math.round(20+Math.random()*(L-40-w));if(free(x,w)){pieces.push({x,w,k});break}}}};
-  put(g,'g',1);put(y,'y',turn>=3?1:2);put(r,'r',2);pieces.sort((a,b)=>a.x-b.x);
-  BT.zp=pieces;BT.drift=turn>=2?Math.min(160,(turn-1)*45):0;BT.off=0;
-  const lo=Math.min(...pieces.map(p=>p.x)),hi=L-Math.max(...pieces.map(p=>p.x+p.w));BT.dmin=-lo;BT.dmax=hi;
-  const col={g:'#a0ebbf',y:'#ebdda0',r:'#eba0a0'};
+function buildZones(turn){  // 時機條：照使用者設計（白｜紅｜黃｜綠｜黃｜紅｜白，左右對稱）
+  const pieces=[{x:83,w:57,k:'r'},{x:140,w:132,k:'y'},{x:272,w:264,k:'g'},{x:536,w:131,k:'y'},{x:667,w:57,k:'r'}];
+  BT.zp=pieces;BT.drift=0;BT.off=0;BT.dmin=0;BT.dmax=0;
+  const col={g:'#22a161',y:'#faeb63',r:'#e85930'};
   $('#meter').innerHTML=`<div id="mzw">${pieces.map(p=>`<i style="left:${p.x}px;width:${p.w}px;background:${col[p.k]}"></i>`).join('')}</div>`}
 function zoneAt(x){const v=x-(BT.off||0),p=(BT.zp||[]).find(p=>v>=p.x&&v<=p.x+p.w);
   return p?{g:[0,0,1.5,'完美！'],y:[0,0,1,'不錯！'],r:[0,0,.3,'差一點']}[p.k]:[0,0,0,'沒打中…']}
