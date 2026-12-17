@@ -252,9 +252,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 #blk i{position:absolute;width:121px;height:111px;will-change:transform}
 .scr.on.glitch{animation:glitch .42s steps(1,end)}
 @keyframes glitch{0%{transform:translate(-14px,0) skewX(8deg);clip-path:inset(0 0 55% 0)}15%{transform:translate(10px,3px) skewX(-6deg);clip-path:inset(30% 0 20% 0)}30%{transform:translate(-6px,-2px);clip-path:inset(60% 0 0 0)}45%{transform:translate(8px,0) skewX(3deg);clip-path:none;filter:contrast(1.6) saturate(1.8)}60%{transform:translate(-3px,0)}75%{transform:translate(2px,0);filter:none}100%{transform:none}}
-.btn,.ib,.mt,.pb,.pm,.tool,.chev,.hcard,#bagBtn,.sp,.wc{will-change:transform}
+.btn,.ib,.mt,.pb,.pm,.tool,.chev,.hcard,.sp,.wc{will-change:transform}
 /* 動畫 12 法則：預備動作(壓扁)、擠壓與伸展、弧線、慢入慢出、跟隨與重疊、次要動作、誇張、時間 */
-.btn,.ib,.mt,.pb,.pm,.chev,#bagBtn,.sp,.tool{transform-origin:50% 100%}
+.btn,.ib,.mt,.pb,.pm,.chev,.sp,.tool{transform-origin:50% 100%}
 .press{transform:translate(3px,4px) scale(calc(1 + var(--sq)),calc(1 - var(--sq))) rotate(calc(var(--rot) * -1))!important;transition:transform .07s ease-out!important;box-shadow:0 0 0 var(--ink)!important}
 @media (hover:hover){.btn:hover,.ib:hover,.mt:hover,.pb:hover,.chev:hover{transform:translateY(-3px) rotate(-2deg) scale(1.04,1.06);transition:transform .25s cubic-bezier(.3,1.8,.5,1)}}
 .jelly{animation:boing .62s linear!important}
@@ -326,7 +326,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 :root{--ink:#2b2d42;--paper:#fffaf0;--cream:#f6eedc;--gold:#f5c94a;--red:#e85a4f;--teal:#3aa596;--rot:3deg;--sq:.12}
 body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-serif}
 .scr{background:var(--cream)}
-.btn,.ib,.pb,.pm,.sp,.mt:not(.lock),.tool,#bagBtn{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);color:var(--ink)}
+.btn,.ib,.pb,.pm,.sp,.mt:not(.lock),.tool{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);color:var(--ink)}
 .btn,.ib,.pb,.pm,.sp,.mt:not(.lock){background:var(--paper)}
 .btn{font-weight:700}.ib{border-width:2.5px;box-shadow:3px 3px 0 var(--ink);font-weight:700}
 .btn.cta{background:var(--gold);overflow:hidden}
@@ -926,7 +926,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 .wc.spot{z-index:41!important;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .stSq{position:absolute;left:39px;top:36px;width:82px;height:92px;background:#d9d9d9;pointer-events:none}
 #knobG{position:absolute;left:62px;top:64px;width:36px;height:36px;border-radius:50%;background:#f13c3c;pointer-events:none}
-#bagBtn:active{filter:brightness(.85)}
+#bagBtn{transform:none!important;transition:filter .08s}#bagBtn:active{filter:brightness(.82)}/* 分裝按鈕只變暗，不彈跳 */
 /* 麥篩／調配：改成工廠鐵灰色控制面板 */
 .wc.panel{border-radius:20px!important;border:3px solid #e9eef1!important;background:linear-gradient(#55707f,#3c5563)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.18),inset 0 -4px 0 rgba(0,0,0,.18),0 6px 14px rgba(20,40,60,.3)}
 .wc.panel.done{box-shadow:0 0 0 6px #a1ebc4,inset 0 2px 0 rgba(255,255,255,.18)}
@@ -1368,7 +1368,7 @@ function popBtns(el){if(!el)return;
   [...el.querySelectorAll('.bar,.info,.orderCard,.slot,.hb,.pkIcon,.mleft,.clrT,.btn:not(.cta),.ib,.mt,.chev,.tool,.wc')].forEach((b,i)=>{sizeFx(b);b.classList.remove('pop');void b.offsetWidth;b.style.animationDelay=(100+i*45)+'ms';b.classList.add('pop');setTimeout(()=>{b.classList.remove('pop');b.style.animationDelay=''},900+i*55)});
 }
 // 按鈕 Q 彈
-const BSEL='.btn,.ib,.mt,.pb,.pm,.tool,.chev,#bagBtn,.sp';let pressed=null;
+const BSEL='.btn,.ib,.mt,.pb,.pm,.tool,.chev,.sp';let pressed=null;
 stage.addEventListener('pointerdown',e=>{const b=e.target.closest(BSEL);if(!b||b.disabled||RM)return;sizeFx(b);b.classList.remove('jelly','pop');b.classList.add('press');pressed=b},true);
 const release=()=>{const b=pressed;if(!b)return;pressed=null;b.classList.remove('press');void b.offsetWidth;b.classList.add('jelly');setTimeout(()=>b.classList.remove('jelly'),640)};
 stage.addEventListener('pointerup',release,true);stage.addEventListener('pointercancel',release,true);
@@ -1449,7 +1449,7 @@ function openMap(just){show('map');if(!stops.length)buildStops();renderMap(just)
 
 /* ===== 統一的動效模板：依按鈕大小調整旋轉與壓扁幅度、數字變動彈一下、子元素重疊錯開進場 ===== */
 function sizeFx(el){const w=el.offsetWidth||60;el.style.setProperty('--rot',Math.max(1,Math.min(6,300/w)).toFixed(2)+'deg');el.style.setProperty('--sq',Math.max(.05,Math.min(.16,12/w)).toFixed(3))}
-$$('.btn,.ib,.mt,.pb,.pm,.tool,.chev,.sp,#bagBtn').forEach(sizeFx);
+$$('.btn,.ib,.mt,.pb,.pm,.tool,.chev,.sp').forEach(sizeFx);
 function bump(el){if(!el||RM)return;el.animate([{transform:'scale(1.4,.7)'},{transform:'scale(.88,1.15)',offset:.45},{transform:'scale(1.05,.96)',offset:.75},{transform:'none'}],{duration:380,easing:'ease-out'})}
 const STAR=`<svg viewBox="0 0 30 30" width="30" height="30"><path d="M15 2 L19 11 L28 12 L21 18 L23 27 L15 22 L7 27 L9 18 L2 12 L11 11Z" fill="#f5c94a" stroke="#2b2d42" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
 function burstAt(host,x,y,col='#fff'){
