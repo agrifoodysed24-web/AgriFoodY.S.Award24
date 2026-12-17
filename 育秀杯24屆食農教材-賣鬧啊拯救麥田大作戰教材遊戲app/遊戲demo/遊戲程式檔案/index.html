@@ -1045,15 +1045,16 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 #select .attrs>div:nth-child(2) small{font-weight:700;color:#222}
 #cDiff{margin-top:22px!important;font-size:24px!important;font-weight:400!important;color:#6d4949!important;-webkit-text-stroke:3px #fff;paint-order:stroke fill}
 /* 危機解除 */
-#clear .clrT{left:203px!important;top:62px!important;width:459px!important;height:223px!important;box-sizing:border-box;border:12px solid #fcf0e7!important;border-radius:28px!important;background:#fff!important;box-shadow:0 3px 6px rgba(60,80,30,.22),inset 0 -3px 4px rgba(150,120,100,.18)!important;font-size:46px!important;line-height:56px!important;color:#5d3d2e!important;font-weight:400!important}
-#clear .clrT::after{content:''!important;left:auto!important;right:-62px!important;top:170px!important;bottom:auto!important;width:62px!important;height:42px!important;border:0!important;background:#fbe9dd!important;transform:none!important;clip-path:polygon(0 0,100% 72%,97% 100%,0 100%)}
+#clear .clrT{left:199px!important;top:60px!important;width:516px!important;height:234px!important;box-sizing:border-box;padding:0 65px 22px 0;border:0!important;border-radius:0!important;background:url(assets/warn/clear_bubble.png) 0 0/516px 234px no-repeat!important;box-shadow:none!important;font-size:46px!important;line-height:56px!important;color:#5d3d2e!important;font-weight:400!important}
+#clear .clrT::after{display:none!important}
 #clrGo{left:392px;top:347px;width:240px;height:70px;border-radius:35px;font-size:32px}
 #clrRow{left:0!important;top:0!important;bottom:auto!important;width:400px;height:440px;display:block!important}
 #clrRow img{position:absolute;height:auto!important}
 #clrRow img:nth-child(1){left:28px;top:310px;width:132px}#clrRow img:nth-child(2){left:145px;top:362px;width:120px}#clrRow img:nth-child(3){left:255px;top:300px;width:95px}
-#clrRow.tiles{display:none!important}
+#clrRow.tiles{display:flex!important;left:28px!important;top:auto!important;bottom:14px!important;width:auto;height:auto;gap:8px!important}
+#clrRow.tiles img{position:static!important;width:auto!important;height:58px!important;border-radius:6px}
 #clrBoy{left:752px;top:156px;width:150px;height:284px;overflow:hidden}
-#clrBoy img{width:150px;height:auto}
+#clrBoy img{width:150px;height:auto;display:block}
 /* 季節標題 */
 #seasonCard b{font-size:128px!important;font-weight:400!important;letter-spacing:4px!important;margin-top:0}
 #seasonCard img{left:665px!important;top:296px!important;width:105px!important}
@@ -1098,7 +1099,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 /* ===== Frame_47 地圖 ===== */
 #mapNodes .mn[data-node="2"] img{transform:rotate(16deg) scaleX(-1)}
 #mapNodes .mlab[src*=label_lab]{transform:rotate(-24deg)}
-#map>.ib,#mktBtn,#mapStamps{display:none!important}
+#map>.ib{display:none!important}
 #truck{width:106px!important;height:84px!important;margin:-42px 0 0 -53px!important}
 #mapNodes .mn:not(.lock){filter:none}
 .mst{position:absolute;height:auto;z-index:3;pointer-events:none}
@@ -1235,7 +1236,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
   <div class="clrT">太好了危機解除<br>謝謝你們～</div>
   <button class="blueCap" id="clrGo">迎接冬天</button>
   <div class="clrRow" id="clrRow"></div>
-  <div class="a" id="clrBoy"><img class="mascot" src="assets/characters/mascot.png" alt="" draggable="false"></div>
+  <div class="a" id="clrBoy"><img class="mascot" src="assets/characters/mai_farm.png" alt="" draggable="false"></div>
 </section>
 
 <!-- 第二關：工廠 -->
@@ -1593,7 +1594,8 @@ function renderMap(just){
   const nx=save.cleared?(save.factory&&save.factory.cleared?2:1):0;
   $('#mapNodes').innerHTML=nodes.map((n,i)=>`<button class="mn ${unlocked(i)?'':'lock'} ${unlocked(i)&&!nodeDone(i)&&i===nx?'nudge':''}" style="left:${n.x}px;top:${n.y}px;width:${n.w}px;height:${n.h}px" data-node="${i}" aria-label="${n.full}${unlocked(i)?'':'（未解鎖）'}"><img src="assets/map/${n.img}.png" alt="" draggable="false"></button>
    <img class="mlab" src="assets/map/label_${n.img}.png" alt="" draggable="false" style="left:${n.lab[0]}px;top:${n.lab[1]}px;width:${n.lab[2]}px">
-   ${n.st.map((q,k)=>`<img class="mst" src="assets/map/stars/s${q}${k<nodeStars(i)?'':'_off'}.png" alt="" style="left:${MSTAR[q][0]}px;top:${MSTAR[q][1]}px;width:${MSTAR[q][2]}px">`).join('')}`).join('');
+   ${n.st.map((q,k)=>`<img class="mst" src="assets/map/stars/s${q}${k<nodeStars(i)?'':'_off'}.png" alt="" style="left:${MSTAR[q][0]}px;top:${MSTAR[q][1]}px;width:${MSTAR[q][2]}px">`).join('')}
+   ${nodeDone(i)?`<div class="stamp" style="left:${n.x+n.w-50}px;top:${n.y+4}px;z-index:3">完成</div>`:''}`).join('');
   if(!driving)parkTruck(save.truck);
   renderStamps();if(allStamps()&&!save.caring){save.caring=1;store();setTimeout(()=>ov('caringOv',true),just?2900:600)}
   if(just)setTimeout(()=>{toast(typeof just==='string'?just:'「工廠」解鎖了！點它讓小貨車開過去',2600);beep(660,.1);setTimeout(()=>beep(990,.15),120)},500);
