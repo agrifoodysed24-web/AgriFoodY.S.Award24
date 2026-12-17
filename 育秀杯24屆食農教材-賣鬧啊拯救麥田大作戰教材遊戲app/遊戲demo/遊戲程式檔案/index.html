@@ -1060,7 +1060,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 #seasonCard img{left:665px!important;top:296px!important;width:105px!important}
 /* 戰鬥（PK 版：光碟、鞭炮、春天） */
 #battle .trap{background:#d9d9d9!important;border:0!important;box-shadow:none!important}
-#battle .pkIcon{background:none!important;border:0!important;box-shadow:none!important}#pkIcR{background:#fff!important;border:1.5px solid #000!important;border-radius:50%}
+#battle .pkIcon{background:none!important;border:0!important;box-shadow:none!important}#battle #pkIcR{background:#fff!important;border:1.5px solid #000!important;border-radius:50%!important;overflow:hidden}
 #battle .hb{border:0!important;box-shadow:none!important;background:#fff!important;border-radius:12px!important;overflow:hidden}
 #battle .hb i{border-radius:12px 0 0 12px!important}
 #battle>.hb.g:not(.s){top:61px!important;height:24px!important}#battle>.hb.rd{top:61px!important;height:24px!important;left:621px!important}
@@ -1958,14 +1958,15 @@ function buildZones(turn){const L=757,g=Math.max(36,150-turn*22),y=Math.max(40,9
   put(g,'g',1);put(y,'y',turn>=3?1:2);put(r,'r',2);pieces.sort((a,b)=>a.x-b.x);
   BT.zp=pieces;BT.drift=turn>=2?Math.min(160,(turn-1)*45):0;BT.off=0;
   const lo=Math.min(...pieces.map(p=>p.x)),hi=L-Math.max(...pieces.map(p=>p.x+p.w));BT.dmin=-lo;BT.dmax=hi;
-  const col=BT.hk==='scarecrow'?{g:'#22a161',y:'#faeb63',r:'#e85930'}:{g:'#a0ebbf',y:'#ebdda0',r:'#eba0a0'};
+  const col={g:'#a0ebbf',y:'#ebdda0',r:'#eba0a0'};
   $('#meter').innerHTML=`<div id="mzw">${pieces.map(p=>`<i style="left:${p.x}px;width:${p.w}px;background:${col[p.k]}"></i>`).join('')}</div>`}
 function zoneAt(x){const v=x-(BT.off||0),p=(BT.zp||[]).find(p=>v>=p.x&&v<=p.x+p.w);
   return p?{g:[0,0,1.5,'完美！'],y:[0,0,1,'不錯！'],r:[0,0,.3,'差一點']}[p.k]:[0,0,0,'沒打中…']}
 function startBattle(){
   const B=BATTLES[SEL.key],hk=B.helpers[SEL.i];
   const RR=RARE[HELP[hk].rare]||RARE.SR;BT={key:SEL.key,hk,h:HELP[hk],hp:RR.hp,max:RR.hp,def:RR.def,foes:B.foes.map(f=>({...f,max:f.hp,stun:false})),tgt:0,turn:0,busy:false,t0:performance.now(),x:0};
-  $('#battle').dataset.h=hk;$('#pkIcL').innerHTML=pic(hk);$('#pkNameL').textContent=BT.h.n;$('#pkNameR').textContent=B.foeName;$('#pkIcR').innerHTML=pic(B.foeIc);
+  $('#battle').dataset.h='pk';  // 稻草人也用 PK 版面（使用者指定，跟其他角色一樣）
+  $('#pkIcL').innerHTML=pic(hk);$('#pkNameL').textContent=BT.h.n;$('#pkNameR').textContent=B.foeName;$('#pkIcR').innerHTML=pic(B.foeIc);
   $('#hero').innerHTML=pic(hk);$('#pkMsg').textContent='點畫面讓圓圈停下！點怪獸可以換目標';
   buildZones(0);renderBattle();show('battle');cancelAnimationFrame(raf);raf=requestAnimationFrame(ringLoop);
 }
