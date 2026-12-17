@@ -936,6 +936,54 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 
 .orderCard.spotKeep{z-index:41;position:absolute}
 @media (prefers-reduced-motion:reduce){.wc{transition:none!important}}
+
+/* ===== 使用者設計稿 1:1（開始畫面圖示、音效設置、存檔記錄、開場動畫、遊戲暫停）===== */
+#title .tib{background:rgba(255,255,255,.12)!important;border:3px solid rgba(255,255,255,.92)!important;border-radius:10px!important;box-shadow:inset 0 -3px 0 rgba(255,255,255,.35),0 2px 4px rgba(120,60,10,.25)!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;font-size:9px!important;color:#fff!important;width:58px!important;height:58px!important}
+#title .tib[data-act=quit]{left:20px!important;top:20px!important}#title .tib[data-act=set]{left:891px!important;top:20px!important}
+#title .tib img{width:30px!important;height:30px!important;filter:brightness(0) invert(1)!important}
+#title .tstart{font-size:30px!important;font-weight:700!important}
+#setOv .panel{background:#a6c977!important;border:none!important;border-radius:0!important;box-shadow:none!important;outline:none!important}
+#setOv .ib{width:50px!important;height:50px!important}#setOv .ib .ico{width:28px!important;height:28px!important}
+#setOv .bar{background:#bcd799!important;border:3px solid #fff!important;border-radius:8px!important;box-shadow:0 2px 3px rgba(60,80,30,.25)!important;color:#5d3d2e!important}
+#setOv .tabline{left:62px;top:104px;font-size:20px;color:#5d3d2e}
+#setOv .tabline::after{top:33px;width:123px;height:4px;background:#927048}
+#setOv .dots{left:185px;top:139px;width:580px;border-top:2.5px dotted #927048}
+#setOv .lbl{font-size:22px;color:#5d3d2e}
+#setOv .pm{width:59px!important;height:58px!important}
+#setOv .trk{left:274px;width:429px;height:24px!important;background:#fff!important;box-shadow:0 2px 3px rgba(60,80,30,.2)!important}
+#setOv .trk i{background:#e85930!important;border-radius:999px 0 0 999px}
+#setOv .trk b{width:42px!important;height:42px!important;margin:-21px 0 0 -21px!important;background:radial-gradient(circle at 36% 30%,#d8f5a8 0 12%,#a4da5c 50%,#86c540)!important;border:3px solid #fff!important;box-shadow:0 3px 4px rgba(60,80,30,.3)!important}
+#setOv .sp{left:58px!important;top:206px!important;width:96px!important;height:96px!important;background:transparent!important;border:5px solid #fff!important;box-shadow:0 3px 5px rgba(60,80,30,.25)!important}
+#setOv .sp img{width:52px!important;height:52px!important;filter:brightness(0) invert(1)}
+#saves{background:#a6c977!important}
+#saves #slotTitle{background:#bcd799!important;border:4px solid #fff!important;border-radius:22px!important;box-shadow:0 3px 4px rgba(60,80,30,.25)!important;color:#5d3d2e!important;font-size:22px!important;letter-spacing:12px;text-indent:12px}
+.xBtn{position:absolute;width:58px;height:58px;border-radius:10px;border:4px solid #fff;background:#e85930;box-shadow:inset 0 -4px 0 rgba(150,40,10,.35),0 3px 5px rgba(60,80,30,.3);z-index:2}
+.xBtn::before{content:'';position:absolute;left:5px;top:4px;width:8px;height:5px;border-radius:50%;background:#fff;opacity:.85;box-shadow:8px -1px 0 -1.5px #fff}
+.xBtn::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath d='M17 17 L33 33 M33 17 L17 33' stroke='%23fff' stroke-width='6.5' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.xBtn:active{transform:translateY(2px)}
+#saves #slots{left:141px!important;top:131px!important;width:282px!important;height:258px!important;padding:2px!important}
+#saves .slot{width:276px!important;height:53px!important;margin-bottom:14px!important;border-radius:22px!important;background:#eddf98!important;border:1px solid #e3a15a!important;outline:none;opacity:1!important;color:#5d3d2e;font-size:14px;font-weight:700;grid-template-columns:66px 1fr 76px}
+#saves .slot.has{background:#f8ca68!important;border-color:#f8ca68!important}
+#saves .slot.sel{box-shadow:0 0 0 3px #fff}
+#saves .slot span+span,#saves .slot small{border-left:1.5px solid #5d3d2e!important}
+#saves .slot small{font-size:11px;font-weight:500;padding-left:8px}
+#slotInfo{display:none!important}
+#slotBar{position:absolute;left:471px;top:131px;width:25px;height:254px;border-radius:13px;background:#fff;box-shadow:0 2px 3px rgba(60,80,30,.25)}
+#slotFill{position:absolute;left:0;top:0;width:25px;border-radius:13px 13px 0 0;background:#e85930}
+#slotThumb{position:absolute;left:-9px;top:14px;width:43px;height:28px;border-radius:14px;background:#698a36;border:3px solid #fff;box-sizing:border-box;box-shadow:0 2px 3px rgba(0,0,0,.25)}
+#slotThumb::after{content:'';position:absolute;right:5px;top:2px;width:6px;height:4px;border-radius:50%;background:#fff;opacity:.8}
+.blueCap{position:absolute;width:206px;height:52px;border-radius:26px;border:4px solid #fff;background:linear-gradient(#8fe7f8,#5ccfee);box-shadow:inset 0 -5px 0 rgba(40,150,210,.35),0 3px 5px rgba(60,80,30,.3);color:#fff;font-size:30px;font-weight:700;letter-spacing:1px;-webkit-text-stroke:3px #2f9fdc;paint-order:stroke fill;display:grid;place-items:center;z-index:3}
+.blueCap::before{content:'';position:absolute;left:9px;top:4px;width:15px;height:11px;border-radius:50%;background:#fff;opacity:.9;box-shadow:13px -2px 0 -3px #fff}
+.blueCap:active{transform:translateY(2px)}.blueCap:disabled{filter:grayscale(.5);opacity:.6}
+#opening .ib{width:58px!important;height:58px!important}
+#opening .cap{left:120px;right:280px}
+#pauseOv .panel{background:#c1d95c!important;border:none!important;box-shadow:none!important;border-radius:0!important}
+#pauseOv .pt1{top:98px;font-size:34px;font-weight:700;color:#5d3d2e}
+.ib .ico,.tib img{filter:none!important}
+.pm{color:#927048!important;font-weight:900!important;font-size:36px!important}
+#setOv .tabline,#setOv .lbl{font-weight:700}
+#saves .slot.sel{box-shadow:none}
+#pauseOv .pb,#pauseOv .pb:nth-of-type(1){left:62px;width:292px;height:54px;border:none!important;border-radius:18px;background:#fff!important;box-shadow:0 3px 4px rgba(60,80,30,.22)!important;color:#3a2a20!important;font-size:18px;font-weight:500}
 </style>
 </head>
 <body>
@@ -954,21 +1002,21 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 
 <!-- 存檔記錄 -->
 <section class="scr" id="saves">
-  <button class="ib" style="left:46px;top:46px" data-act="home" aria-label="返回主頁"><img class="ico" src="assets/ui/icon_home.svg" alt="" draggable="false">返回主頁</button>
-  <div class="bar" style="left:143px;top:46px;width:670px;height:64px" id="slotTitle">存檔記錄</div>
+  <div class="bar" style="left:139px;top:42px;width:678px;height:72px" id="slotTitle">存檔記錄</div>
+  <button class="xBtn" style="left:851px;top:49px" data-act="home" aria-label="關閉"></button>
   <div id="slots"></div>
-  <div class="a" id="slotBar" style="left:478px;top:133px;width:34px;height:252px;border-radius:17px;background:#888"><div id="slotThumb" style="width:34px;height:52px;border-radius:17px;background:#c9c9c9;position:relative"></div></div>
+  <div class="a" id="slotBar"><i id="slotFill"></i><div id="slotThumb"></div></div>
   <div id="slotInfo"></div>
-  <button class="btn" style="left:598px;top:321px;width:137px;height:60px;border-radius:8px;font-size:20px" data-act="loadSave" id="loadBtn">繼續遊戲</button>
+  <button class="blueCap" style="left:609px;top:336px" data-act="loadSave" id="loadBtn">繼續遊戲</button>
 </section>
 
 <!-- 開場動畫 -->
 <section class="scr" id="opening">
   <div id="scene"></div>
-  <button class="ib" style="left:93px;top:45px" data-act="opHome" aria-label="返回主頁"><img class="ico" src="assets/ui/icon_home.svg" alt="" draggable="false">返回主頁</button>
-  <button class="ib" style="left:808px;top:45px" data-act="set" aria-label="設定"><img class="ico" src="assets/ui/icon_gear.svg" alt="" draggable="false">設定</button>
+  <button class="ib" style="left:29px;top:37px" data-act="opHome" aria-label="返回主頁"><img class="ico" src="assets/ui/icon_home.svg" alt="" draggable="false">返回主頁</button>
+  <button class="ib" style="left:853px;top:37px" data-act="set" aria-label="設定"><img class="ico" src="assets/ui/icon_gear.svg" alt="" draggable="false">設定</button>
   <div class="cap" id="cap"></div>
-  <button class="btn" style="left:698px;top:317px;width:193px;height:60px;font-size:20px" data-act="skip">略過影片 →</button>
+  <button class="blueCap" style="left:697px;top:360px" data-act="skip">略過影片</button>
 </section>
 
 <!-- 地圖 -->
@@ -1171,26 +1219,26 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 </section>
 <!-- 共用：設定 -->
 <div class="ov" id="setOv"><div class="panel">
-  <div class="bar" style="left:34px;top:35px;width:760px;height:43px;font-size:20px">音效設置</div>
+  <button class="ib" style="left:63px;top:27px" data-act="closeSet" aria-label="返回"><img class="ico" src="assets/ui/icon_back.svg" alt="" draggable="false">返回</button>
+  <div class="bar" style="left:123px;top:32px;width:678px;height:40px;font-size:20px">音效設置</div>
   <div class="tabline">BGM/音效(音樂)</div><div class="dots"></div>
   <button class="sp" data-act="mute" aria-label="靜音"><img src="assets/ui/icon_speaker.svg" alt="" draggable="false"></button>
-  <div class="lbl" style="left:488px;top:150px">背景音效</div>
-  <button class="pm" style="left:197px;top:176px" data-vol="bgm:-1" aria-label="減少">−</button>
-  <div class="trk" style="top:193px" data-trk="bgm"><i></i><b></b></div>
-  <button class="pm" style="left:728px;top:176px" data-vol="bgm:1" aria-label="增加">+</button>
-  <div class="lbl" style="left:488px;top:252px">按鍵音效</div>
-  <button class="pm" style="left:197px;top:278px" data-vol="sfx:-1" aria-label="減少">−</button>
-  <div class="trk" style="top:295px" data-trk="sfx"><i></i><b></b></div>
-  <button class="pm" style="left:728px;top:278px" data-vol="sfx:1" aria-label="增加">+</button>
-  <button class="btn" style="left:353px;top:350px;width:120px;height:36px;font-size:16px;border-radius:12px" data-act="closeSet">完成</button>
+  <div class="lbl" style="left:488px;top:154px">背景音效</div>
+  <button class="pm" style="left:185px;top:183px" data-vol="bgm:-1" aria-label="減少">−</button>
+  <div class="trk" style="top:198px" data-trk="bgm"><i></i><b></b></div>
+  <button class="pm" style="left:739px;top:183px" data-vol="bgm:1" aria-label="增加">+</button>
+  <div class="lbl" style="left:488px;top:257px">按鍵音效</div>
+  <button class="pm" style="left:185px;top:289px" data-vol="sfx:-1" aria-label="減少">−</button>
+  <div class="trk" style="top:305px" data-trk="sfx"><i></i><b></b></div>
+  <button class="pm" style="left:739px;top:289px" data-vol="sfx:1" aria-label="增加">+</button>
 </div></div>
 
 <!-- 共用：暫停 -->
 <div class="ov" id="pauseOv"><div class="panel">
   <div class="pt1">遊戲暫停</div>
-  <button class="pb" style="top:180px" data-act="resume">繼續遊戲</button>
-  <button class="pb" style="top:264px" data-act="set">設置</button>
-  <button class="pb" style="top:348px" data-act="saveMap">儲存並返回地圖</button>
+  <button class="pb" style="top:181px" data-act="resume">繼續遊戲</button>
+  <button class="pb" style="top:265px" data-act="set">設置</button>
+  <button class="pb" style="top:349px" data-act="saveMap">儲存並返回地圖</button>
 </div></div>
 
 <!-- 共用：離開、結果 -->
@@ -1382,13 +1430,13 @@ let selSlot=null;
 function fmt(t){const d=new Date(t),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}<br>${p(d.getHours())}:${p(d.getMinutes())}`}
 function renderSaves(){
   if(!slots.length&&save.started){slots=[{time:save.time||Date.now(),where:saveWhere(),data:JSON.parse(JSON.stringify(save))}];storeSlots()}   // 舊存檔轉成第 1 個
-  $('#slotTitle').textContent=`存檔記錄（${slots.length}/${SLOT_MAX}）`;
-  $('#slots').innerHTML=Array.from({length:SLOT_MAX},(_,i)=>{const d=slots[i];return d?`<div class="slot has ${selSlot===i?'sel':''}" data-slot="${i}"><span>${String(i+1).padStart(2,'0')}</span><span>${d.where}</span><small>${fmt(d.time)}</small></div>`:`<div class="slot empty" data-slot="${i}"><span>${String(i+1).padStart(2,'0')}</span><span>－</span><small></small></div>`}).join('');
+  $('#slotTitle').textContent='存檔記錄';
+  $('#slots').innerHTML=Array.from({length:SLOT_MAX},(_,i)=>{const d=slots[i];return d?`<div class="slot has ${selSlot===i?'sel':''}" data-slot="${i}"><span>${String(i+1).padStart(2,'0')}</span><span>${d.where}</span><small>${fmt(d.time)}</small></div>`:`<div class="slot empty" data-slot="${i}"></div>`}).join('');
   $('#loadBtn').disabled=!(selSlot!=null&&slots[selSlot]);
   $('#slotInfo').innerHTML=selSlot!=null&&slots[selSlot]?`<b>第 ${selSlot+1} 個存檔</b>${slots[selSlot].where}<br><span style="font-size:13px;color:#777">存檔點：每季開始、每關完成、解鎖新食材、暫停選單「儲存並返回地圖」。最多 10 個，滿了會重置，只留最新的一個當第 1 個。</span>`:`<span style="font-size:13px;color:#777">選一個存檔，再按「繼續遊戲」。</span>`;
   slotScroll();
 }
-function slotScroll(){const el=$('#slots'),th=$('#slotThumb'),max=el.scrollHeight-el.clientHeight;const h=Math.max(40,252*el.clientHeight/el.scrollHeight);th.style.height=h+'px';th.style.top=(max>0?(252-h)*el.scrollTop/max:0)+'px'}
+function slotScroll(){const el=$('#slots'),th=$('#slotThumb'),max=el.scrollHeight-el.clientHeight;const y=28+(max>0?(254-28-28)*el.scrollTop/max:0);th.style.top=(y-14)+'px';$('#slotFill').style.height=y+'px'}
 $('#slots').addEventListener('scroll',slotScroll);
 $('#slots').addEventListener('click',e=>{const s=e.target.closest('[data-slot]');if(!s)return;const i=+s.dataset.slot;if(slots[i]){selSlot=i;beep(600,.05)}else toast('這格還沒有存檔');renderSaves()});
 
