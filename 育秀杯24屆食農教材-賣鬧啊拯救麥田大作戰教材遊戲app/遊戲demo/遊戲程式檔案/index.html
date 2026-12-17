@@ -980,10 +980,127 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 #pauseOv .panel{background:#c1d95c!important;border:none!important;box-shadow:none!important;border-radius:0!important}
 #pauseOv .pt1{top:98px;font-size:34px;font-weight:700;color:#5d3d2e}
 .ib .ico,.tib img{filter:none!important}
-.pm{color:#927048!important;font-weight:900!important;font-size:36px!important}
+.pm{color:#5d3d2e!important;font-weight:900!important;font-size:36px!important}
 #setOv .tabline,#setOv .lbl{font-weight:700}
 #saves .slot.sel{box-shadow:none}
 #pauseOv .pb,#pauseOv .pb:nth-of-type(1){left:62px;width:292px;height:54px;border:none!important;border-radius:18px;background:#fff!important;box-shadow:0 3px 4px rgba(60,80,30,.22)!important;color:#3a2a20!important;font-size:18px;font-weight:500}
+
+/* ===== Frame_46 第一關 1:1 ===== */
+#warn .ib[aria-label=返回上頁],#select .ib[data-act=selBack],#clear .ib[aria-label=返回上頁],#match .ib[aria-label=返回上頁],#game .ib[aria-label=返回上頁]{left:30px!important;top:27px!important}
+#warn .ib[aria-label=暫停遊戲],#select .ib[aria-label=暫停遊戲],#clear .ib[aria-label=暫停遊戲],#match .ib[aria-label=暫停遊戲],#game .ib[aria-label=暫停遊戲]{left:860px!important;top:33px!important}
+.greenCap{position:absolute;left:521px;top:363px;width:235px;height:55px;border-radius:28px;border:4px solid #fff;background:linear-gradient(#b4e46f,#9fd85a);box-shadow:inset 0 -5px 0 rgba(90,160,40,.3),0 3px 5px rgba(80,50,20,.25);color:#fff;font-size:26px;font-weight:400;display:grid;place-items:center;z-index:3}
+.greenCap::before{content:'';position:absolute;left:10px;top:4px;width:15px;height:10px;border-radius:50%;background:#fff;opacity:.85;box-shadow:13px 1px 0 -2px #fff}
+.greenCap:active{transform:translateY(2px)}
+/* 危機警告 */
+#warn{background-image:url(assets/warn/bg_autumn.png)!important;background-size:171px 173px!important;background-position:36px 100px!important;background-color:#f5b7a6!important}
+#warn[data-s=winter]{background-image:url(assets/warn/bg_winter.png)!important;background-color:#73c6ea!important}
+#warn[data-s=spring]{background-image:url(assets/warn/bg_spring.png)!important;background-color:#a5d666!important}
+#warn{--wd:#e8573a}#warn[data-s=winter]{--wd:#2f6fc2}#warn[data-s=spring]{--wd:#e8573a}
+#wCard{left:190px!important;top:25px!important;width:465px!important;height:300px!important;border-radius:28px!important;background:#fbe9dd!important;box-shadow:0 3px 6px rgba(120,60,40,.18)!important}
+#wCard::before{display:none!important}
+.wDash{position:absolute;left:0;top:0;pointer-events:none}
+#wCard::after{content:''!important;position:absolute!important;left:445px!important;top:228px!important;right:auto!important;bottom:auto!important;width:78px!important;height:68px!important;border:0!important;background:#fbe9dd!important;transform:none!important;clip-path:polygon(0 0,100% 78%,98% 96%,94% 100%,0 100%);filter:none}
+.wTag{left:-37px!important;top:6px!important;width:124px;height:46px;padding:0!important;display:grid!important;place-items:center;transform:rotate(-30deg)!important;background:#7fb5db!important;color:#6e4a3a!important;font-size:22px!important;font-weight:900;letter-spacing:5px!important;border-radius:0!important;clip-path:polygon(4% 0,82% 0,100% 50%,82% 100%,4% 100%,0 50%);box-shadow:none!important;z-index:2}
+.wTag::after{content:''}
+#wCard .wTag{filter:drop-shadow(6px 8px 0 #eca0a0)}
+#warn .wT{top:70px!important;font-size:64px!important;font-weight:700;line-height:80px;color:#5e4438!important;text-shadow:none!important}
+#warn .wS{top:170px!important;left:10px!important;right:10px!important;font-size:40px!important;font-weight:700;line-height:50px;color:#5e4438!important;text-shadow:none!important}
+#warn .wS.sm{top:178px!important;font-size:22px!important;font-weight:400}
+#wGo{left:272px;top:345px;width:304px;height:67px;border-radius:34px;font-size:34px;font-weight:400;letter-spacing:0}
+.blueCap{font-weight:400}
+/* 選角色 */
+#select{background:#dead7f!important}
+#select[data-h=lady]{background:#dead7f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='66' height='78' viewBox='0 0 66 78'%3E%3Cg fill='%23e3b992' transform='rotate(5 33 39)'%3E%3Cpath d='M16 20 L27 14 A12.5 12.5 0 1 0 27 26Z'/%3E%3Cpath d='M49 20 L60 14 A12.5 12.5 0 1 0 60 26Z'/%3E%3Cpath d='M0 59 L11 53 A12.5 12.5 0 1 0 11 65Z'/%3E%3Cpath d='M33 59 L44 53 A12.5 12.5 0 1 0 44 65Z'/%3E%3Cpath d='M66 59 L77 53 A12.5 12.5 0 1 0 77 65Z'/%3E%3C/g%3E%3C/svg%3E")!important}
+#select[data-h=teaoil]{background:#dead7f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='90' viewBox='0 0 76 90'%3E%3Cg fill='%23e3b992' transform='rotate(4 38 45)'%3E%3Cpath d='M19 6 q8 5 15 2 v15 q0 14 -15 21 q-15 -7 -15 -21 v-15 q7 3 15 -2z'/%3E%3Cpath d='M57 6 q8 5 15 2 v15 q0 14 -15 21 q-15 -7 -15 -21 v-15 q7 3 15 -2z'/%3E%3Cpath d='M38 51 q8 5 15 2 v15 q0 14 -15 21 q-15 -7 -15 -21 v-15 q7 3 15 -2z'/%3E%3Cpath d='M0 51 q8 5 15 2 v15 q0 14 -15 21 q-15 -7 -15 -21 v-15 q7 3 15 -2z'/%3E%3Cpath d='M76 51 q8 5 15 2 v15 q0 14 -15 21 q-15 -7 -15 -21 v-15 q7 3 15 -2z'/%3E%3C/g%3E%3C/svg%3E")!important}
+#select[data-h=soda]{background:#dead7f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='150' viewBox='0 0 140 150'%3E%3Cg fill='%23e7c3a2'%3E%3Cg transform='translate(35 40) rotate(-10)'%3E%3Ccircle cy='-16' r='9'/%3E%3Ccircle cx='15.2' cy='-5' r='9'/%3E%3Ccircle cx='9.4' cy='13' r='9'/%3E%3Ccircle cx='-9.4' cy='13' r='9'/%3E%3Ccircle cx='-15.2' cy='-5' r='9'/%3E%3C/g%3E%3Cg transform='translate(105 115) rotate(15)'%3E%3Ccircle cy='-16' r='9'/%3E%3Ccircle cx='15.2' cy='-5' r='9'/%3E%3Ccircle cx='9.4' cy='13' r='9'/%3E%3Ccircle cx='-9.4' cy='13' r='9'/%3E%3Ccircle cx='-15.2' cy='-5' r='9'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")!important}
+#cPic{left:0!important;top:0!important;width:400px!important;height:440px!important;display:block!important}
+#cPic img{position:absolute;max-width:none!important;max-height:none!important}
+#select[data-h=scarecrow] #cPic img{left:123px;top:61px;width:190px}
+#select[data-h=cd] #cPic img{left:91px;top:100px;width:254px}
+#select[data-h=fire] #cPic img{left:123px;top:57px;width:180px}
+#select[data-h=lady] #cPic img{left:105px;top:121px;width:232px}
+#select[data-h=teaoil] #cPic img{left:131px;top:112px;width:195px}
+#select[data-h=soda] #cPic img{left:146px;top:126px;width:131px}
+#cSay{left:300px!important;top:55px!important;background:#d9d9d9!important;border:none!important;border-radius:10px!important;box-shadow:none!important;padding:0 11px!important;height:48px;line-height:48px;font-size:14px!important;color:#222}
+#cSay::after{left:14px!important;bottom:-21px!important;border:0!important;width:12px;height:22px;background:#d9d9d9;clip-path:polygon(0 0,100% 0,15% 100%)}
+#select[data-h=cd] #cSay,#select[data-h=fire] #cSay,#select[data-h=teaoil] #cSay{left:270px!important;top:47px!important}
+#select[data-h=soda] #cSay{left:245px!important;top:30px!important;width:175px;height:50px;text-align:center;padding:0!important;background:#fdf4e4!important;border:3px solid #fff!important;border-radius:12px!important;box-shadow:0 2px 4px rgba(90,50,20,.18)!important}
+#select[data-h=soda] #cSay::after{left:22px!important;bottom:-20px!important;background:#fff;width:36px;height:20px;clip-path:polygon(0 0,100% 0,0 100%)}
+#select .chev{top:328px!important;width:40px!important;height:60px!important;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)}
+#select .chev[data-act=prevC]{left:103px!important}#select .chev[data-act=nextC]{left:291px!important}
+#select .info{left:437px!important;top:45px!important;width:381px!important;height:300px!important;padding:0!important;box-sizing:border-box;border:7px solid #fff!important;border-radius:26px!important;background:linear-gradient(115deg,transparent 0 30%,rgba(255,255,255,.4) 30% 42%,transparent 42% 70%,rgba(255,255,255,.4) 70% 80%,transparent 80%),linear-gradient(#fff3d4,#fee5b0)!important;box-shadow:inset 0 -12px 0 #fdd99a,0 3px 6px rgba(90,50,20,.2)!important}
+#select .info h2{position:absolute;left:3px;top:20px;height:50px;line-height:50px;padding:0 30px 0 26px;background:#fab75e;border-radius:0 25px 25px 0;font-size:32px!important;font-weight:400!important;color:#5d3d2e}
+#cStat{display:none!important}
+#select .info p{position:absolute;left:31px;top:76px;width:292px;height:86px!important;margin:0!important;font-size:15.2px!important;line-height:18px!important;font-weight:500;color:#5d3d2e;overflow:visible!important;display:flex;align-items:center}
+#select .attrs{left:0!important;right:0!important;top:166px!important;display:block!important}
+#select .attrs>div{position:absolute;width:100px;margin-left:-50px;top:0;font-size:0;text-align:center}
+#select .attrs>div:nth-child(1){left:72px}#select .attrs>div:nth-child(2){left:182px}#select .attrs>div:nth-child(3){left:290px}
+#select .attrs>div::before{display:block;width:78px;height:26px;font-weight:500;margin:0 auto;box-sizing:border-box;border:2px solid #fff;border-radius:12px;background:#fab75e;color:#90644e;font-size:14px;line-height:20px}
+#select .attrs>div:nth-child(1)::before{content:'角色屬性'}#select .attrs>div:nth-child(2)::before{content:'稀有程度'}#select .attrs>div:nth-child(3)::before{content:'操作程度'}
+#select .attrs .pent{width:52px!important;height:50px!important;margin:13px auto 0!important;filter:drop-shadow(0 2px 2px rgba(90,60,30,.25))}
+#cTypeIc{position:absolute;left:12px;top:11px;width:28px;height:28px}#cTypeIc svg{width:28px;height:28px}
+#select .attrs>div:nth-child(2) .pent svg{display:none}
+#cRare{font-size:34px!important;font-weight:900!important;color:#5d3d2e!important;-webkit-text-stroke:5px #fff;paint-order:stroke fill;font-family:'Arial Rounded MT Bold','Chiron GoRound TC',sans-serif;letter-spacing:-1px}
+#select .attrs small{display:block;font-size:10px!important;margin-top:4px;color:#5d3d2e}
+#select .attrs>div:nth-child(2) small{font-weight:700;color:#222}
+#cDiff{margin-top:22px!important;font-size:24px!important;font-weight:400!important;color:#6d4949!important;-webkit-text-stroke:3px #fff;paint-order:stroke fill}
+/* 危機解除 */
+#clear .clrT{left:203px!important;top:62px!important;width:459px!important;height:223px!important;box-sizing:border-box;border:12px solid #fcf0e7!important;border-radius:28px!important;background:#fff!important;box-shadow:0 3px 6px rgba(60,80,30,.22),inset 0 -3px 4px rgba(150,120,100,.18)!important;font-size:46px!important;line-height:56px!important;color:#5d3d2e!important;font-weight:400!important}
+#clear .clrT::after{content:''!important;left:auto!important;right:-62px!important;top:170px!important;bottom:auto!important;width:62px!important;height:42px!important;border:0!important;background:#fbe9dd!important;transform:none!important;clip-path:polygon(0 0,100% 72%,97% 100%,0 100%)}
+#clrGo{left:392px;top:347px;width:240px;height:70px;border-radius:35px;font-size:32px}
+#clrRow{left:0!important;top:0!important;bottom:auto!important;width:400px;height:440px;display:block!important}
+#clrRow img{position:absolute;height:auto!important}
+#clrRow img:nth-child(1){left:28px;top:310px;width:132px}#clrRow img:nth-child(2){left:145px;top:362px;width:120px}#clrRow img:nth-child(3){left:255px;top:300px;width:95px}
+#clrRow.tiles{display:none!important}
+#clrBoy{left:752px;top:156px;width:150px;height:284px;overflow:hidden}
+#clrBoy img{width:150px;height:auto}
+/* 季節標題 */
+#seasonCard b{font-size:128px!important;font-weight:400!important;letter-spacing:4px!important;margin-top:0}
+#seasonCard img{left:665px!important;top:296px!important;width:105px!important}
+/* 戰鬥（PK 版：光碟、鞭炮、春天） */
+#battle .trap{background:#d9d9d9!important;border:0!important;box-shadow:none!important}
+#battle .pkIcon{background:none!important;border:0!important;box-shadow:none!important}#pkIcR{background:#fff!important;border:1.5px solid #000!important;border-radius:50%}
+#battle .hb{border:0!important;box-shadow:none!important;background:#fff!important;border-radius:12px!important;overflow:hidden}
+#battle .hb i{border-radius:12px 0 0 12px!important}
+#battle>.hb.g:not(.s){top:61px!important;height:24px!important}#battle>.hb.rd{top:61px!important;height:24px!important;left:621px!important}
+#battle .hb.g i{background:#7fe48d!important}#battle .hb.rd i,#foes .hb i{background:#e47f7f!important}
+#battle>.hb.s{left:225px!important;top:125px!important;width:134px!important;height:12px!important}
+#hpNumL,#pkMsg{display:none!important}
+#pkTxt{left:452px!important;top:55px!important;font-size:36px!important;color:#111}
+#vsBadge,#foeBanner,.hudPill{display:none}
+#meter{left:100px!important;top:370px!important;width:757px!important;height:38px!important;border:0!important;border-radius:0!important;background:#dfdfdf!important;box-shadow:none!important}
+#ringEl{border:2px solid #000!important;box-shadow:none!important}
+/* 戰鬥（稻草人版 Frame_46）*/
+#battle[data-h=scarecrow] .trap{display:none}
+#battle[data-h=scarecrow] .hudPill{display:block;position:absolute;left:-10px;top:0;width:313px;height:102px;border-radius:0 51px 51px 0;background:#fff}
+#battle[data-h=scarecrow] #pkIcL{left:-20px!important;top:-4px!important;width:120px!important;height:120px!important;border-radius:50%!important;background:#eac994!important;border:8px solid #b8874f!important;box-sizing:border-box;overflow:hidden;display:grid;place-items:center;z-index:2}
+#battle[data-h=scarecrow] #pkIcL img{position:absolute;left:26px;top:4px;width:84px!important;height:auto!important;max-width:none!important;max-height:none!important}
+#battle[data-h=scarecrow] #pkNameL{left:138px!important;top:6px!important;font-size:22px;z-index:3}
+#battle[data-h=scarecrow]>.hb.g:not(.s){left:95px!important;top:30px!important;width:186px!important;height:42px!important;border-radius:21px!important;background:#91d0b0!important;z-index:2}
+#battle[data-h=scarecrow]>.hb.g:not(.s) i{background:#22a061!important;border-radius:21px!important}
+#battle[data-h=scarecrow] #pkTxt,#battle[data-h=scarecrow] #pkNameR,#battle[data-h=scarecrow]>.hb.rd,#battle[data-h=scarecrow] #pkIcR{display:none!important}
+#battle[data-h=scarecrow] #vsBadge{display:grid;place-items:center;position:absolute;left:430px;top:-6px;width:98px;height:106px;background:#e88e38;border:4px solid #fff;border-top:0;box-sizing:border-box;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);color:#fbe264;font-size:50px;font-weight:900;font-style:italic;-webkit-text-stroke:4px #e85930;paint-order:stroke fill;padding-bottom:16px;filter:drop-shadow(0 0 0 #fff)}
+#battle[data-h=scarecrow] #foeBanner{display:block;position:absolute;left:602px;top:17px;width:331px;height:106px;background:#5d3d2e}
+#battle[data-h=scarecrow] #foeBanner::before,#battle[data-h=scarecrow] #foeBanner::after{content:'';position:absolute;left:331px;width:23px;height:30px;background:#927048}
+#battle[data-h=scarecrow] #foeBanner::before{top:14px}#battle[data-h=scarecrow] #foeBanner::after{top:58px}
+#battle[data-h=scarecrow] #foeBanner i{position:absolute;left:27px;top:31px;width:40px;height:40px;border-radius:50%;background:#fff url(assets/characters/enemy_bird.png) 40% 45%/150% no-repeat;border:1.5px solid #000;box-sizing:border-box}
+#battle[data-h=scarecrow] #foes .hb i{background:#d9502a!important}
+#battle[data-h=scarecrow]>.hb.s{left:227px!important;top:126px!important;width:145px!important}
+#battle[data-h=scarecrow]>.hb.s i{background:#a4da5c!important}
+#battle[data-h=scarecrow] #meter{left:99px!important;width:757px!important;height:39px!important;border-radius:20px!important;background:#fff!important;overflow:hidden}
+#battle[data-h=scarecrow] #ringEl{border:8px solid #fff!important;width:86px!important;height:86px!important;box-sizing:border-box}
+/* 消消樂 */
+#mHp{left:113px!important;top:62px!important;width:284px!important;height:26px!important;border:0!important;border-radius:13px!important;background:#fff6f6!important;box-shadow:none!important;padding:4px;box-sizing:border-box}
+#mHp i{background:#e85930!important;border-radius:9px!important;height:100%!important;display:block}
+#mInfo{display:none!important}
+#match .board{left:455px!important;top:50px!important;width:363px!important;height:365px!important;background:#ecd097!important;border:4px solid #5d3d2e!important;border-radius:22px!important;box-shadow:none!important;box-sizing:border-box}
+
+/* ===== Frame_47 地圖 ===== */
+#mapNodes .mn[data-node="2"] img{transform:scaleX(-1)}
+#mapNodes .mlab[src*=label_lab]{transform:rotate(-16deg)}
+#truck{width:104px!important;height:82px!important;margin:-42px 0 0 -52px!important}
+.mst{position:absolute;width:44px;height:44px;margin:-5px 0 0 -5px;z-index:3;pointer-events:none;overflow:visible;filter:drop-shadow(0 2px 2px rgba(60,80,30,.3))}
+.mst path{fill:#e3e3d8;stroke:#fff;stroke-width:2.4}.mst.on path{fill:#fbe36a}
 </style>
 </head>
 <body>
@@ -1022,7 +1139,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 <!-- 地圖 -->
 <section class="scr" id="map">
   <img class="a" src="assets/map/map_bg.jpg" alt="" draggable="false" style="inset:0;width:956px;height:440px">
-  <svg class="a" style="inset:0;pointer-events:none" width="956" height="440" viewBox="0 0 956 440"><path id="road" d="M205 205 C185 275 200 360 270 396 C330 426 420 420 470 412 C560 400 640 432 700 414 C790 388 832 322 805 266 C792 240 778 226 760 214" fill="none" stroke="#c84a24" stroke-width="13" stroke-linecap="round" stroke-dasharray="26 22"/><path d="M600 84 C540 28 440 20 372 64" fill="none" stroke="#c84a24" stroke-width="13" stroke-linecap="round" stroke-dasharray="26 22"/></svg>
+  <svg class="a" style="inset:0;pointer-events:none" width="956" height="440" viewBox="0 0 956 440"><path id="road" d="M372 124 C415 80 470 58 530 60 C570 62 600 85 625 100 L760 222 C785 238 798 255 805 285 C815 330 780 395 700 412 C620 425 560 410 480 410" fill="none" stroke="none"/><g fill="none" stroke="#c84a24" stroke-width="13" stroke-linecap="round" stroke-dasharray="26 22"><path d="M380 118 C415 80 470 58 530 60 C570 62 600 85 620 100"/><path d="M760 222 C785 238 798 255 805 285 C815 330 780 395 700 412 C640 422 600 412 570 400"/><path d="M222 232 C212 300 230 370 300 400 C340 416 370 412 392 408"/></g></svg>
   <button class="ib" style="left:94px;top:48px;z-index:6" data-act="home" aria-label="返回主頁"><img class="ico" src="assets/ui/icon_home.svg" alt="" draggable="false">返回主頁</button>
   <button id="mktBtn" data-act="mkt" aria-label="市集集章確認">集章確認<b class="newDot"></b></button>
   <button id="mapStamps" data-act="stamps" aria-label="字章">字章<i data-s="farm">勤慎</i><i data-s="factory">誠</i><i data-s="lab">樸</i></button>
@@ -1059,8 +1176,8 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 <!-- 危機警告 -->
 <div id="seasonCard" aria-live="polite"><b id="scName"></b><img src="assets/map/truck_art.png" alt="" draggable="false"></div>
 <section class="scr" id="warn">
-  <div id="wCard"><span class="wTag">麥鬧啊</span><div class="wT" id="wT"></div><div class="wS" id="wS"></div></div>
-  <button class="btn blue" style="left:353px;top:350px;width:250px;height:56px;font-size:21px" id="wGo">GO</button>
+  <div id="wCard"><svg class="wDash" width="465" height="300"><rect x="15.5" y="14.5" width="436" height="270" rx="20" fill="none" stroke="var(--wd)" stroke-width="5" stroke-dasharray="20 13" stroke-linecap="round"/></svg><span class="wTag">麥鬧啊</span><div class="wT" id="wT"></div><div class="wS" id="wS"></div></div>
+  <button class="blueCap" id="wGo">GO</button>
   <button class="ib" style="left:76px;top:38px" data-act="pause" aria-label="返回上頁"><img class="ico" src="assets/ui/icon_back.svg" alt="" draggable="false">返回上頁</button>
   <button class="ib" style="left:838px;top:38px" data-act="pause" aria-label="暫停遊戲"><img class="ico" src="assets/ui/icon_pause.svg" alt="" draggable="false">暫停遊戲</button>
 </section>
@@ -1074,11 +1191,11 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
   <button class="chev" style="left:82px" data-act="prevC" aria-label="上一個"><svg viewBox="0 0 22 38" fill="none" stroke="#000" stroke-width="2.4"><path d="M20 2 L3 19 L20 36"/></svg></button>
   <button class="chev" style="left:326px" data-act="nextC" aria-label="下一個"><svg viewBox="0 0 22 38" fill="none" stroke="#000" stroke-width="2.4"><path d="M2 2 L19 19 L2 36"/></svg></button>
   <div class="info"><h2 id="cName"></h2><div id="cStat"></div><p id="cDesc"></p>
-    <div class="attrs"><div>角色屬性<div class="pent"><svg viewBox="0 0 56 54"><path d="M28 2 L54 21 L44 52 H12 L2 21Z" fill="#87d3cc"/></svg><span style="position:relative;font-size:22px" id="cTypeIc"></span></div><small id="cType"></small></div>
+    <div class="attrs"><div>角色屬性<div class="pent"><svg viewBox="0 0 56 54"><path d="M28 3 L53 21 L44 51 H12 L3 21Z" fill="#90d9cf" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg><span id="cTypeIc"></span></div><small id="cType"></small></div>
     <div>稀有程度<div class="pent"><svg viewBox="0 0 56 54"><path d="M28 2 L54 21 L44 52 H12 L2 21Z" fill="#eef79c"/></svg><b id="cRare"></b></div><small id="cRareT"></small></div>
     <div>操作程度<div class="diff" id="cDiff"></div></div></div>
   </div>
-  <button class="btn cta" style="left:546px;top:371px;width:169px;height:60px;font-size:22px" data-act="pick">就是你了</button>
+  <button class="greenCap" data-act="pick">就是你了</button>
 </section>
 
 <!-- PK -->
@@ -1087,7 +1204,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
   <div class="pkIcon" style="left:18px;top:38px" id="pkIcL"></div>
   <div class="pkName" style="left:186px;top:30px" id="pkNameL"></div>
   <div class="hb g" style="left:80px;top:60px;width:236px"><i id="hpL" style="width:100%"></i></div><div id="hpNumL"></div>
-  <div style="position:absolute;left:452px;top:52px;font-size:36px">PK</div>
+  <div id="pkTxt" style="position:absolute;left:452px;top:52px;font-size:36px">PK</div><div id="vsBadge">VS</div><div id="foeBanner"><i></i></div><div class="hudPill"></div>
   <div class="pkName" style="left:728px;top:30px" id="pkNameR"></div>
   <div class="hb rd" style="left:620px;top:60px;width:236px"><i id="hpR" style="width:100%"></i></div>
   <div class="pkIcon" style="left:872px;top:38px" id="pkIcR"></div>
@@ -1114,9 +1231,9 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
   <button class="ib" style="left:53px;top:62px" data-act="pause" aria-label="返回上頁"><img class="ico" src="assets/ui/icon_back.svg" alt="" draggable="false">返回上頁</button>
   <button class="ib" style="left:836px;top:44px" data-act="pause" aria-label="暫停遊戲"><img class="ico" src="assets/ui/icon_pause.svg" alt="" draggable="false">暫停遊戲</button>
   <div class="clrT">太好了危機解除<br>謝謝你們～</div>
-  <button class="btn blue" style="left:388px;top:276px;width:190px;height:54px;font-size:20px" id="clrGo">迎接冬天</button>
+  <button class="blueCap" id="clrGo">迎接冬天</button>
   <div class="clrRow" id="clrRow"></div>
-  <div class="a" style="left:692px;top:246px;width:190px;height:220px"><img class="mascot" src="assets/characters/mascot.png" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain;object-position:bottom"></div>
+  <div class="a" id="clrBoy"><img class="mascot" src="assets/characters/mascot.png" alt="" draggable="false"></div>
 </section>
 
 <!-- 第二關：工廠 -->
@@ -1262,8 +1379,8 @@ const AS='assets/';
 // 美術換圖：<img> 找不到 .svg 時自動改讀同檔名的 .png
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&/\.svg$/.test(t.getAttribute('src')||'')&&!t.dataset.fb){t.dataset.fb=1;t.src=t.getAttribute('src').replace(/\.svg$/,'.png')}},true);
 const IMG={hand:AS+'ui/hand_pointer.png',drop:AS+'factory/water_drop.png',star:AS+'ui/star.svg',
- scarecrow:AS+'characters/helper_scarecrow.png',cd:AS+'characters/helper_cd.png',fire:AS+'characters/helper_firecracker.png',
- lady:AS+'characters/helper_ladybug.svg',teaoil:AS+'characters/helper_teaoil.svg',soda:AS+'characters/helper_soda.svg',
+ scarecrow:AS+'characters/helper_scarecrow_d.png',cd:AS+'characters/helper_cd_d.png',fire:AS+'characters/helper_fire_d.png',
+ lady:AS+'characters/helper_lady_d.png',teaoil:AS+'characters/helper_teaoil_d.png',soda:AS+'characters/helper_soda_d.png',
  bird:AS+'characters/enemy_bird.png',aphid:AS+'characters/enemy_aphid.svg',mildew:AS+'characters/enemy_mildew.svg',
  cloud:AS+'boss/boss_coldwave.png',ice:AS+'boss/hazard_ice.png',sun:AS+'boss/boss_sun.png',fireGround:AS+'boss/hazard_fire.png',
  t_green:AS+'tiles/winter_net.png',t_yellow:AS+'tiles/winter_straw.png',t_white:AS+'tiles/winter_fleece.png',
@@ -1463,9 +1580,9 @@ function turnScene(i){if(cur!=='opening'||opIdx!==i||TURN)return;clearTimeout(op
 $('#scene').onclick=()=>{const t=scenes[opIdx].t;clearTimeout(opTimer);if($('#cap').textContent.length<t.length){clearInterval(opType);$('#cap').textContent=t;opTimer=setTimeout(()=>turnScene(opIdx),500)}else turnScene(opIdx)};
 
 /* ===== 地圖 ===== */
-const nodes=[{x:323,y:175,w:235,h:219,img:'field',lab:[358,362,92],n:'小麥田',full:'阿麥伯的田'},{x:155,y:28,w:196,h:142,img:'factory',lab:[190,154,86],n:'加工廠',full:'阿勇伯的工廠'},{x:586,y:10,w:191,h:161,img:'lab',lab:[588,166,106],n:'麥食實驗所',full:'麥食實驗所'}];
+const nodes=[{x:213,y:38,w:172,h:160,img:'field',lab:[200,160,118],st:[[205,208],[238,222],[270,237]],n:'小麥田',full:'阿麥伯的田'},{x:597,y:70,w:197,h:143,img:'factory',lab:[594,164,114],st:[[612,220],[645,236],[677,252]],n:'加工廠',full:'阿勇伯的工廠'},{x:322,y:150,w:236,h:200,img:'lab',lab:[404,343,160],st:[[440,412],[477,410],[515,406]],n:'麥食實驗所',full:'麥食實驗所'}];
 const roadEl=$('#road');let stops=[],driving=false;
-function buildStops(){const L=roadEl.getTotalLength();const pts=[[600,404],[205,212],[772,228]];stops=pts.map(([x,y])=>{let b=0,bd=1e9;for(let l=0;l<=L;l+=2){const p=roadEl.getPointAtLength(l),d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;b=l}}return b})}
+function buildStops(){const L=roadEl.getTotalLength();const pts=[[566,62],[625,100],[480,410]];stops=pts.map(([x,y])=>{let b=0,bd=1e9;for(let l=0;l<=L;l+=2){const p=roadEl.getPointAtLength(l),d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;b=l}}return b})}
 const unlocked=i=>i===0||(i===1&&save.cleared)||(i===2&&!!(save.factory&&save.factory.cleared));
 const nodeStars=i=>i===0?save.stars:i===1&&save.factory?save.factory.stars:i===2&&save.lab?save.lab.stars:0;
 const nodeDone=i=>i===0?save.cleared:i===1?!!(save.factory&&save.factory.cleared):!!(save.lab&&save.lab.cleared);
@@ -1473,8 +1590,7 @@ function renderMap(just){
   const nx=save.cleared?(save.factory&&save.factory.cleared?2:1):0;
   $('#mapNodes').innerHTML=nodes.map((n,i)=>`<button class="mn ${unlocked(i)?'':'lock'} ${unlocked(i)&&!nodeDone(i)&&i===nx?'nudge':''}" style="left:${n.x}px;top:${n.y}px;width:${n.w}px;height:${n.h}px" data-node="${i}" aria-label="${n.full}${unlocked(i)?'':'（未解鎖）'}"><img src="assets/map/${n.img}.png" alt="" draggable="false"></button>
    <img class="mlab" src="assets/map/label_${n.img}.png" alt="" draggable="false" style="left:${n.lab[0]}px;top:${n.lab[1]}px;width:${n.lab[2]}px">
-   <div class="mstar" style="left:${n.lab[0]+n.lab[2]/2}px;top:${n.lab[1]+n.lab[2]*.42}px;z-index:3">${[1,2,3].map(k=>`<b class="${k<=nodeStars(i)?'on':''}">★</b>`).join('')}</div>
-   ${nodeDone(i)?`<div class="stamp" style="left:${n.x+n.w-50}px;top:${n.y+4}px;z-index:3">完成</div>`:''}`).join('');
+   ${n.st.map(([x,y],k)=>`<svg class="mst ${k<nodeStars(i)?'on':''}" style="left:${x-17}px;top:${y-17}px" viewBox="0 0 34 34"><path d="M17 3.5 L20.6 11.6 L29.5 12.4 L22.8 18.3 L24.8 27 L17 22.4 L9.2 27 L11.2 18.3 L4.5 12.4 L13.4 11.6Z" stroke-linejoin="round"/></svg>`).join('')}`).join('');
   if(!driving)parkTruck(save.truck);
   renderStamps();if(allStamps()&&!save.caring){save.caring=1;store();setTimeout(()=>ov('caringOv',true),just?2900:600)}
   if(just)setTimeout(()=>{toast(typeof just==='string'?just:'「工廠」解鎖了！點它讓小貨車開過去',2600);beep(660,.1);setTimeout(()=>beep(990,.15),120)},500);
@@ -1770,11 +1886,11 @@ const TOOLTIP={hoe:'鋤頭可以把土翻鬆，讓空氣和水進到土裡。',s
 function openTip(){const S=SEASONS[G?G.season:0],t=G&&G.tasks[G.ti];$('#tipT').textContent=`${S.nm}的小幫手`;$('#tipB').innerHTML=(t&&G.run?`<p style="margin:0 0 8px"><b>現在要做：</b>${t.txt}。先點下面的「${TOOLS[t.tool].n}」，再點發亮的田。</p><p style="margin:0 0 8px">${TOOLTIP[t.tool]}</p>`:'')+`<p style="margin:0;background:#f1f1f1;border-radius:10px;padding:8px 12px"><b>科普小知識｜</b>${S.fact}</p>`;$('#tip').classList.add('on');if(G)G.paused=true}
 
 /* ===== 危機 ===== */
-const WARN={autumn:['鬧鳥災了','我的小麥要被鳥吃光了','趕走惡鳥GO'],winter:['小麥寒災','寒流來了，麥苗冷得發抖!!','拯救小麥GO'],spring:['小麥蟲災','蚜蟲跟白粉病正在攻擊我的小麥','拯救小麥GO'],summer:['小麥旱災','我的小麥燒起來了','拯救小麥GO'],rain:['小麥雨災','春雨下不停，麥子要發芽發霉了!!','拯救小麥GO']};
+const WARN={autumn:['鬧鳥災了','我的小麥要被鳥吃光了','趕走惡鳥 GO !'],winter:['小麥寒災','我的小麥要凍死了!!','拯救小麥 GO !'],spring:['小麥蟲災','蚜蟲跟白粉病正在攻擊我的小麥','拯救小麥 GO !'],summer:['小麥旱災','我的小麥燒起來了','拯救小麥GO'],rain:['小麥雨災','春雨下不停，麥子要發芽發霉了!!','拯救小麥GO']};
 function triggerCrisis(){
   const c=SEASONS[G.season].crisis,w=WARN[c.key];
   $('#field').className=c.key==='winter'?'frost':c.key==='summer'?'dry':c.key==='rain'?'rain':'';
-  $('#wT').textContent=w[0];$('#wS').textContent=w[1];$('#wS').style.fontSize=w[1].length>12?'19px':'23px';$('#warn').dataset.s=c.key;$('#wGo').textContent=w[2];
+  $('#wT').textContent=w[0];$('#wS').textContent=w[1];$('#wS').classList.toggle('sm',w[1].length>12);$('#warn').dataset.s=c.key;$('#wGo').textContent=w[2];
   show('warn');beep(880,.15,'sawtooth');setTimeout(()=>beep(660,.15,'sawtooth'),180);buzz([60,60,60]);
   $('#wGo').onclick=()=>{beep(620,.08);c.kind==='battle'?openSelect(c.key):openMatch(c.key)};
 }
@@ -1800,11 +1916,11 @@ function levelClear(){
 
 /* ===== 選角色＋PK（秋、春） ===== */
 const HELP={
- scarecrow:{n:'稻草人',say:'別過來',type:'偽裝系',ic:'👤',rare:'R',rareT:'普通',diff:'簡單',spd:1,mode:'single',pow:24,desc:'稻草人模仿人類的外型，讓小鳥以為農夫正在巡田而不敢靠近。這是一種<b>不傷害鳥類、也不污染土地</b>的傳統物理防鳥法，體現了農夫與自然和平共處的智慧。'},
+ scarecrow:{n:'稻草人',say:'別過來',type:'偽裝系',ic:'👤',rare:'R',rareT:'普通',diff:'簡單',spd:1,mode:'single',pow:24,desc:'稻草人模仿人類的外型，讓小鳥以為農夫正在巡田而不敢靠近。這是一種不傷害鳥類、也不污染土地的傳統物理防鳥法，體現了農夫與自然和平共處的智慧。'},
  cd:{n:'閃亮廢棄光碟',say:'閃瞎你的眼',type:'光學系',ic:'✴️',rare:'SR',rareT:'稀有',diff:'中等',spd:1.25,mode:'stun',pow:18,desc:'把家裡不要的舊光碟掛在田邊，風一吹就會反射出刺眼的七彩強光！鳥類的眼睛很怕突然的閃光，這招不僅省錢，更是落實「垃圾變黃金」的環保智慧。'},
  fire:{n:'驅鳥鞭炮',say:'我很狡"炸"的 嘻嘻～',type:'聲波系',ic:'📢',rare:'SSR',rareT:'稀有',diff:'難',spd:1.5,mode:'all',pow:16,desc:'瞬間嚇阻範圍最大、效果最強，但屬於消耗品且成本高，必須在最關鍵的收成期使用。'},
  lady:{n:'瓢蟲',say:'別過來',type:'捕食者',ic:'🐞',rare:'R',rareT:'普通',diff:'簡單',spd:1,mode:'single',pow:22,eff:{aphid:2,mildew:.5},desc:'這不只是一隻昆蟲，而是一位身穿紅底黑點重裝甲、手持雙刀的武士。他代表的是「生態平衡」與「鐵血秩序」。他的紅甲就是警戒色，警告所有害蟲：此路不通！'},
- teaoil:{n:'苦楝油',say:'油事膩',type:'守護者',ic:'🛡️',rare:'SR',rareT:'稀有',diff:'中等',spd:1.25,mode:'all',pow:13,desc:'從苦楝樹種子萃取的神秘金色藥水，散發著獨特的草本氣息。它不靠劇毒，而是用溫柔卻強大的植物能量，讓蚜蟲這些吸汁液的害蟲停止進食、慢慢退散，對瓢蟲這些好朋友影響很小，是守護春天麥田的全能王牌！'},
+ teaoil:{n:'苦茶油',say:'油事膩',type:'守護者',ic:'🛡️',rare:'SR',rareT:'稀有',diff:'中等',spd:1.25,mode:'all',pow:13,desc:'來自苦棟樹種子的神秘金色藥水，散發著獨特的草本氣息。它不靠劇毒，而是用溫柔卻強大的植物能量，在作物表面築起一層隱形結界，讓害蟲忘記進食、病菌無法呼吸，是守護冬季農園的最強全能王牌！'},
  soda:{n:'小蘇打水',say:'蘇打泡泡攻擊',type:'魔法師',ic:'🪄',rare:'SSR',rareT:'稀有',diff:'難',spd:1.5,mode:'single',pow:24,eff:{aphid:.5,mildew:2},desc:'潛伏在廚房裡的平民英雄，看似平凡無奇的白色粉末，溶於水後卻能施展改變環境酸鹼值的魔法。專門克制喜歡潮濕微酸環境的真菌大軍，是友善耕作裡最容易取得、對人體也超安全的居家守護者！'}
 };
 const BATTLES={
@@ -1817,11 +1933,18 @@ function renderSelect(){
   const k=BATTLES[SEL.key].helpers[SEL.i],h=HELP[k];
   const p=$('#cPic');p.innerHTML=pic(k);p.classList.remove('swap');void p.offsetWidth;p.classList.add('swap');
   $('#cSay').textContent=h.say;$('#cName').textContent=h.n;$('#cDesc').innerHTML=h.desc;$('#cDesc').classList.toggle('long',h.desc.replace(/<[^>]+>/g,'').length>80);
-  $('#cTypeIc').textContent=h.ic;$('#cType').textContent=h.type;$('#cRare').textContent=h.rare;$('#cRare').style.fontSize=h.rare.length>2?'17px':'22px';$('#cRareT').textContent=h.rareT;$('#cDiff').textContent=h.diff;{const R=RARE[h.rare]||RARE.SR;$('#cStat').textContent=`血量 ${R.hp}・受到的傷害 ×${R.def}`}
+  $('#select').dataset.h=k;$('#cTypeIc').innerHTML=TYPE_IC[h.type]||'';$('#cType').textContent=h.type;$('#cRare').textContent=h.rare;$('#cRare').style.fontSize=h.rare.length>2?'17px':'22px';$('#cRareT').textContent=h.rareT;$('#cDiff').textContent=h.diff;{const R=RARE[h.rare]||RARE.SR;$('#cStat').textContent=`血量 ${R.hp}・受到的傷害 ×${R.def}`}
 }
 let BT=null,raf=0;
 let ZONES=[[0,83,0,'沒打中…'],[83,140,.3,'差一點'],[140,272,1,'不錯！'],[272,536,1.5,'完美！'],[536,667,1,'不錯！'],[667,724,.3,'差一點'],[724,757,0,'沒打中…']];
 // 稀有度：R 血多耐打、SR 平衡、SSR 攻擊強但脆
+const TYPE_IC={
+ '偽裝系':'<svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="6.5" fill="#fff"/><path d="M17 18 L13 36 H27 L23 18Z" fill="#fff"/></svg>',
+ '光學系':'<svg viewBox="0 0 40 40"><path d="M20 4 L22.5 15 L32 8 L25 17.5 L36 20 L25 22.5 L32 32 L22.5 25 L20 36 L17.5 25 L8 32 L15 22.5 L4 20 L15 17.5 L8 8 L17.5 15Z" fill="#fff"/></svg>',
+ '聲波系':'<svg viewBox="0 0 40 40"><path d="M7 17 L19 12 V28 L7 23Z" fill="#fff"/><path d="M24 15 q3 5 0 10 M28 12 q5 8 0 16 M32 10 q6 10 0 20" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+ '捕食者':'<svg viewBox="0 0 40 40"><path d="M20 20 L34 12 A15 15 0 1 0 34 28Z" fill="#fff"/></svg>',
+ '守護者':'',
+ '魔法師':'<svg viewBox="0 0 40 40"><g fill="#fff"><circle cx="20" cy="9" r="6"/><circle cx="30.5" cy="16.6" r="6"/><circle cx="26.5" cy="29" r="6"/><circle cx="13.5" cy="29" r="6"/><circle cx="9.5" cy="16.6" r="6"/></g></svg>'};
 const RARE={R:{hp:120,def:.8},SR:{hp:100,def:1},SSR:{hp:80,def:1.25}};
 // 時機條：紅、黃、綠拆成一塊塊，每出招一次就隨機換位置、綠色變窄；第 3 招起色塊還會左右滑動
 function buildZones(turn){const L=757,g=Math.max(36,150-turn*22),y=Math.max(40,96-turn*10),r=56;
@@ -1830,14 +1953,14 @@ function buildZones(turn){const L=757,g=Math.max(36,150-turn*22),y=Math.max(40,9
   put(g,'g',1);put(y,'y',turn>=3?1:2);put(r,'r',2);pieces.sort((a,b)=>a.x-b.x);
   BT.zp=pieces;BT.drift=turn>=2?Math.min(160,(turn-1)*45):0;BT.off=0;
   const lo=Math.min(...pieces.map(p=>p.x)),hi=L-Math.max(...pieces.map(p=>p.x+p.w));BT.dmin=-lo;BT.dmax=hi;
-  const col={g:'#7fd9a6',y:'#f1d36b',r:'#ef8a80'};
+  const col=BT.hk==='scarecrow'?{g:'#22a161',y:'#faeb63',r:'#e85930'}:{g:'#a0ebbf',y:'#ebdda0',r:'#eba0a0'};
   $('#meter').innerHTML=`<div id="mzw">${pieces.map(p=>`<i style="left:${p.x}px;width:${p.w}px;background:${col[p.k]}"></i>`).join('')}</div>`}
 function zoneAt(x){const v=x-(BT.off||0),p=(BT.zp||[]).find(p=>v>=p.x&&v<=p.x+p.w);
   return p?{g:[0,0,1.5,'完美！'],y:[0,0,1,'不錯！'],r:[0,0,.3,'差一點']}[p.k]:[0,0,0,'沒打中…']}
 function startBattle(){
   const B=BATTLES[SEL.key],hk=B.helpers[SEL.i];
   const RR=RARE[HELP[hk].rare]||RARE.SR;BT={key:SEL.key,hk,h:HELP[hk],hp:RR.hp,max:RR.hp,def:RR.def,foes:B.foes.map(f=>({...f,max:f.hp,stun:false})),tgt:0,turn:0,busy:false,t0:performance.now(),x:0};
-  $('#pkIcL').innerHTML=pic(hk);$('#pkNameL').textContent=BT.h.n;$('#pkNameR').textContent=B.foeName;$('#pkIcR').innerHTML=pic(B.foeIc);
+  $('#battle').dataset.h=hk;$('#pkIcL').innerHTML=pic(hk);$('#pkNameL').textContent=BT.h.n;$('#pkNameR').textContent=B.foeName;$('#pkIcR').innerHTML=pic(B.foeIc);
   $('#hero').innerHTML=pic(hk);$('#pkMsg').textContent='點畫面讓圓圈停下！點怪獸可以換目標';
   buildZones(0);renderBattle();show('battle');cancelAnimationFrame(raf);raf=requestAnimationFrame(ringLoop);
 }
@@ -1998,7 +2121,7 @@ function stationHTML(){
   <div class="wl" style="left:686px;top:302px">點擊按鈕到綠線時分裝</div>
   <button id="bagBtn" aria-label="分裝按鈕" style="position:absolute;left:786px;top:328px;width:64px;height:46px;background:#e8573a;border:none;border-radius:16px 16px 4px 4px;box-shadow:inset -6px -6px 0 rgba(0,0,0,.12),inset 6px 6px 0 rgba(255,255,255,.18);z-index:4"></button>
   <div class="orderCard" style="left:640px;top:226px;width:290px" id="bagInfo"></div>`;
- return s.map((h,i)=>`<div class="st" style="left:${i*SW}px">${h}</div>`).join('')+`<div id="lump"></div><img class="hand" id="hand" src="${IMG.hand}" alt="" style="display:none">`;
+ return s.map((h,i)=>`<div class="st" style="left:${i*SW}px">${h}</div>`).join('')+`<svg id="pipeFix" width="5736" height="440" style="position:absolute;left:0;top:0;z-index:1;pointer-events:none"><rect x="1812" y="392" width="165" height="7" fill="#c3c4c6"/><rect x="1812" y="399" width="165" height="12" fill="#82999f"/><rect x="2863" y="381" width="126" height="15" fill="#acadaf"/><rect x="2863" y="396" width="126" height="11" fill="#82949e"/><rect x="4701" y="382" width="84" height="14" fill="#acadaf"/><rect x="4701" y="396" width="84" height="12" fill="#82949e"/></svg><div id="lump"></div><img class="hand" id="hand" src="${IMG.hand}" alt="" style="display:none">`;
 }
 const FSTEPS=['下麥篩選','潤麥','研磨','麥篩','調配','分裝'];
 let F=null;
