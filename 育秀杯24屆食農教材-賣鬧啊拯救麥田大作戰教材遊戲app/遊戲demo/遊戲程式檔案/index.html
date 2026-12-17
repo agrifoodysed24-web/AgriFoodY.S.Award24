@@ -106,7 +106,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .tool.sel{background:#fff;transform:translateY(-8px);box-shadow:0 6px 0 #555}
 .tool:active{transform:scale(.92)}.tool.shake{animation:no .3s}
 .pt{position:absolute;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:9;transition:transform .55s cubic-bezier(.2,.7,.4,1),opacity .55s}
-#dial{position:absolute;left:0;top:262px;width:180px;height:178px;pointer-events:none}
+#dial{position:absolute;left:0;top:240px;width:200px;height:200px;pointer-events:none}
 #mascotBtn{position:absolute;left:766px;top:285px;width:150px;height:155px}
 #hintBub{position:absolute;right:30px;top:196px;max-width:270px;min-width:190px;min-height:62px;background:var(--btn);border:1.5px solid #000;border-radius:18px;padding:8px 14px;font-size:15px;line-height:1.4;text-align:center;display:grid;place-items:center}
 #hintBub::after{content:'';position:absolute;right:66px;bottom:-21px;border:10px solid transparent;border-top:20px solid #000}
@@ -1050,7 +1050,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
   <div id="field"></div>
   <div class="tray1"></div><div class="tray2"></div>
   <div id="tools"></div>
-  <div id="dial"><img id="dialImg" alt="" style="position:absolute;inset:0;width:180px;height:178px"><svg id="dialHand" viewBox="0 0 180 178" style="position:absolute;inset:0;width:180px;height:178px"></svg></div>
+  <div id="dial"><img id="dialImg" alt="" style="position:absolute;left:0;bottom:0;width:auto;height:auto"><svg id="dialHand" viewBox="0 0 200 200" style="position:absolute;left:0;bottom:0;width:200px;height:200px;overflow:visible"></svg></div>
   <div id="hintBub">不懂的可以點我我會解答</div>
   <button id="mascotBtn" data-act="tipOpen" aria-label="小幫手"><img class="mascot" src="assets/characters/mascot.png" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain;object-position:bottom"></button>
   <div class="tip" id="tip"><div class="card"><h3 id="tipT"></h3><div id="tipB"></div><div style="text-align:right;margin-top:12px"><button class="btn" style="position:static;display:inline-grid;width:120px;height:46px;font-size:18px" data-act="tipClose">知道了</button></div></div></div>
@@ -1687,14 +1687,14 @@ $('#pbLayers').addEventListener('click',e=>{const d=e.target.closest('[data-pbdo
 /* ===== 第一關 ===== */
 const TOOLS={hoe:{f:'tool_hoe',n:'鋤頭'},seed:{f:'tool_seed',n:'麥種'},water:{f:'tool_water',n:'澆水'},hand:{f:'tool_glove',n:'拔草'},fert:{f:'tool_fertilizer',n:'有機肥'},sickle:{f:'tool_sickle',n:'收割'}};
 const SEASONS=[
- {n:'秋',nm:'秋天',k:'autumn',bg:'#f3e9b8',start:0,limit:40,tools:['hoe','seed','water'],sub:'播種的季節',
+ {n:'秋',nm:'秋天',k:'autumn',bg:'#f4eacb',start:0,limit:40,tools:['hoe','seed','water'],sub:'播種的季節',
   pre:[{tool:'hoe',from:0,to:1,txt:'用<b>鋤頭</b>翻土'},{tool:'seed',from:1,to:2,txt:'撒下<b>麥種</b>'},{tool:'water',from:2,to:3,txt:'<b>澆水</b>讓種子發芽'}],
   fact:'台灣的小麥大多在 11 月左右播種，大約 120～130 天就能收成。翻土讓土壤鬆軟透氣，種子才容易發芽、扎根。',crisis:{kind:'battle',key:'autumn'}},
- {n:'冬',nm:'冬天',k:'winter',bg:'#b8ecf5',start:4,limit:25,tools:['hand','water','hoe'],weeds:4,sub:'分蘗的季節',
+ {n:'冬',nm:'冬天',k:'winter',bg:'#b1ecf7',start:4,limit:25,tools:['hand','water','hoe'],weeds:4,sub:'分蘗的季節',
   pre:[{tool:'hand',weed:1,txt:'快把<b>雜草</b>拔掉'}],fact:'分蘗期麥苗基部會長出分枝，分蘗越多麥穗越多；雜草會跟小麥搶水、搶養分和陽光，要記得除草。',crisis:{kind:'match',key:'winter'}},
- {n:'早春',nm:'早春',k:'spring',bg:'#fde4ea',start:5,limit:30,tools:['fert','water','hand'],sub:'拔節抽穗的季節',
+ {n:'早春',nm:'早春',k:'spring',bg:'#ffedf1',start:5,limit:30,tools:['fert','water','hand'],sub:'拔節抽穗的季節',
   pre:[{tool:'fert',from:5,to:6,txt:'給麥子<b>有機肥</b>'}],fact:'拔節期莖一節節長高，最需要養分，所以要施有機肥；天氣溫暖潮濕，也最容易有蚜蟲和白粉病。',crisis:{kind:'battle',key:'spring'}},
- {n:'晚春',nm:'晚春',k:'latespring',bg:'#e4f1cf',start:6,postStart:7,limit:30,tools:['sickle','water','hand'],sub:'開花收成的季節',
+ {n:'晚春',nm:'晚春',k:'latespring',bg:'#a9bf53',start:6,postStart:7,limit:30,tools:['sickle','water','hand'],sub:'開花收成的季節',
   pre:[{tool:'water',from:6,to:7,txt:'麥子在開花灌漿，幫它<b>澆水</b>讓麥粒飽滿'}],rainCue:'麥粒變金黃了……咦？天空怎麼暗下來，開始下雨了！',post:[{tool:'sickle',from:7,to:8,txt:'麥穗金黃了，<b>收割</b>吧'}],fact:'麥穗變成金黃色、麥粒變硬，就代表可以收割了！台灣天氣比較暖，小麥大約 3 月就收割，剛好趕在春雨季和下一期稻作之前。',crisis:{kind:'match',key:'rain'}}
 ];
 const NEXT=['迎接冬天','迎接早春','迎接晚春','前往工廠'];
@@ -1723,12 +1723,15 @@ function beginSeason(){
   if(S.pre.length)startTasks(S.pre,S.rainCue?()=>{setBub(S.rainCue);$('#field').className='rain';beep(300,.25,'triangle');setTimeout(triggerCrisis,2200)}:triggerCrisis);else{setBub('麥子快熟了……咦？怎麼開始下雨了！');setTimeout(triggerCrisis,1300)}
 }
 function drawDial(){
-  const S=SEASONS[G.season];const C={autumn:['#e0915a','#f5c94a','#f5c94a'],winter:['#9fd6e6','#e8f8fb','#ffffff'],spring:['#f39bb0','#ffd3dd','#ff7f9f'],latespring:['#9cc96b','#e9f1c4','#5aa9e6']}[S.k];
-  const k=G.limit?1-G.t/G.limit:0,ang=(-80+70*k)*Math.PI/180,r=122,cx=0,cy=178;
-  const ax=cx+Math.cos(ang)*r,ay=cy+Math.sin(ang)*r,bx=cx+Math.cos(ang)*(r-42),by=cy+Math.sin(ang)*(r-42);
-  const deco={秋:[[30,20],[150,128]].map(([x,y])=>`<path d="M${x} ${y} q14 -18 30 -4 q-4 18 -30 4z" fill="${C[2]}"/>`).join(''),冬:[[34,22],[150,120]].map(([x,y])=>`<g stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M${x-12} ${y} h24 M${x} ${y-12} v24 M${x-8} ${y-8} l16 16 M${x+8} ${y-8} l-16 16"/></g>`).join(''),春:[[34,22],[150,124]].map(([x,y])=>`<g fill="${C[2]}">${[0,72,144,216,288].map(a=>`<circle cx="${x+9*Math.cos(a*Math.PI/180)}" cy="${y+9*Math.sin(a*Math.PI/180)}" r="7"/>`).join('')}<circle cx="${x}" cy="${y}" r="5" fill="#fff"/></g>`).join(''),夏:`<g fill="#ffde4a" stroke="#e8a92e" stroke-width="2"><circle cx="40" cy="24" r="12"/></g>`}[S.n];
-  $('#dialImg').src=AS+'season/dial_'+S.k+'.svg';
-  $('#dialHand').innerHTML=`<path d="M${ax} ${ay} L${bx} ${by}" stroke="#000" stroke-width="9"/><path d="M${bx} ${by} l${Math.cos(ang+2.6)*-16} ${Math.sin(ang+2.6)*-16} M${bx} ${by} l${Math.cos(ang-2.6)*-16} ${Math.sin(ang-2.6)*-16}" stroke="#000" stroke-width="9" stroke-linecap="round"/><text x="20" y="128" font-size="36" font-family="Noto Sans TC,sans-serif">${S.n}</text><text x="14" y="160" font-size="14" font-family="Noto Sans TC,sans-serif">剩 ${Math.ceil(G.t)} 秒</text>`;
+  // 四季輪盤：使用者設計圖（assets/season/dial_*.png，左下角為圓心），箭頭依剩餘時間轉動
+  const S=SEASONS[G.season];const k=G.limit?1-G.t/G.limit:0,ang=(-80+70*k)*Math.PI/180;
+  const col=S.k==='winter'?'#000':'#8e6a40',inward=S.k==='winter';
+  const r0=inward?150:92,r1=inward?100:140;  // 箭頭從 r0 指向 r1
+  const ux=Math.cos(ang),uy=Math.sin(ang),px=-uy,py=ux,cy=200;
+  const P=(r,o)=>[(ux*r+px*o).toFixed(1),(cy+uy*r+py*o).toFixed(1)].join(' ');
+  const dir=r1>r0?1:-1,hb=r1-dir*24;
+  $('#dialImg').src=AS+'season/dial_'+S.k+'.png';
+  $('#dialHand').innerHTML=`<path d="M${P(r0,-6)} L${P(hb,-6)} L${P(hb,-14)} L${P(r1,0)} L${P(hb,14)} L${P(hb,6)} L${P(r0,6)}Z" fill="${col}" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>`;
 }
 function wheat(h,col,head,n=7){let s='';for(let i=0;i<n;i++){const x=10+i*(80/(n-1)),hh=h*rnd(.85,1.05);s+=`<path d="M${x} 96 q${rnd(-3,3)} -${hh/2} 0 -${hh}" stroke="${col}" stroke-width="3" fill="none"/><path d="M${x} ${96-hh*.45} q-8 -6 -11 -13 M${x} ${96-hh*.3} q8 -6 11 -13" stroke="${col}" stroke-width="2.5" fill="none"/>${head?`<ellipse cx="${x}" cy="${96-hh}" rx="4.5" ry="11" fill="${head}"/>`:''}`}return s}
 const SOIL='<rect width="100" height="100" fill="#8b5a3c"/>'+[0,1,2,3,4].map(i=>`<path d="M0 ${12+i*20} H100" stroke="#6d4532" stroke-width="5"/>`).join('');
