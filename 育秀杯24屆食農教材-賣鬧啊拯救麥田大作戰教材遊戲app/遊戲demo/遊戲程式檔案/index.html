@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="麥鬧啊">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/ui/icon_180.png">
 <title>麥鬧啊！拯救麥田大作戰</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -1414,6 +1419,11 @@ const W=956,H=440;
 let scale=1,rotDismiss=false;
 function fit(){const wr=$('#wrap'),w=wr.clientWidth,h=wr.clientHeight;scale=Math.min(w/W,h/H);stage.style.transform=`translate(-50%,-50%) scale(${scale})`;$('#rotate').classList.toggle('on',h>w&&w<820&&!rotDismiss)}
 addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,200));fit();
+// 全螢幕：手機上第一次點畫面時自動進入（Android 等支援的瀏覽器會藏起網址列並鎖橫向；iPhone Safari 不支援，請用「加入主畫面」）
+(function(){const isPhone=matchMedia('(pointer:coarse)').matches;if(!isPhone)return;
+ const go=()=>{const d=document.documentElement,rq=d.requestFullscreen||d.webkitRequestFullscreen;
+  if(!document.fullscreenElement&&!document.webkitFullscreenElement&&rq){try{const p=rq.call(d,{navigationUI:'hide'});if(p&&p.then)p.then(()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}setTimeout(fit,250)}).catch(()=>{})}catch(e){}}};
+ addEventListener('pointerup',go,{passive:true});addEventListener('fullscreenchange',()=>setTimeout(fit,200));})();
 $('#rotOk').onclick=()=>{rotDismiss=true;fit()};
 
 /* ===== 自畫角色（春天幫手、春天怪獸、小幫手） ===== */
