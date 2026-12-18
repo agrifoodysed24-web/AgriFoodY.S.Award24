@@ -1128,6 +1128,21 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 #battle #meter{left:99px!important;top:370px!important;width:757px!important;height:39px!important;border-radius:20px!important;background:#fff!important;overflow:hidden}
 #battle #meter #mzw i{border-radius:0!important}
 #battle #ringEl{width:86px!important;height:86px!important;margin-left:-43px!important;top:346px!important;box-sizing:border-box;border:8px solid #fff!important}
+
+/* 選角左右箭頭：不播進場與按壓縮放（避免剛進畫面或點邊緣時點不到），可點範圍加大 */
+#select .chev{animation:none!important;transition:filter .08s;z-index:5}
+#select .chev::after{content:'';position:absolute;inset:-18px -22px}
+#select .chev:active{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) brightness(.85)}
+
+/* ===== 新手遊玩說明（第一次種田／戰鬥／消消樂各示範一次）===== */
+#coach{position:absolute;inset:0;z-index:60;display:none}
+#coach.on{display:block}
+#coach .cHole{position:absolute;border-radius:18px;box-shadow:0 0 0 2000px rgba(30,20,10,.55);border:3px solid #fff;transition:all .35s ease;pointer-events:none}
+#coach .cHand{position:absolute;left:0;top:0;width:64px;pointer-events:none;z-index:2;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+#coach .cBub{position:absolute;width:330px;padding:14px 18px 12px;border-radius:18px;background:#fbe9dd;border:4px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.25);color:#5d3d2e;font-size:18px;line-height:26px;transition:left .3s,top .3s}
+#coach .cBub b{color:#e85930}
+#coach .cStep{font-size:12px;color:#a0745a;margin-bottom:4px}
+#coach .cBub .greenCap{position:relative;left:auto;top:auto;width:130px;height:44px;font-size:20px;margin:10px 0 0 auto}
 </style>
 </head>
 <body>
@@ -1394,6 +1409,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
   <p id="resTxt" style="font-size:15px;line-height:1.6;margin:4px 30px 14px"></p>
   <button class="btn" style="position:static;display:inline-grid;width:200px;height:56px;font-size:20px" data-act="resMap">回到地圖</button>
 </div></div>
+<div id="coach"><div class="cHole"></div><img class="cHand" src="assets/ui/hand_pointer.png" alt=""><div class="cBub"><div class="cStep"></div><p style="margin:0"></p><button class="greenCap" id="coachNext">下一步</button></div></div>
 </div></div>
 
 <div id="rotate"><div><div class="ph">📱</div><p>把手機轉成橫向來玩喔！</p><button class="btn" id="rotOk" style="position:static;display:inline-grid;width:140px;height:48px;font-size:18px;color:#000">直接玩</button></div></div>
@@ -1445,6 +1461,58 @@ function savePoint(label){
 const store=()=>{save.time=Date.now();try{localStorage.setItem('maiNao2_save',JSON.stringify(save));localStorage.setItem('maiNao2_opt',JSON.stringify(opt))}catch(e){}};
 const storeOpt=()=>{try{localStorage.setItem('maiNao2_opt',JSON.stringify(opt))}catch(e){}};
 
+
+/* ===== 新手遊玩說明 ===== */
+function stRect(el){const r=el.getBoundingClientRect(),s=stage.getBoundingClientRect(),k=s.width/956;return{x:(r.left-s.left)/k,y:(r.top-s.top)/k,w:r.width/k,h:r.height/k}}
+let CO=null;
+function coach(key,steps,done){
+  save.tut=save.tut||{};if(save.tut[key])return done&&done();
+  const box=$('#coach'),hole=box.querySelector('.cHole'),hd=box.querySelector('.cHand'),bub=box.querySelector('.cBub');
+  CO={i:0,steps,done,key,anim:null};box.classList.add('on');
+  const show1=()=>{const st=CO.steps[CO.i];const tg=typeof st.t==='function'?st.t():st.t;const el=typeof tg==='string'?$(tg):tg;
+    const r=el&&el.getBoundingClientRect?stRect(el):(tg||{x:0,y:0,w:956,h:440});const pad=st.pad??8;
+    Object.assign(hole.style,{left:(r.x-pad)+'px',top:(r.y-pad)+'px',width:(r.w+pad*2)+'px',height:(r.h+pad*2)+'px'});
+    bub.querySelector('.cStep').textContent=`新手說明 ${CO.i+1}/${CO.steps.length}`;bub.querySelector('p').innerHTML=st.txt;
+    $('#coachNext').textContent=CO.i===CO.steps.length-1?'開始玩！':'下一步';
+    const bh=bub.offsetHeight||150,below=r.y+r.h+pad+14,above=r.y-pad-14-bh;
+    let by=st.bub==='above'?above:st.bub==='below'?below:(below+bh<=430?below:above);by=Math.max(8,Math.min(440-bh-8,by));
+    let bx=Math.max(8,Math.min(956-338-8,r.x+r.w/2-165));if(st.bx!=null)bx=st.bx;if(st.by!=null)by=st.by;
+    bub.style.left=bx+'px';bub.style.top=by+'px';
+    if(CO.anim)CO.anim.cancel();
+    const pt=st.hand?(typeof st.hand==='function'?st.hand(r):st.hand):null;
+    if(!pt){hd.style.display='none';return}hd.style.display='block';
+    const T=(x,y,sc=1)=>`translate(${x-24}px,${y-13}px) scale(${sc})`;
+    if(pt.to){CO.anim=hd.animate([{transform:T(pt.x,pt.y),opacity:0,offset:0},{transform:T(pt.x,pt.y),opacity:1,offset:.15},{transform:T(pt.x,pt.y,.9),offset:.25},{transform:T(pt.to.x,pt.to.y,.9),offset:.65},{transform:T(pt.to.x,pt.to.y),opacity:1,offset:.8},{transform:T(pt.to.x,pt.to.y),opacity:0,offset:1}],{duration:1800,iterations:Infinity})}
+    else CO.anim=hd.animate([{transform:T(pt.x,pt.y)},{transform:T(pt.x,pt.y,.85),offset:.3},{transform:T(pt.x,pt.y),offset:.5},{transform:T(pt.x,pt.y)}],{duration:1100,iterations:Infinity})};
+  CO.show=show1;show1();
+}
+$('#coachNext').addEventListener('click',e=>{e.stopPropagation();if(!CO)return;CO.i++;if(CO.i<CO.steps.length){CO.show();return}
+  const c=CO;CO=null;if(c.anim)c.anim.cancel();$('#coach').classList.remove('on');save.tut[c.key]=1;store();c.done&&c.done()});
+['pointerdown','pointerup','click'].forEach(ev=>$('#coach').addEventListener(ev,e=>{if(!e.target.closest('#coachNext'))e.stopPropagation()}));
+const ctr=r=>({x:r.x+r.w/2,y:r.y+r.h/2});
+function coachField(){const t=G.tasks[G.ti];if(!t)return;const was=G.paused;G.paused=true;
+  const pi=G.plots.findIndex(p=>isTarget(p,t));
+  coach('field',[
+   {t:()=>$(`#tools [data-tool="${t.tool}"]`),txt:`第一次下田！先點下面的「<b>${TOOLS[t.tool].n}</b>」工具。`,hand:ctr,bub:'above'},
+   {t:()=>$(`[data-plot="${Math.max(0,pi)}"]`),txt:'再點<b>田地</b>，這塊田的工作就完成了。發亮的田都要做到喔！',hand:ctr},
+   {t:'#dial',pad:0,txt:'左下角的<b>四季輪盤</b>是時間，箭頭轉完之前要把工作做完！',bub:'above',bx:220},
+   {t:'#hintBub',txt:'不知道要做什麼，就點<b>小麥的對話框</b>，他會告訴你。',hand:ctr}],()=>{G.paused=was});
+}
+function coachBattle(){const g=()=>[...$$('#mzw i')].find(i=>/34, 161, 97|22a161/.test(i.style.background));
+  coach('battle',[
+   {t:'#meter',pad:10,txt:'這是<b>出招條</b>，白色圓圈會一直左右跑。',bub:'above'},
+   {t:()=>g()||$('#meter'),pad:10,txt:'圓圈跑到<b>綠色</b>時，點畫面任何地方出招！綠色傷害最高，黃色普通，紅色最少，白色會打空。',hand:ctr,bub:'above'},
+   {t:()=>{const rs=$$('#foes .foe').map(stRect);const x=Math.min(...rs.map(r=>r.x)),y=Math.min(...rs.map(r=>r.y)),x2=Math.max(...rs.map(r=>r.x+r.w)),y2=Math.max(...rs.map(r=>r.y+r.h));return{x,y,w:x2-x,h:y2-y}},pad:6,txt:'點<b>小鳥</b>可以換攻擊目標（頭上有紅色小箭頭的就是目標）。把敵人的血條打光就贏了！',hand:()=>ctr(stRect($$('#foes .foe')[1]||$$('#foes .foe')[0])),bx:150,by:200}]);
+}
+function coachMatch(){let mv=null;
+  for(let r=0;r<N&&!mv;r++)for(let c=0;c<N&&!mv;c++)for(const[dr,dc]of[[0,1],[1,0]]){const r2=r+dr,c2=c+dc;if(r2>=N||c2>=N)continue;sw([r,c],[r2,c2]);const ok=findM().size>0;sw([r,c],[r2,c2]);if(ok){mv=[[r,c],[r2,c2]];break}}
+  const tile=([r,c])=>$(`#board .tile[data-r="${r}"][data-c="${c}"]`);
+  coach('match',[
+   {t:()=>{const a=stRect(tile(mv[0])),b=stRect(tile(mv[1]));return{x:Math.min(a.x,b.x),y:Math.min(a.y,b.y),w:Math.max(a.x+a.w,b.x+b.w)-Math.min(a.x,b.x),h:Math.max(a.y+a.h,b.y+b.h)-Math.min(a.y,b.y)}},
+    txt:'把<b>相鄰的兩格</b>交換位置：手指按住一格往旁邊滑，或先點一格再點旁邊那格。',hand:()=>{const a=ctr(stRect(tile(mv[0]))),b=ctr(stRect(tile(mv[1])));return{...a,to:b}},bx:60},
+   {t:'#board',pad:4,txt:'橫的或直的連成<b>三個一樣</b>就會消除，還會攻擊左邊的寒流！',bx:60,by:150},
+   {t:'#mHp',pad:8,txt:'把上面的<b>紅色血條</b>打光就過關了！',bub:'below'}]);
+}
 /* ===== 聲音（按鍵音效）與背景音樂、震動 ===== */
 let ac=null,bgmGain=null,bgmOn=false;
 function ctx(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}return ac}
@@ -1567,10 +1635,10 @@ function mgWipe(old,el,kind){
   requestAnimationFrame(draw);
 }
 function popBtns(el){if(!el)return;
-  [...el.querySelectorAll('.bar,.info,.orderCard,.slot,.hb,.pkIcon,.mleft,.clrT,.btn:not(.cta),.ib,.mt,.chev,.tool,.wc')].forEach((b,i)=>{sizeFx(b);b.classList.remove('pop');void b.offsetWidth;b.style.animationDelay=(100+i*45)+'ms';b.classList.add('pop');setTimeout(()=>{b.classList.remove('pop');b.style.animationDelay=''},900+i*55)});
+  [...el.querySelectorAll('.bar,.info,.orderCard,.slot,.hb,.pkIcon,.mleft,.clrT,.btn:not(.cta),.ib,.mt,.tool,.wc')].forEach((b,i)=>{sizeFx(b);b.classList.remove('pop');void b.offsetWidth;b.style.animationDelay=(100+i*45)+'ms';b.classList.add('pop');setTimeout(()=>{b.classList.remove('pop');b.style.animationDelay=''},900+i*55)});
 }
 // 按鈕 Q 彈
-const BSEL='.btn,.ib,.mt,.pb,.pm,.tool,.chev,.sp';let pressed=null;
+const BSEL='.btn,.ib,.mt,.pb,.pm,.tool,.sp';let pressed=null;
 stage.addEventListener('pointerdown',e=>{const b=e.target.closest(BSEL);if(!b||b.disabled||RM)return;sizeFx(b);b.classList.remove('jelly','pop');b.classList.add('press');pressed=b},true);
 const release=()=>{const b=pressed;if(!b)return;pressed=null;b.classList.remove('press');void b.offsetWidth;b.classList.add('jelly');setTimeout(()=>b.classList.remove('jelly'),640)};
 stage.addEventListener('pointerup',release,true);stage.addEventListener('pointercancel',release,true);
@@ -1899,7 +1967,7 @@ function plotSVG(p){return `<img src="${AS}field/${PLOTS[p.s]}.svg" alt="" dragg
 const isTarget=(p,t)=>t.weed?p.weed:p.s===t.from;
 function renderField(){const t=G.tasks[G.ti];$('#field').innerHTML=G.plots.map((p,i)=>`<button class="plot ${G.run&&t&&isTarget(p,t)?'hint':''}" data-plot="${i}" aria-label="田地${i+1}">${plotSVG(p)}</button>`).join('')}
 function setBub(h){$("#hintBub").innerHTML="<div>"+h+"</div>"}
-function startTasks(list,done){G.late=false;G.tasks=list.map(t=>({...t,_done:0,_total:t.weed?G.plots.filter(p=>p.weed).length:6}));G.ti=0;G.onDone=done;G.run=true;G.tool=null;$$('.tool').forEach(t=>t.classList.remove('sel'));updateTask();renderField()}
+function startTasks(list,done){setTimeout(()=>{if(G&&G.season===0&&cur==='game'&&!(save.tut&&save.tut.field))coachField()},700);G.late=false;G.tasks=list.map(t=>({...t,_done:0,_total:t.weed?G.plots.filter(p=>p.weed).length:6}));G.ti=0;G.onDone=done;G.run=true;G.tool=null;$$('.tool').forEach(t=>t.classList.remove('sel'));updateTask();renderField()}
 function updateTask(){const t=G.tasks[G.ti];bump($('#hintBub'));if(!t){setBub('做得好！');return}setBub(`${t.txt}　${t._done}/${t._total}<br><span style="font-size:11px;color:#555">不懂的可以點我</span>`)}
 $('#tools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b||!G)return;G.tool=b.dataset.tool;$$('.tool').forEach(t=>t.classList.toggle('sel',t===b));beep(500,.05);buzz(10)});
 $('#field').addEventListener('click',e=>{
@@ -1986,9 +2054,11 @@ const TYPE_IC={
  '魔法師':'<svg viewBox="0 0 40 40"><g fill="#fff"><circle cx="20" cy="9" r="6"/><circle cx="30.5" cy="16.6" r="6"/><circle cx="26.5" cy="29" r="6"/><circle cx="13.5" cy="29" r="6"/><circle cx="9.5" cy="16.6" r="6"/></g></svg>'};
 const RARE={R:{hp:120,def:.8},SR:{hp:100,def:1},SSR:{hp:80,def:1.25}};
 // 時機條：紅、黃、綠拆成一塊塊，每出招一次就隨機換位置、綠色變窄；第 3 招起色塊還會左右滑動
-function buildZones(turn){  // 時機條：照使用者設計（白｜紅｜黃｜綠｜黃｜紅｜白，左右對稱）
-  const pieces=[{x:83,w:57,k:'r'},{x:140,w:132,k:'y'},{x:272,w:264,k:'g'},{x:536,w:131,k:'y'},{x:667,w:57,k:'r'}];
-  BT.zp=pieces;BT.drift=0;BT.off=0;BT.dmin=0;BT.dmax=0;
+function buildZones(turn){  // 時機條：使用者設計的對稱色塊，三種排列來回切換（1→2→3→2→1→…），不亂跑
+  const L=757,V=[{x0:83,g:264,y:132},{x0:152,g:216,y:120},{x0:66,g:168,y:108}];
+  const seq=[0,1,2,1],v=V[seq[turn%4]],r=57,y=v.y,g=v.g,x0=v.x0,W=r*2+y*2+g;
+  const pieces=[{x:x0,w:r,k:'r'},{x:x0+r,w:y,k:'y'},{x:x0+r+y,w:g,k:'g'},{x:x0+r+y+g,w:y,k:'y'},{x:x0+r+y*2+g,w:r,k:'r'}];
+  BT.zp=pieces;BT.off=0;BT.drift=0;BT.dmin=0;BT.dmax=0;
   const col={g:'#22a161',y:'#faeb63',r:'#e85930'};
   $('#meter').innerHTML=`<div id="mzw">${pieces.map(p=>`<i style="left:${p.x}px;width:${p.w}px;background:${col[p.k]}"></i>`).join('')}</div>`}
 function zoneAt(x){const v=x-(BT.off||0),p=(BT.zp||[]).find(p=>v>=p.x&&v<=p.x+p.w);
@@ -1999,7 +2069,7 @@ function startBattle(){
   $('#battle').dataset.h='pk';  // 稻草人也用 PK 版面（使用者指定，跟其他角色一樣）
   $('#pkIcL').innerHTML=pic(hk);$('#pkNameL').textContent=BT.h.n;$('#pkNameR').textContent=B.foeName;$('#pkIcR').innerHTML=pic(B.foeIc);
   $('#hero').innerHTML=pic(hk);$('#pkMsg').textContent='點畫面讓圓圈停下！點怪獸可以換目標';
-  buildZones(0);renderBattle();show('battle');cancelAnimationFrame(raf);raf=requestAnimationFrame(ringLoop);
+  buildZones(0);renderBattle();show('battle');cancelAnimationFrame(raf);raf=requestAnimationFrame(ringLoop);setTimeout(()=>{if(cur==='battle')coachBattle()},700);
 }
 function renderBattle(){
   $('#foes').innerHTML=BT.foes.map((f,i)=>`<div class="foe ${f.hp<=0?'dead':''} ${i===BT.tgt&&BT.h.mode!=='all'?'tgt':''}" data-f="${i}" style="left:${f.x}px;top:${f.y-20}px"><div class="hb rd s" style="width:88px;margin:0 auto 4px"><i style="width:${Math.max(0,f.hp/f.max*100)}%"></i></div><div class="fi">${pic(f.p)}</div>${f.stun?'<span class="stun">💫</span>':''}</div>`).join('');
@@ -2036,7 +2106,7 @@ async function attack(){
   for(const f of BT.foes){if(f.hp<=0)continue;if(f.stun){f.stun=false;floatTxt('暈眩中',f.x+10,f.y-10,'#7a5fd0');continue}
     const fe=$(`[data-f="${BT.foes.indexOf(f)}"] .fi`);if(fe)fe.animate([{transform:'none'},{transform:'translateX(16px) scale(1.12,.86)',offset:.3,easing:'ease-out'},{transform:'translate(-110px,-46px) scale(.9,1.12)',offset:.58,easing:'ease-in'},{transform:'translate(-150px,0) scale(1.14,.86)',offset:.72},{transform:'translateX(-30px) scale(.97,1.03)',offset:.88},{transform:'none'}],{duration:520});await wait(330);{const dm=Math.round(f.atk*BT.def);BT.hp=Math.max(0,BT.hp-dm);floatTxt('-'+dm,210,150,BT.def>1?'#e04848':BT.def<1?'#3a8a3a':null)}hero.classList.remove('hurt');void hero.offsetWidth;hero.classList.add('hurt');floatTxt('-'+f.atk,260,150);beep(150,.12,'sawtooth');buzz(40);$('#pkMsg').textContent=`${f.n}攻擊！`;renderBattle();await wait(420)}
   if(BT.hp<=0){buzz([80,40,80]);$('#pkMsg').textContent='撐不住了…再試一次！';beep(200,.4,'sawtooth',-120);await wait(1200);openSelect(BT.key);toast('換個幫手或抓準時機再挑戰！',2200);return}
-  BT.turn++;buildZones(BT.turn);BT.busy=false;BT.t0=performance.now();$('#pkMsg').textContent=BT.turn>=2?'色塊會亂跑了！看準綠色再點':'換你了！點畫面讓圓圈停下';
+  BT.turn++;buildZones(BT.turn);BT.busy=false;BT.t0=performance.now();$('#pkMsg').textContent=BT.turn>=2?'色塊換位置了！看準綠色再點':'換你了！點畫面讓圓圈停下';
 }
 
 /* ===== 消消樂（冬、夏） ===== */
@@ -2051,7 +2121,7 @@ function openMatch(key){
   M={key,D,nt,grid:[],left:D.hp,shown:D.hp,moves:D.moves,busy:false,sel:null,els:new Map()};
   $('#boss').innerHTML=`<img src="${IMG[D.boss]}" alt="">`;$('#hazard').innerHTML=`<img src="${IMG[D.hazard]}" alt="">`;
   do{M.grid=Array.from({length:N},()=>Array.from({length:N},()=>({id:uid++,t:Math.floor(Math.random()*nt)})))}while(findM().size||!hasMove());
-  $('#board').innerHTML='';M.els.clear();show('match');renderM();renderMInfo();
+  $('#board').innerHTML='';M.els.clear();show('match');renderM();renderMInfo();setTimeout(()=>{if(cur==='match')coachMatch()},700);
 }
 function renderMInfo(){const sl=Math.max(0,M.shown!=null?M.shown:M.left);if($('#mLeft').textContent!=String(sl)){$('#mLeft').textContent=sl;bump($('#mLeft'))}if($('#mMoves').textContent!=String(M.moves)){$('#mMoves').textContent=M.moves;bump($('#mMoves'))}$('#mHp i').style.width=Math.max(0,sl/M.D.hp*100)+'%'}
 function renderM(){
