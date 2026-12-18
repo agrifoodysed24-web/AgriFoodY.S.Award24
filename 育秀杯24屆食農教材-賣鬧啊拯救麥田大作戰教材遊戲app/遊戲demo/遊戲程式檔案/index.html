@@ -793,11 +793,13 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
    BANNED  縮放彈出、淡入、灰色陰影、白色貼紙邊、光澤 */
 :root{--paper-up:linear(0, 0.024, 0.087, 0.18, 0.297, 0.431, 0.574, 0.72, 0.861, 0.993, 1.091, 1.124, 1.095, 1.032, 0.971, 0.936, 0.936, 0.964, 1.003, 1.033, 1.043, 1.032, 1.009, 0.986, 0.974, 0.975, 0.987, 1.002, 1.013, 1.016, 1.011, 1.003, 0.995, 0.992, 0.993, 0.996, 1, 1.002, 1.003, 1.002, 1);
  --paper-down:linear(0, -0.02, -0.017, 0.003, 0.031, 0.065, 0.105, 0.15, 0.199, 0.251, 0.306, 0.362, 0.419, 0.477, 0.536, 0.594, 0.652, 0.708, 0.764, 0.818, 0.871, 0.922, 0.971, 0.997, 0.989, 0.986, 0.987, 0.991, 0.998, 1, 1, 1, 1)}
-.pl{transition:transform .8s var(--paper-down) var(--d,0ms),opacity .08s calc(var(--d,0ms) + .7s)!important}
+.pl{transition:transform .8s var(--paper-down) var(--d,0ms),opacity .08s calc(var(--d,0ms) + .8s)!important}
 .pl.up{transition:transform 1s var(--paper-up) var(--d,0ms),opacity .06s var(--d,0ms)!important}
 .pl img{filter:drop-shadow(0 0 .55px rgba(74,44,34,.95)) drop-shadow(1px 1.3px 0 rgba(74,44,34,.7)) drop-shadow(7px 9px 7px rgba(160,96,44,.26))!important}
 .pbPage{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)'/%3E%3C/svg%3E"),linear-gradient(90deg,#fffdf6 80%,#efe6d2)!important}
 .pbPage.R{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)'/%3E%3C/svg%3E"),linear-gradient(270deg,#fffdf6 80%,#efe6d2)!important}
+/* 不穿模：卡片是往後倒（攤平時躺在絞鏈後面），所以立起時「前面的先立」、收起時「後面的先倒」，
+   轉動途中前面那張永遠比後面那張更直，彼此不會穿過；攤平時前面的卡疊在上面（--z 較大） */
 @media (prefers-reduced-motion:reduce){.pl,.pl.up{transition:opacity .2s!important}}
 /* ===== 立體書：真書的弧度與光影 =====
    書頁在中縫處向下彎進書脊（兩段折面），左上方主光：中縫陰影、書頁隆起處亮帶、外緣微暗；
@@ -1815,7 +1817,7 @@ function pbLayer(cls,x,hy,w,h,html){const d=document.createElement('div');d.clas
 const PSFX=window.PaperSound?new PaperSound({volume:.9}):null;
 addEventListener('pointerdown',()=>{try{PSFX&&PSFX.unlock()}catch(e){}},{capture:true});
 function paperFlap(size,up){try{if(PSFX&&!opt.mute&&opt.sfx>0){PSFX.chain&&(PSFX.chain.master.gain.value=0.855*2*.9*Math.min(1,opt.sfx/.6));PSFX.flap({size,up})}}catch(e){}}
-const pbUp=(els,gap,cb)=>{paperFlap(.55,true);els.forEach((el,k)=>{el.style.transitionDelay=(k*gap)+'ms';el.style.setProperty('--d',(k*gap)+'ms');el.classList.add('up')});setTimeout(()=>{els.forEach(el=>{el.style.transitionDelay='';el.style.removeProperty('--d')});cb&&cb()},els.length*gap+900)};
+const pbUp=(els,gap,cb)=>{paperFlap(.55,true);els.forEach((el,k)=>{el.style.transitionDelay=(k*gap)+'ms';el.style.setProperty('--d',(k*gap)+'ms');el.style.setProperty('--z',(1+(els.length-k)*.8)+'px');el.classList.add('up')});setTimeout(()=>{els.forEach(el=>{el.style.transitionDelay='';el.style.removeProperty('--d')});cb&&cb()},els.length*gap+900)};
 const pbDown=(els,gap,cb)=>{paperFlap(.55,false);els.forEach((el,k)=>{el.style.transitionDelay=(k*gap)+'ms';el.style.setProperty('--d',(k*gap)+'ms');el.classList.remove('up')});setTimeout(()=>{els.forEach(el=>{el.style.transitionDelay='';el.style.removeProperty('--d')});cb&&cb()},els.length*gap+820)};
 function popBook(theme,onEnd){
   if(PB)clearInterval(PB.typ);
@@ -1835,8 +1837,7 @@ function popBook(theme,onEnd){
            pbLayer('scMai',196,330,150,228,im('../characters/mai_farm.png','小麥')),
            pbLayer('scCrop',470,360,312,70,im(`scene_${T.scene||theme}_crop.svg`))];
   }else PB.sc=[L('scTrees',sn.trees,im(sn.trees.f+'.png')),L('scGround',sn.hills,im(sn.hills.f+'.png')),
-         L('scField',sn.field,im(sn.field.f+'.png')),L('scMai',sn.boy,im('../characters/mai_farm.png','小麥'))];   // 由後往前：樹→山丘→田→小麥
-  PB.sc.forEach((e,i,A)=>e.style.setProperty('--z',(1+(A.length-i)*.8)+'px'));   // 不穿模：攤平時後面的卡疊在上面，不會跟前面的卡搶同一層
+         L('scField',sn.field,im(sn.field.f+'.png')),L('scMai',sn.boy,im('../characters/mai_farm.png','小麥'))];   // PB.sc 由後往前排：樹→山丘→田→小麥（立起時反過來，前面的先立）
   // 第 2 跨頁：白板對話（白板、兩側角色、對話框）
   PB.board=pbLayer('wbl',232,250,542,388,`<div class="wb"><div class="wbLeg l"></div><div class="wbLeg r"></div><div class="wbFrame"><div class="wbSurf"><div class="wbCont" id="wbCont"></div></div></div>
      <div class="wbTray"><button class="pbArr" data-act="pbPrev" aria-label="上一頁">←</button><div id="pbDots"></div><button class="pbArr" data-act="pbNext" id="pbNextB" aria-label="下一頁">→</button></div></div>`);
@@ -1856,15 +1857,15 @@ function popBook(theme,onEnd){
     paperFlap(.95,true);
     cov.animate([{transform:'translateZ(3px) rotateY(0deg)'},{transform:'translateZ(60px) rotateY(-90deg)',offset:.5},{transform:'translateZ(3px) rotateY(-180deg)'}],{duration:RM?1:760,easing:'cubic-bezier(.45,0,.3,1)',fill:'forwards'}).onfinish=()=>{cov.style.display='none'};
     setTimeout(()=>{document.querySelectorAll('.pbPage.L,.pbCurl.L,.pbLip.L').forEach(e=>e.style.opacity=1)},RM?0:380);
-    setTimeout(()=>pbUp(PB.sc,420,()=>{   /* 一層一層立起來：每層間隔 0.42 秒 */   // 場景彈起 → 提示翻頁（3.5 秒後自動翻）
+    setTimeout(()=>pbUp([...PB.sc].reverse(),420,()=>{   /* 一層一層立起來：每層間隔 0.42 秒 */   // 場景彈起 → 提示翻頁（3.5 秒後自動翻）
       if(!PB)return;PB.busy=false;$('#season .pbHint').classList.add('on');
       PB.auto=setTimeout(()=>{if(PB&&PB.stage==='scene')pbFlip()},RM?600:3500)}),RM?0:700);
   },RM?0:560);
 }
 function pbFlip(){   // 場景倒下 → 用回地圖同款的翻頁捲角翻到下一頁 → 白板對話彈起
   if(!PB||PB.stage!=='scene'||PB.busy)return;PB.busy=true;PB.stage='flip';clearTimeout(PB.auto);$('#season .pbHint').classList.remove('on');
-  const talkUp=()=>pbUp([PB.board,PB.yong,PB.mai],80,()=>{if(!PB)return;PB.stage='talk';PB.busy=false;pbGo(0)});
-  pbDown([...PB.sc].reverse(),45,()=>{
+  const talkUp=()=>pbUp([PB.mai,PB.yong,PB.board],80,()=>{if(!PB)return;PB.stage='talk';PB.busy=false;pbGo(0)});
+  pbDown(PB.sc,45,()=>{
     if(!PB)return;
     pageTurn(()=>{$('#season').classList.add('talk');PB.sc.forEach(e=>e.style.display='none')});
     if(TURN){TURN.q.push(()=>setTimeout(talkUp,60));setTimeout(()=>{if(TURN&&!TURN.drag)finishTurn()},620)}else talkUp();
@@ -1902,7 +1903,7 @@ function pbNav(){
 function pbNext(){if(!PB||PB.busy)return;if(PB.stage==='scene'){pbFlip();return}if(PB.stage!=='talk')return;if(PB.typ){PB.full();return}if(PB.i<PB.pages.length-1)pbGo(PB.i+1);else pbEnd()}
 function pbEnd(){
   if(!PB||PB.ending)return;PB.ending=true;PB.busy=true;clearInterval(PB.typ);clearTimeout(PB.auto);
-  const all=[PB.bub,PB.mai,PB.yong,PB.board,...[...PB.sc].reverse()];
+  const all=[...PB.sc,PB.board,PB.bub,PB.yong,PB.mai];
   pbDown(all,60);[0,1,2].forEach(k=>setTimeout(()=>beep(600-k*120,.05,'triangle'),k*90));
   setTimeout(()=>{   // 書本躺平、放大 → 回到平面
     const bk=$('#pbBook');const FLAT='translateY(28px) rotateX(0deg) scale(1.2)';const pv=$('#pbView');pv.style.transition='transform .7s cubic-bezier(.5,0,.3,1)';pv.style.transform='none';
