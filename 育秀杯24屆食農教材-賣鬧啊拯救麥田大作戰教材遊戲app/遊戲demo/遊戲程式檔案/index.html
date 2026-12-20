@@ -199,6 +199,14 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 #boss img{animation:wob 1.6s ease-in-out infinite}
 @keyframes wob{50%{transform:rotate(4deg) scale(1.03)}}
 #hazard{position:absolute;left:104px;top:300px;width:320px;height:112px;display:grid;place-items:center}
+#mIntro{position:absolute;inset:0;z-index:30;display:none;place-items:center;background:rgba(60,40,30,.45)}#mIntro.on{display:grid}
+#mIntro .mCard{position:relative;width:620px;box-sizing:border-box;padding:22px 26px 84px;border:7px solid #fff;border-radius:26px;background:#fdf1e6;color:#5d3d2e;text-align:center;box-shadow:0 6px 14px rgba(60,40,30,.3)}
+#mIntro h3{margin:0;font-size:28px;font-weight:400}#mIntro p{margin:6px 0 16px;font-size:15px}
+#mIntro .mList{display:flex;justify-content:center;gap:14px}
+#mIntro .mItem{width:132px;display:flex;flex-direction:column;align-items:center}
+#mIntro .mItem img{width:64px;height:64px;border-radius:10px;box-shadow:0 2px 4px rgba(60,40,30,.25)}
+#mIntro .mItem b{margin-top:8px;font-size:17px;font-weight:700}#mIntro .mItem span{margin-top:4px;font-size:13px;line-height:17px}
+#mIntro #mGo{left:50%;bottom:18px;margin-left:-103px}
 #rainFx{position:absolute;left:213px;top:225px;width:100px;height:110px;overflow:hidden;display:none;pointer-events:none;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}#match[data-k=rain] #rainFx{display:block}#rainFx{background:url(assets/boss/rain_fx.png) 0 0/100px 159px repeat-y;animation:rainF .8s linear infinite}@keyframes rainF{from{background-position:0 0}to{background-position:0 159px}}
 .board{position:absolute;left:457px;top:53px;width:358px;height:360px;border-radius:20px;background:#b1b1b1;touch-action:none}
 .tile{position:absolute;width:58px;height:58px;border-radius:6px;overflow:hidden;transition:left .18s,top .18s,transform .15s,opacity .2s}
@@ -1281,6 +1289,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
   <div id="mInfo"><span>還要消除 <b id="mLeft">0</b> 個</span><span>剩 <b id="mMoves">0</b> 步</span></div>
   <div id="boss"></div><div id="rainFx"></div><div id="hazard"></div>
   <div class="board" id="board"></div>
+  <div id="mIntro"><div class="mCard"><h3></h3><p>3 個一樣的方塊連成一排，就能發動對應的方法</p><div class="mList"></div><button class="blueCap" id="mGo">開始</button></div></div>
 </section>
 
 <!-- 危機解除 -->
@@ -2145,9 +2154,9 @@ async function attack(){
 
 /* ===== 消消樂（冬、夏） ===== */
 const MATCHES={
- winter:{boss:'cloud',hazard:'ice',hp:45,moves:14,types:[{img:'t_green',n:'防寒網'},{img:'t_yellow',n:'稻草覆蓋'},{img:'t_white',n:'不織布保暖'}]},
- summer:{boss:'sun',hazard:'fireGround',hp:40,moves:14,types:[{img:'t_water',n:'清晨灌溉'},{img:'t_worm',n:'蚯蚓鬆土保水'},{img:'t_umb',n:'遮陰'},{img:'t_yellow2',n:'稻草敷蓋'}]},   // 已不使用（改為晚春雨災），保留資料
- rain:{boss:'rainCloud',hazard:'rainGround',hp:40,moves:14,types:[{img:'t_drain',n:'開溝排水'},{img:'t_harvest',n:'雨前搶收'},{img:'t_dry',n:'晾曬烘乾'},{img:'t_variety',n:'耐倒伏品種'}]}
+ winter:{foe:'寒流',boss:'cloud',hazard:'ice',hp:45,moves:14,types:[{img:'t_green',n:'防寒網',d:'蓋在麥田上，擋住冷風'},{img:'t_yellow',n:'稻草覆蓋',d:'鋪上稻草，幫土壤保暖'},{img:'t_white',n:'不織布保暖',d:'蓋一層布，麥苗不凍傷'}]},
+ summer:{foe:'熱浪',boss:'sun',hazard:'fireGround',hp:40,moves:14,types:[{img:'t_water',n:'清晨灌溉',d:'趁早上涼快時澆水'},{img:'t_worm',n:'蚯蚓鬆土保水',d:'蚯蚓讓土鬆軟又存水'},{img:'t_umb',n:'遮陰',d:'幫麥苗擋住大太陽'},{img:'t_yellow2',n:'稻草敷蓋',d:'鋪稻草，土不會被曬乾'}]},   // 已不使用（改為晚春雨災），保留資料
+ rain:{foe:'梅雨',boss:'rainCloud',hazard:'rainGround',hp:40,moves:14,types:[{img:'t_drain',n:'開溝排水',d:'在田邊挖溝，讓積水流走'},{img:'t_harvest',n:'雨前搶收',d:'大雨來前，先把熟麥割下'},{img:'t_dry',n:'晾曬烘乾',d:'把淋濕的麥子曬乾，不會發霉'},{img:'t_variety',n:'耐倒伏品種',d:'莖稈強壯，不怕被雨打倒'}]}
 };
 const N=5,P=60,O=29;let M=null,uid=0;
 function openMatch(key){
@@ -2155,7 +2164,11 @@ function openMatch(key){
   M={key,D,nt,grid:[],left:D.hp,shown:D.hp,moves:D.moves,busy:false,sel:null,els:new Map()};
   $('#match').dataset.k=key;$('#boss').innerHTML=`<img src="${IMG[D.boss]}" alt="">`;$('#hazard').innerHTML=`<img src="${IMG[D.hazard]}" alt="">`;
   do{M.grid=Array.from({length:N},()=>Array.from({length:N},()=>({id:uid++,t:Math.floor(Math.random()*nt)})))}while(findM().size||!hasMove());
-  $('#board').innerHTML='';M.els.clear();show('match');renderM();renderMInfo();setTimeout(()=>{if(cur==='match')coachMatch()},700);
+  $('#board').innerHTML='';M.els.clear();show('match');renderM();renderMInfo();
+  const mi=$('#mIntro');mi.querySelector('h3').textContent=`用這些方法打敗${D.foe}！`;
+  mi.querySelector('.mList').innerHTML=D.types.map(t=>`<div class="mItem"><img src="${IMG[t.img]}" alt=""><b>${t.n}</b><span>${(t.d||'').replace('，','<br>')}</span></div>`).join('');
+  mi.classList.add('on');
+  mi.querySelector('#mGo').onclick=()=>{mi.classList.remove('on');setTimeout(()=>{if(cur==='match')coachMatch()},300)};
 }
 function renderMInfo(){const sl=Math.max(0,M.shown!=null?M.shown:M.left);if($('#mLeft').textContent!=String(sl)){$('#mLeft').textContent=sl;bump($('#mLeft'))}if($('#mMoves').textContent!=String(M.moves)){$('#mMoves').textContent=M.moves;bump($('#mMoves'))}$('#mHp i').style.width=Math.max(0,sl/M.D.hp*100)+'%'}
 function renderM(){
