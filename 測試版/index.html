@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>麥鬧啊！測試版</title>
+</head>
+<body style="background:#1d1d1d;color:#eee;font-family:sans-serif">
+<p id="msg" style="padding:24px">測試版載入中……</p>
+<script>
+/*
+ * 測試版：沿用正式版的遊戲程式與美術（不複製、不修改正式版），
+ * 只在這裡套用修正，並改讀這個資料夾的 quiz.js。
+ * 要測試新題目時，只要換掉這個資料夾裡的 quiz.js。
+ * 需要用網址打開（GitHub Pages 或本機伺服器），直接點兩下這個檔案不會動。
+ */
+const MAIN = '../育秀杯24屆食農教材-賣鬧啊拯救麥田大作戰教材遊戲app/遊戲demo/遊戲程式檔案/';
+const FIXES = [
+  // 分裝站：麵粉袋形狀改成內建形狀，直接開檔案時麵粉也看得到
+  ["-webkit-mask:url(${FA}flour_bag_empty.svg) 0 0/100% 100% no-repeat;mask:url(${FA}flour_bag_empty.svg) 0 0/100% 100% no-repeat",
+   "clip-path:path('M14 2 Q103 10 192 2 L182 22 Q206 90 182 158 L192 178 Q103 170 14 178 L24 158 Q0 90 24 22Z')"],
+  // 分裝站：袋子裡的麵粉改成麥黃色＋深色頂線
+  ['<div id="bagFill" style="position:absolute;left:0;right:0;bottom:0;height:0;background:#e9dfc4"></div>',
+   '<div id="bagFill" style="position:absolute;left:0;right:0;bottom:0;height:0;background:#e8bf6a;border-top:4px solid #a8762a;box-sizing:border-box"></div>'],
+  // 分裝站：流下來的麵粉同一個顏色
+  ['<rect id="stream" x="418" y="200" width="20" height="0" fill="#f7f1e1"/>',
+   '<rect id="stream" x="418" y="200" width="20" height="0" fill="#e8bf6a"/>']
+];
+const mainURL = new URL(MAIN, location.href).href;
+const quizURL = new URL('quiz.js', location.href).href + '?t=' + Date.now();
+fetch(mainURL + 'index.html', {cache: 'no-store'})
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(h => {
+    FIXES.forEach(([a, b], i) => {
+      if (h.includes(a)) h = h.replace(a, b);
+      else console.warn('[測試版] 第 ' + (i + 1) + ' 項修正找不到原本的程式，可能正式版已經改過');
+    });
+    h = h.replace('<head>', '<head><base href="' + mainURL + '">');
+    h = h.replace('<script src="quiz.js"><\/script>', '<script src="' + quizURL + '"><\/script>');
+    document.open(); document.write(h); document.close();
+  })
+  .catch(e => {
+    document.getElementById('msg').textContent =
+      '讀不到正式版的遊戲檔案（' + e.message + '）。請用 GitHub Pages 網址或本機伺服器打開，不要直接點兩下這個檔案。';
+  });
+</script>
+</body>
+</html>
