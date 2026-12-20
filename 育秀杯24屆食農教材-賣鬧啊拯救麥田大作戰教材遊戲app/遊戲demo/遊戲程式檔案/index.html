@@ -72,6 +72,10 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 
 /* 開場 */
 #scene{position:absolute;inset:0}
+/* 片頭／片尾影片：16:9 完整顯示（字幕不被裁掉），左右補深色 */
+#scene video,.vidWrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#1d1a17;animation:none!important}
+.vidWrap{position:absolute;inset:0;background:#1d1a17}
+#opening .cap{display:none!important}
 #scene svg,#scene img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 7s ease-out forwards}
 @keyframes kb{to{transform:scale(1.05)}}
 .cap{position:absolute;left:170px;right:170px;bottom:24px;background:rgba(255,255,255,.95);border-radius:18px;box-shadow:var(--sh);padding:12px 20px;font-size:18px;font-weight:500;min-height:56px}
@@ -1176,11 +1180,15 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 
 <!-- 開場動畫 -->
 <section class="scr" id="opening">
-  <div id="scene"></div>
-  <button class="ib" style="left:29px;top:37px" data-act="opHome" aria-label="返回主頁"><img class="ico" src="assets/ui/icon_home.svg" alt="" draggable="false">返回主頁</button>
-  <button class="ib" style="left:853px;top:37px" data-act="set" aria-label="設定"><img class="ico" src="assets/ui/icon_gear.svg" alt="" draggable="false">設定</button>
-  <div class="cap" id="cap"></div>
-  <button class="blueCap" style="left:697px;top:360px" data-act="skip">略過影片</button>
+  <div id="scene"><video id="opVid" class="vid" src="assets/video/opening.mp4" playsinline webkit-playsinline preload="auto"></video></div>
+  <div class="cap" id="cap" style="display:none"></div>
+  <button class="blueCap" style="left:733px;top:18px" data-act="skip">略過影片</button>
+</section>
+
+<!-- 片尾動畫（集滿三枚字章、看完「關懷社會」後播一次） -->
+<section class="scr" id="ending">
+  <div class="vidWrap"><video id="edVid" class="vid" src="assets/video/ending.mp4" playsinline webkit-playsinline preload="none"></video></div>
+  <button class="blueCap" style="left:733px;top:18px" data-act="edSkip">略過影片</button>
 </section>
 
 <!-- 地圖 -->
@@ -1669,7 +1677,16 @@ function slotScroll(){const el=$('#slots'),th=$('#slotThumb'),max=el.scrollHeigh
 $('#slots').addEventListener('scroll',slotScroll);
 $('#slots').addEventListener('click',e=>{const s=e.target.closest('[data-slot]');if(!s)return;const i=+s.dataset.slot;if(slots[i]){selSlot=i;beep(600,.05)}else toast('這格還沒有存檔');renderSaves()});
 
-/* ===== 開場動畫 ===== */
+/* ===== 片頭／片尾影片 ===== */
+function bgmHold(on){const a=bgmCur&&BGMT[bgmCur];if(!a)return;if(on){bgmFade(a,0,400,()=>a.pause())}else if(bgmStarted){a.play().catch(()=>{});bgmFade(a,bgmVol(),900)}}
+function vidPlay(v,done){bgmHold(true);v.muted=!!opt.mute;v.volume=1;try{v.currentTime=0}catch(e){}
+  v.onended=()=>done();const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(()=>done())})}
+function vidStop(v){try{v.pause();v.onended=null}catch(e){}bgmHold(false)}
+function playOpening(){vidPlay($('#opVid'),()=>endOpening())}
+function playEnding(){show('ending');vidPlay($('#edVid'),()=>endEnding())}
+function endEnding(){vidStop($('#edVid'));openMap()}   // 片尾播完直接回地圖，不翻頁
+
+/* ===== 開場動畫（舊版圖文，保留備用，已改播片頭影片） ===== */
 const person=(x,y,c,hat,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke="#000" stroke-width="4"><rect x="-22" y="-10" width="44" height="70" rx="18" fill="${c}"/><circle r="26" cy="-34" fill="#f2f2f2"/><circle cx="-9" cy="-36" r="3" fill="#000" stroke="none"/><circle cx="9" cy="-36" r="3" fill="#000" stroke="none"/><path d="M-8 -24 q8 6 16 0" fill="none" stroke-width="3"/>${hat?'<ellipse cy="-56" rx="42" ry="9" fill="#e8c862"/><path d="M-20 -58 q20 -30 40 0z" fill="#e8c862"/>':''}</g>`;
 function wheatRow(y,n,col='#e3a92e',stem='#b98a2c'){let s='';for(let i=0;i<n;i++){const x=i*(956/n)+rnd(-5,5),h=rnd(50,90);s+=`<path d="M${x} ${y} q3 -${h/2} 0 -${h}" stroke="${stem}" stroke-width="3" fill="none"/><ellipse cx="${x}" cy="${y-h}" rx="6" ry="14" fill="${col}"/>`}return s}
 const scenes=[
@@ -1686,10 +1703,10 @@ function playScene(i){
   const txt=scenes[i].t;let n=0;$('#cap').textContent='';
   whenTurned(()=>{if(cur!=='opening'||opIdx!==i)return;opType=setInterval(()=>{n++;$('#cap').textContent=txt.slice(0,n);if(n>=txt.length){clearInterval(opType);opTimer=setTimeout(()=>turnScene(i),900)}},45)});
 }
-function endOpening(){clearTimeout(opTimer);clearInterval(opType);save.started=true;store();popBook('intro',()=>goMap())}
+function endOpening(){clearTimeout(opTimer);clearInterval(opType);vidStop($('#opVid'));save.started=true;store();popBook('intro',()=>goMap())}
 function goMap(msg){if(cur==='map'){openMap(msg);return}pageTurn(()=>openMap(msg))}
 function turnScene(i){if(cur!=='opening'||opIdx!==i||TURN)return;clearTimeout(opTimer);pageTurn(()=>playScene(i+1))}
-$('#scene').onclick=()=>{const t=scenes[opIdx].t;clearTimeout(opTimer);if($('#cap').textContent.length<t.length){clearInterval(opType);$('#cap').textContent=t;opTimer=setTimeout(()=>turnScene(opIdx),500)}else turnScene(opIdx)};
+$('#scene').onclick=null;0&&(()=>{const t=scenes[opIdx].t;clearTimeout(opTimer);if($('#cap').textContent.length<t.length){clearInterval(opType);$('#cap').textContent=t;opTimer=setTimeout(()=>turnScene(opIdx),500)}else turnScene(opIdx)})();
 
 /* ===== 地圖 ===== */
 const nodes=[{x:206,y:38,w:180,h:168,img:'field',lab:[207,170,105],st:[0,1,2],n:'小麥田',full:'阿麥伯的田'},{x:611,y:75,w:190,h:137,img:'factory',lab:[603,175,117],st:[3,4,5],n:'加工廠',full:'阿勇伯的工廠'},{x:345,y:179,w:217,h:183,img:'lab',lab:[408,344,140],st:[6,7,8],n:'麥食實驗所',full:'麥食實驗所'}];
@@ -2693,14 +2710,15 @@ $$('.dtab').forEach(t=>t.onclick=()=>{LB.dexTab=t.dataset.tab;LB.dexIdx=0;beep(6
 /* ===== 按鈕 ===== */
 let setFrom=null;
 const ACT={
- start(){startBgm();if(save.started){openMap();return}show('opening');playScene(0)},
+ start(){startBgm();if(save.started){openMap();return}show('opening');playOpening()},
  saves(){startBgm();selSlot=null;renderSaves();if(slots.length){selSlot=slots.length-1;renderSaves()}show('saves');requestAnimationFrame(()=>{const el=$('#slots'),c=el.querySelector('.sel');if(c)el.scrollTop=c.offsetTop-el.clientHeight/2+30;slotScroll()})},
  loadSave(){const d=selSlot!=null&&slots[selSlot];if(!d)return;Object.keys(save).forEach(k=>delete save[k]);Object.assign(save,JSON.parse(JSON.stringify(d.data)));save.started=true;store();toast(`讀取第 ${selSlot+1} 個存檔`);openMap()},
  saveMap(){savePoint();ACT.toMap()},
  home(){show('title')},
- opHome(){clearTimeout(opTimer);clearInterval(opType);show('title')},
+ opHome(){clearTimeout(opTimer);clearInterval(opType);vidStop($('#opVid'));show('title')},
+ edSkip(){endEnding()},
  skip(){endOpening()},
- set(){ov('setOv',true)},closeSet(){ov('setOv',false)},mute(){opt.mute=!opt.mute;renderSet();storeOpt();toast(opt.mute?'已靜音':'已開啟聲音',900)},
+ set(){ov('setOv',true)},closeSet(){ov('setOv',false)},mute(){opt.mute=!opt.mute;$$('video.vid').forEach(v=>v.muted=opt.mute);renderSet();storeOpt();toast(opt.mute?'已靜音':'已開啟聲音',900)},
  quit(){ov('quitOv',true)},closeQuit(){ov('quitOv',false)},
  pause(){if(G)G.paused=true;if(F)F.paused=true;ov('pauseOv',true)},
  resume(){if(G)G.paused=false;if(F)F.paused=false;ov('pauseOv',false)},
@@ -2715,7 +2733,7 @@ const ACT={
  carL(){if(LB.off>0){LB.off--;beep(560,.04);renderLab()}},carR(){if(LB.off<ING_ORDER.length-6){LB.off++;beep(560,.04);renderLab()}},
  dexPrev(){const n=FOODS.filter(f=>f.t===LB.dexTab).length;LB.dexIdx=(LB.dexIdx+n-1)%n;renderDex()},dexNext(){const n=FOODS.filter(f=>f.t===LB.dexTab).length;LB.dexIdx=(LB.dexIdx+1)%n;renderDex()},dexSel(){bump($('#dexLock'))},unlockOk(){closeUnlock()},
  resMap(){ov('resOv',false);if(LB&&LB.toMap){LB.toMap=false;goMap('麥食實驗所完成！圖鑑可以繼續收集');return}const f=G&&G.first;G=null;goMap(f)},
- caringClose(){ov('caringOv',false)},
+ caringClose(){ov('caringOv',false);if(!save.endSeen){save.endSeen=1;store();setTimeout(playEnding,250)}},
  mkt(){mkPending=null;renderMkt();ov('mktOv',true)},closeMkt(){mkPending=null;ov('mktOv',false);$('#mktBtn').classList.toggle('due',mktDue())},mkStamp(e){},mkOk(){mkConfirm()},mkCancel(){mkPending=null;renderMkt()},
  stamps(){if(allStamps())ov('caringOv',true);else{const st=stamps(),miss=['farm','factory','lab'].filter(k=>!st[k]).map(k=>`${STAMP[k].n}「${STAMP[k].z}」`);toast(`還差 ${miss.join('、')} 章，答完關卡問答就能拿到！`,2600)}},
  pbPrev(){if(PB&&!PB.busy&&PB.i>0)pbGo(PB.i-1)},pbNext(){pbNext()},pbSkip(){pbEnd()}
