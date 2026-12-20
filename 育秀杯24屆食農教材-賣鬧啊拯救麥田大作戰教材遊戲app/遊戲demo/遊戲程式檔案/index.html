@@ -199,6 +199,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 #boss img{animation:wob 1.6s ease-in-out infinite}
 @keyframes wob{50%{transform:rotate(4deg) scale(1.03)}}
 #hazard{position:absolute;left:104px;top:300px;width:320px;height:112px;display:grid;place-items:center}
+#rainFx{position:absolute;left:213px;top:225px;width:100px;height:110px;overflow:hidden;display:none;pointer-events:none;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}#match[data-k=rain] #rainFx{display:block}#rainFx{background:url(assets/boss/rain_fx.png) 0 0/100px 159px repeat-y;animation:rainF .8s linear infinite}@keyframes rainF{from{background-position:0 0}to{background-position:0 159px}}
 .board{position:absolute;left:457px;top:53px;width:358px;height:360px;border-radius:20px;background:#b1b1b1;touch-action:none}
 .tile{position:absolute;width:58px;height:58px;border-radius:6px;overflow:hidden;transition:left .18s,top .18s,transform .15s,opacity .2s}
 .tile img{width:100%;height:100%;display:block;pointer-events:none}
@@ -696,10 +697,10 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 #lab .arrowB{top:365px!important}/* 食材卡上下留空間：卡片 356～426，箭頭對齊卡片中線 */
 
 /* ===== 第三關 Frame_34 ===== */
-#lab{background:#f3c6b8 url(assets/lab/kitchen_bg.jpg) 0 0/956px 400px no-repeat!important}
+#lab{background:#f3c6b8 url(assets/lab/kitchen_bg.jpg) 0 0/956px 440px no-repeat!important}
 #lab .smoke{display:none}
-#oven{left:359px!important;top:0!important;width:553px!important;height:400px!important;object-fit:contain}
-#ovenDoor{left:480px!important;top:205px!important;width:310px!important;height:200px!important;border-radius:155px 155px 0 0!important}
+#oven{left:418px!important;top:-70px!important;width:463px!important;height:440px!important;object-fit:fill}
+#ovenDoor{left:488px!important;top:208px!important;width:329px!important;height:162px!important;border-radius:50% 50% 0 0/100% 100% 0 0!important}
 #bookBtn{left:96px!important;top:120px!important;width:92px!important;height:150px!important}
 #bookBtn img{left:0!important;top:0!important;width:92px!important;height:116px!important;object-fit:contain;border:4px solid #fff;border-radius:6px;background:#fff;box-shadow:0 3px 8px rgba(90,40,20,.25)}
 #bookBtn span{left:-14px!important;right:-14px;top:126px!important;text-align:center;font-size:20px!important;font-weight:500!important;color:#5c3d2e!important}
@@ -718,7 +719,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 .icard.locked{background:#f6d5c4!important;color:#8a5a4a;border:2px dashed #c98a7a!important}
 #labTip{top:8px!important;background:#fff0cc!important;border:3px solid #fff!important;box-shadow:inset 0 -4px 0 #fbdc9c,0 3px 6px rgba(120,70,20,.2)!important;color:#5c3d2e!important;border-radius:10px!important;font-size:13px!important}
 
-#dex{background:#f3c6b8 url(assets/lab/kitchen_bg.jpg) 0 0/956px 400px no-repeat!important}
+#dex{background:#f3c6b8 url(assets/lab/kitchen_bg.jpg) 0 0/956px 440px no-repeat!important}
 #dex::before{content:'';position:absolute;inset:0;background:rgba(250,218,210,.55);backdrop-filter:blur(2px);pointer-events:none}
 #dexBook{position:absolute;left:135px;top:55px;width:637px;height:363px}
 #dexBook .pg{position:absolute;top:0;width:318px;height:363px;background:url(assets/lab/dex_page.jpg) center/cover;box-shadow:0 8px 18px rgba(90,40,20,.25)}
@@ -1028,12 +1029,12 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 #select[data-h=soda]{background:#dead7f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='150' viewBox='0 0 140 150'%3E%3Cg fill='%23e7c3a2'%3E%3Cg transform='translate(35 40) rotate(-10)'%3E%3Ccircle cy='-16' r='9'/%3E%3Ccircle cx='15.2' cy='-5' r='9'/%3E%3Ccircle cx='9.4' cy='13' r='9'/%3E%3Ccircle cx='-9.4' cy='13' r='9'/%3E%3Ccircle cx='-15.2' cy='-5' r='9'/%3E%3C/g%3E%3Cg transform='translate(105 115) rotate(15)'%3E%3Ccircle cy='-16' r='9'/%3E%3Ccircle cx='15.2' cy='-5' r='9'/%3E%3Ccircle cx='9.4' cy='13' r='9'/%3E%3Ccircle cx='-9.4' cy='13' r='9'/%3E%3Ccircle cx='-15.2' cy='-5' r='9'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")!important}
 #cPic{left:0!important;top:0!important;width:400px!important;height:440px!important;display:block!important}
 #cPic img{position:absolute;max-width:none!important;max-height:none!important}
-#select[data-h=scarecrow] #cPic img{left:123px;top:61px;width:190px}
-#select[data-h=cd] #cPic img{left:91px;top:100px;width:254px}
-#select[data-h=fire] #cPic img{left:123px;top:57px;width:180px}
-#select[data-h=lady] #cPic img{left:105px;top:121px;width:232px}
-#select[data-h=teaoil] #cPic img{left:131px;top:112px;width:195px}
-#select[data-h=soda] #cPic img{left:146px;top:126px;width:131px}
+#select[data-h=scarecrow] #cPic img{left:123px;top:101px;width:190px}
+#select[data-h=cd] #cPic img{left:108px;top:100px;width:220px}
+#select[data-h=fire] #cPic img{left:123px;top:104px;width:180px}
+#select[data-h=lady] #cPic img{left:105px;top:132px;width:232px}
+#select[data-h=teaoil] #cPic img{left:172px;top:112px;width:114px}
+#select[data-h=soda] #cPic img{left:146px;top:148px;width:131px}
 #cSay{left:300px!important;top:55px!important;background:#d9d9d9!important;border:none!important;border-radius:10px!important;box-shadow:none!important;padding:0 11px!important;height:48px;line-height:48px;font-size:14px!important;color:#222}
 #cSay::after{left:14px!important;bottom:-21px!important;border:0!important;width:12px;height:22px;background:#d9d9d9;clip-path:polygon(0 0,100% 0,15% 100%)}
 #select[data-h=cd] #cSay,#select[data-h=fire] #cSay,#select[data-h=teaoil] #cSay{left:270px!important;top:47px!important}
@@ -1064,6 +1065,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 #clrRow{left:0!important;top:0!important;bottom:auto!important;width:400px;height:440px;display:block!important}
 #clrRow img{position:absolute;height:auto!important}
 #clrRow img:nth-child(1){left:28px;top:310px;width:132px}#clrRow img:nth-child(2){left:145px;top:362px;width:120px}#clrRow img:nth-child(3){left:255px;top:300px;width:95px}
+#clrRow img.h_scarecrow{left:24px;top:282px;width:110px}#clrRow img.h_cd{left:146px;top:314px;width:111px}#clrRow img.h_fire{left:270px;top:282px;width:102px}#clrRow img.h_lady{left:24px;top:314px;width:122px}#clrRow img.h_teaoil{left:190px;top:314px;width:54px}#clrRow img.h_soda{left:287px;top:282px;width:85px}
 #clrRow.tiles{display:flex!important;left:28px!important;top:auto!important;bottom:14px!important;width:auto;height:auto;gap:8px!important}
 #clrRow.tiles img{position:static!important;width:auto!important;height:58px!important;border-radius:6px}
 #clrBoy{left:752px;top:156px;width:150px;height:284px;overflow:hidden}
@@ -1277,7 +1279,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
   <button class="ib" style="left:843px;top:53px" data-act="pause" aria-label="暫停遊戲"><img class="ico" src="assets/ui/icon_pause.svg" alt="" draggable="false">暫停遊戲</button>
   <div class="a" id="mHp"><i style="width:100%"></i></div>
   <div id="mInfo"><span>還要消除 <b id="mLeft">0</b> 個</span><span>剩 <b id="mMoves">0</b> 步</span></div>
-  <div id="boss"></div><div id="hazard"></div>
+  <div id="boss"></div><div id="rainFx"></div><div id="hazard"></div>
   <div class="board" id="board"></div>
 </section>
 
@@ -1437,11 +1439,11 @@ document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&
 const IMG={hand:AS+'ui/hand_pointer.png',drop:AS+'factory/water_drop.png',star:AS+'ui/star.svg',
  scarecrow:AS+'characters/helper_scarecrow_d.png',cd:AS+'characters/helper_cd_d.png',fire:AS+'characters/helper_fire_d.png',
  lady:AS+'characters/helper_lady_d.png',teaoil:AS+'characters/helper_teaoil_d.png',soda:AS+'characters/helper_soda_d.png',
- bird:AS+'characters/enemy_bird.png',aphid:AS+'characters/enemy_aphid.svg',mildew:AS+'characters/enemy_mildew.svg',
+ bird:AS+'characters/enemy_bird.png',aphid:AS+'characters/enemy_aphid.png',mildew:AS+'characters/enemy_mildew.png',
  cloud:AS+'boss/boss_coldwave.png',ice:AS+'boss/hazard_ice.png',sun:AS+'boss/boss_sun.png',fireGround:AS+'boss/hazard_fire.png',
  t_green:AS+'tiles/winter_net.png',t_yellow:AS+'tiles/winter_straw.png',t_white:AS+'tiles/winter_fleece.png',
  t_water:AS+'tiles/summer_water.png',t_worm:AS+'tiles/summer_worm.png',t_umb:AS+'tiles/summer_shade.png',t_yellow2:AS+'tiles/summer_straw.png',
- rainCloud:AS+'boss/boss_springrain.svg',rainGround:AS+'boss/hazard_rain.svg',t_drain:AS+'tiles/rain_drain.svg',t_harvest:AS+'tiles/rain_harvest.svg',t_dry:AS+'tiles/rain_dry.svg',t_variety:AS+'tiles/rain_variety.svg'};
+ rainCloud:AS+'boss/boss_springrain.png',rainGround:AS+'boss/hazard_rain.svg',t_drain:AS+'tiles/rain_drain.png',t_harvest:AS+'tiles/rain_harvest.png',t_dry:AS+'tiles/rain_dry.png',t_variety:AS+'tiles/rain_variety.png'};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const stage=$('#stage'),wait=ms=>new Promise(r=>setTimeout(r,ms)),rnd=(a,b)=>a+Math.random()*(b-a);
 const W=956,H=440;
@@ -1973,7 +1975,7 @@ function beginSeason(){
   G.plots.forEach(p=>{p.s=S.start;p.weed=false});
   if(S.weeds)[...Array(6).keys()].sort(()=>Math.random()-.5).slice(0,S.weeds).forEach(i=>G.plots[i].weed=true);
   $('#field').className='';
-  $('#tools').innerHTML=S.tools.map((k,i)=>`<button class="tool" style="left:${317+i*110}px" data-tool="${k}"><img src="${AS}tools/${TOOLS[k].f}.svg" alt="" style="width:40px;height:40px" draggable="false"><span>${TOOLS[k].n}</span></button>`).join('');
+  $('#tools').innerHTML=S.tools.map((k,i)=>`<button class="tool" style="left:${317+i*110}px" data-tool="${k}"><img src="${AS}tools/${TOOLS[k].f}.png" alt="" style="width:40px;height:40px" draggable="false"><span>${TOOLS[k].n}</span></button>`).join('');
   G.t=G.limit=S.limit;drawDial();renderField();show('game');
   if(S.pre.length)startTasks(S.pre,S.rainCue?()=>{setBub(S.rainCue);$('#field').className='rain';beep(300,.25,'triangle');setTimeout(triggerCrisis,2200)}:triggerCrisis);else{setBub('麥子快熟了……咦？怎麼開始下雨了！');setTimeout(triggerCrisis,1300)}
 }
@@ -1995,7 +1997,7 @@ const SEEDS='<g fill="#f0d79a">'+[[18,30],[50,30],[82,30],[18,70],[50,70],[82,70
 const GRASS='<rect width="100" height="100" fill="#8fc47a"/>'+[[20,30],[60,20],[40,60],[80,70],[15,85],[70,45]].map(([x,y])=>`<path d="M${x} ${y} l3 -9 l3 9 l3 -7" stroke="#4f8a3a" stroke-width="2.5" fill="none"/>`).join('');
 const WEED='<path d="M50 94 C40 60 20 62 18 42 M50 94 C60 60 82 64 84 40 M50 94 V34" stroke="#3f7d2c" stroke-width="5" fill="none"/><circle cx="18" cy="40" r="7" fill="#d6e64c"/><circle cx="84" cy="38" r="7" fill="#d6e64c"/><circle cx="50" cy="30" r="8" fill="#d6e64c"/>';
 const PLOTS=['plot_0_grass','plot_1_soil','plot_2_seeded','plot_3_watered','plot_4_sprout','plot_5_leaf','plot_6_heading','plot_7_golden','plot_8_harvested'];
-function plotSVG(p){return `<img src="${AS}field/${PLOTS[p.s]}.svg" alt="" draggable="false">${p.weed?`<img src="${AS}field/weed.svg" alt="" draggable="false">`:''}`}
+function plotSVG(p){return `<img src="${AS}field/${PLOTS[p.s]}.jpg" alt="" draggable="false">${p.weed?`<img src="${AS}field/weed.png" alt="" draggable="false">`:''}`}
 const isTarget=(p,t)=>t.weed?p.weed:p.s===t.from;
 function renderField(){const t=G.tasks[G.ti];$('#field').innerHTML=G.plots.map((p,i)=>`<button class="plot ${G.run&&t&&isTarget(p,t)?'hint':''}" data-plot="${i}" aria-label="田地${i+1}">${plotSVG(p)}</button>`).join('')}
 function setBub(h){$("#hintBub").innerHTML="<div>"+h+"</div>"}
@@ -2036,7 +2038,7 @@ function triggerCrisis(){
 function crisisWon(r){
   G.ratings.push(r);const S=SEASONS[G.season],key=S.crisis.key;
   const row=$('#clrRow');row.className='clrRow';
-  if(S.crisis.kind==='battle')row.innerHTML=BATTLES[key].helpers.map(k=>pic(k)).join('');
+  if(S.crisis.kind==='battle')row.innerHTML=BATTLES[key].helpers.map(k=>pic(k,'h_'+k)).join('');
   else{row.className='clrRow tiles';row.innerHTML=MATCHES[key].types.map(t=>`<img src="${IMG[t.img]}" alt="">`).join('')}
   $('#clrGo').textContent=NEXT[G.season];show('clear');buzz([30,50,30]);[659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.15,'triangle'),i*120));
   $('#clrGo').onclick=()=>{beep(620,.08);
@@ -2151,7 +2153,7 @@ const N=5,P=60,O=29;let M=null,uid=0;
 function openMatch(key){
   const D=MATCHES[key],nt=D.types.length;
   M={key,D,nt,grid:[],left:D.hp,shown:D.hp,moves:D.moves,busy:false,sel:null,els:new Map()};
-  $('#boss').innerHTML=`<img src="${IMG[D.boss]}" alt="">`;$('#hazard').innerHTML=`<img src="${IMG[D.hazard]}" alt="">`;
+  $('#match').dataset.k=key;$('#boss').innerHTML=`<img src="${IMG[D.boss]}" alt="">`;$('#hazard').innerHTML=`<img src="${IMG[D.hazard]}" alt="">`;
   do{M.grid=Array.from({length:N},()=>Array.from({length:N},()=>({id:uid++,t:Math.floor(Math.random()*nt)})))}while(findM().size||!hasMove());
   $('#board').innerHTML='';M.els.clear();show('match');renderM();renderMInfo();setTimeout(()=>{if(cur==='match')coachMatch()},700);
 }
