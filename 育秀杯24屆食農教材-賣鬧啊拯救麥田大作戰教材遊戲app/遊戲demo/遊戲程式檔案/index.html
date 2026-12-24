@@ -599,7 +599,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 
 
 /* 封面 Frame_26 */
-#title{background:url(assets/opening/scene_1.jpg) center/cover!important}
+#title{background:url(assets/opening/title_bg.jpg) center/cover!important}
 #title::before{content:'';position:absolute;inset:0;background:rgba(246,190,110,.38);pointer-events:none}
 #logoWrap .sun,#logoWrap .cloud,#logoWrap .field,#logoWrap .tw,#logoWrap [filter]{display:none}
 #logoWrap image{filter:drop-shadow(0 3px 6px rgba(120,60,10,.25))}
@@ -615,13 +615,16 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 #title::before{display:none}
 #tFx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 #tFx>div{position:absolute;inset:0}
-.tBg{background:url(assets/opening/scene_1.jpg) center/cover;transform-origin:50% 60%;animation:tKB 22s ease-in-out infinite alternate;filter:saturate(1.08) sepia(.12) contrast(1.02)}
+.tBg{background:url(assets/opening/title_bg.jpg) 50% 75%/cover;transform:none!important;animation:none!important}
+#tCo{display:none!important}
 @keyframes tKB{0%{transform:scale(1.03) translate(0,0)}100%{transform:scale(1.08) translate(-10px,-4px)}}
 .tWind{filter:url(#windF) saturate(1.08) sepia(.12);-webkit-mask:linear-gradient(transparent 50%,#000 72%);mask:linear-gradient(transparent 50%,#000 72%)}
 .tWarm{background:linear-gradient(180deg,rgba(255,214,150,.30),rgba(246,180,100,.40) 60%,rgba(230,150,80,.42));mix-blend-mode:soft-light}
 #tFx .tWarm+.tRays{}
 .tRays{background:repeating-conic-gradient(from 200deg at 88% -12%,rgba(255,240,200,.22) 0 4deg,rgba(255,240,200,0) 4deg 11deg);-webkit-mask:radial-gradient(circle at 88% -12%,#000 10%,transparent 75%);mask:radial-gradient(circle at 88% -12%,#000 10%,transparent 75%);mix-blend-mode:screen;transform-origin:88% -12%;animation:tRay 14s ease-in-out infinite alternate}
 @keyframes tRay{0%{transform:rotate(-3deg);opacity:.75}100%{transform:rotate(4deg);opacity:1}}
+#tFx .tWind,#tFx .tWarm,#tFx .tRays,#tFx .tGlow,#tFx .tVig{display:none!important}
+#tLogoFix{position:absolute;left:26px;top:332px;width:252px;height:auto;z-index:60;pointer-events:none}
 .tGlow{background:radial-gradient(circle at 86% 4%,rgba(255,244,210,.75),rgba(255,220,150,.25) 22%,transparent 48%);mix-blend-mode:screen;animation:tGl 5s ease-in-out infinite alternate}
 @keyframes tGl{0%{opacity:.75}100%{opacity:1}}
 .tVig{background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(120,60,20,.32))}
@@ -1005,7 +1008,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 .pm{color:#5d3d2e!important;font-weight:900!important;font-size:36px!important}
 #setOv .tabline,#setOv .lbl{font-weight:700}
 #saves .slot.sel{box-shadow:none}
-#pauseOv .pb,#pauseOv .pb:nth-of-type(1){left:62px;width:292px;height:54px;border:none!important;border-radius:18px;background:#fff!important;box-shadow:0 3px 4px rgba(60,80,30,.22)!important;color:#3a2a20!important;font-size:18px;font-weight:500}
+#pauseOv .pb,#pauseOv .pb:nth-of-type(1){left:calc(50% - 146px)!important;width:292px;height:54px;border:none!important;border-radius:18px;background:#fff!important;box-shadow:0 3px 4px rgba(60,80,30,.22)!important;color:#3a2a20!important;font-size:18px;font-weight:500}
 
 /* ===== Frame_46 第一關 1:1 ===== */
 #warn .ib[aria-label=返回上頁],#select .ib[data-act=selBack],#clear .ib[aria-label=返回上頁],#match .ib[aria-label=返回上頁],#game .ib[aria-label=返回上頁]{left:30px!important;top:27px!important}
@@ -1017,14 +1020,34 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 #warn{background-image:url(assets/warn/bg_autumn.png)!important;background-size:171px 173px!important;background-position:36px 100px!important;background-color:#f5b7a6!important}
 #warn[data-s=winter]{background-image:url(assets/warn/bg_winter.png)!important;background-color:#73c6ea!important}
 #warn[data-s=spring]{background-image:url(assets/warn/bg_spring.png)!important;background-color:#a5d666!important}
+
+#warn[data-s=summer]{background-image:url(assets/warn/bg_summer.png)!important;background-color:#ecc28b!important;--wd:#f0952e}
+#wMai{position:absolute;left:747px;top:178px;width:153px;pointer-events:none}
+#warn[data-s=winter] #wMai,#warn[data-s=rain] #wMai{left:737px}
+#warn[data-s=autumn] #wMai{left:726px}
+#wFrame{position:absolute;left:122px;top:0;width:589px;height:326px;background:url(assets/warn/frame_autumn.png) 0 0/100% 100% no-repeat;pointer-events:none}
+#warn[data-s=winter] #wFrame,#warn[data-s=rain] #wFrame{background-image:url(assets/warn/frame_winter.png)}
+#warn[data-s=summer] #wFrame{background-image:url(assets/warn/frame_summer.png)}
+#warn #wCard{background:none!important;box-shadow:none!important}#warn #wCard::after,#warn #wCard::before{display:none!important}#warn #wCard .wDash,#warn #wCard .wTagW{display:none!important}#warn[data-s=summer] #wMai{top:177px}
+#warn[data-s=summer] .wT{top:61px!important;font-weight:400!important}
+#warn[data-s=summer] .wS,#warn[data-s=summer] .wS.sm{top:162px!important;left:30px!important;right:10px!important;font-size:24px!important;font-weight:400!important}
+#warn[data-s=summer] #wGo{left:292px!important}
+#warn[data-s=spring] .wT{top:83px!important;font-weight:400!important}
+#warn[data-s=spring] .wS,#warn[data-s=spring] .wS.sm{top:175px!important;font-size:24px!important;font-weight:400!important}
+#warn[data-s=winter] .wT{top:80px!important;font-weight:400!important}
+#warn[data-s=winter] .wS{top:166px!important;font-size:39px!important;font-weight:400!important}
+#warn[data-s=autumn] .wT{top:67px!important;font-weight:500!important}
+#warn[data-s=autumn] .wS{top:168px!important;font-weight:500!important}
+#warn[data-s=autumn] #wGo{top:350px!important}
 #warn{--wd:#e8573a}#warn[data-s=winter]{--wd:#2f6fc2}#warn[data-s=spring]{--wd:#e8573a}
-#wCard{left:190px!important;top:25px!important;width:465px!important;height:300px!important;border-radius:28px!important;background:#fbe9dd!important;box-shadow:0 3px 6px rgba(120,60,40,.18)!important}
+#wCard{left:189px!important;top:24px!important;width:465px!important;height:300px!important;border-radius:28px!important;background:#fbe9dd!important;box-shadow:0 3px 6px rgba(120,60,40,.18)!important}
 #wCard::before{display:none!important}
 .wDash{position:absolute;left:0;top:0;pointer-events:none}
 #wCard::after{content:''!important;position:absolute!important;left:445px!important;top:228px!important;right:auto!important;bottom:auto!important;width:78px!important;height:68px!important;border:0!important;background:#fbe9dd!important;transform:none!important;clip-path:polygon(0 0,100% 78%,98% 96%,94% 100%,0 100%);filter:none}
 .wTag{left:-37px!important;top:6px!important;width:124px;height:46px;padding:0!important;display:grid!important;place-items:center;transform:rotate(-30deg)!important;background:#7fb5db!important;color:#6e4a3a!important;font-size:22px!important;font-weight:900;letter-spacing:5px!important;border-radius:0!important;clip-path:polygon(4% 0,82% 0,100% 50%,82% 100%,4% 100%,0 50%);box-shadow:none!important;z-index:2}
 .wTag::after{content:''}
-#wCard .wTag{filter:drop-shadow(6px 8px 0 #eca0a0)}
+#wCard .wTagW{position:absolute;left:0;top:0;filter:drop-shadow(6px 8px 0 #eca0a0);z-index:3}
+#wCard .wTag{width:136px!important;height:50px!important;left:-42px!important;top:4px!important;font-size:24px!important}
 #warn .wT{top:70px!important;font-size:64px!important;font-weight:700;line-height:80px;color:#5e4438!important;text-shadow:none!important}
 #warn .wS{top:170px!important;left:10px!important;right:10px!important;font-size:40px!important;font-weight:700;line-height:50px;color:#5e4438!important;text-shadow:none!important}
 #warn .wS.sm{top:178px!important;font-size:22px!important;font-weight:400}
@@ -1063,7 +1086,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 #cTypeIc{position:absolute;left:12px;top:11px;width:28px;height:28px}#cTypeIc svg{width:28px;height:28px}
 #select .attrs>div:nth-child(2) .pent svg{display:none}
 #cRare{font-size:34px!important;font-weight:900!important;color:#5d3d2e!important;-webkit-text-stroke:5px #fff;paint-order:stroke fill;font-family:'Arial Rounded MT Bold','Chiron GoRound TC',sans-serif;letter-spacing:-1px}
-#select .attrs small{display:block;font-size:10px!important;margin-top:4px;color:#5d3d2e}
+#select .attrs small{display:block;font-size:10px!important;margin-top:4px;color:#5d3d2e}#cRareT{font-weight:400!important}
 #select .attrs>div:nth-child(2) small{font-weight:700;color:#222}
 #cDiff{margin-top:22px!important;font-size:24px!important;font-weight:400!important;color:#6d4949!important;-webkit-text-stroke:3px #fff;paint-order:stroke fill}
 /* 危機解除 */
@@ -1143,6 +1166,17 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 #battle #pkTxt{display:none!important}
 #battle #vsBadge{display:block!important;position:absolute;left:428px!important;top:0!important;width:100px!important;height:99px!important;background:url(assets/ui/vs_badge.png) 0 0/100% 100% no-repeat!important;border:0!important;clip-path:none!important;filter:none!important;font-size:0!important;color:transparent!important;padding:0!important}
 #battle #foeBanner,#battle .hudPill{display:none!important}
+#battle .trap{top:21px!important;height:79px!important;width:395px!important;background:#fab75e!important}
+#battle .trap.l{left:0!important;clip-path:polygon(0 0,333px 0,395px 100%,0 100%)!important}
+#battle .trap.r{left:561px!important;clip-path:polygon(61px 0,100% 0,100% 100%,2px 100%)!important}
+#battle #pkIcL,#battle #pkIcR{width:103px!important;height:103px!important;border:5px solid #fab75e!important}
+#battle #pkIcL{left:5px!important;top:9px!important}#battle #pkIcR{left:843px!important;top:11px!important}
+#battle #pkIcL img{max-width:80px!important;max-height:80px!important}#battle #pkIcR img{max-width:62px!important;max-height:62px!important}
+#battle #pkNameL,#battle #pkNameR{top:26px!important;font-size:22px!important;color:#3e2d17!important}
+#battle #pkNameL{left:110px!important}#battle #pkNameR{right:auto!important;left:719px!important;text-align:left}
+#battle>.hb.g:not(.s),#battle>.hb.rd{top:67px!important;height:17px!important;border-radius:9px!important}
+#battle>.hb.g:not(.s){left:115px!important;width:223px!important}
+#battle[data-hk=cd] #hero{top:119px!important}#battle[data-hk=cd] #hero img{max-width:193px!important;max-height:230px!important}#battle>.hb.rd{left:611px!important;width:224px!important}
 #battle #meter{left:99px!important;top:370px!important;width:757px!important;height:39px!important;border-radius:20px!important;background:#fff!important;overflow:hidden}
 #battle #meter #mzw i{border-radius:0!important}
 #battle #ringEl{width:86px!important;height:86px!important;margin-left:-43px!important;top:346px!important;box-sizing:border-box;border:8px solid #fff!important}
@@ -1168,7 +1202,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 
 <!-- 開始畫面 -->
 <section class="scr on" id="title">
-  <div id="tFx" aria-hidden="true"><div class="tBg"></div><div class="tBg tWind"></div><div class="tWarm"></div><div class="tRays"></div><div class="tGlow"></div><div id="tPart"></div><div class="tVig"></div>
+  <img id="tLogoFix" src="assets/ui/logo_yuxiu.png" alt="" draggable="false"><div id="tFx" aria-hidden="true"><div class="tBg"></div><div class="tBg tWind"></div><div class="tWarm"></div><div class="tRays"></div><div class="tGlow"></div><div id="tPart"></div><div class="tVig"></div>
    <svg width="0" height="0" style="position:absolute"><filter id="windF" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.010 0.045" numOctaves="2" seed="4"><animate attributeName="baseFrequency" dur="7s" values="0.010 0.045;0.013 0.055;0.010 0.045" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></svg></div>
   <div id="logoWrap"></div>
   <img id="tCo" src="assets/ui/logo_yuxiu.png" alt="財團法人育秀教育基金會" draggable="false" style="position:absolute;left:100px;top:18px;width:192px;height:auto;pointer-events:none;z-index:3">
@@ -1241,7 +1275,8 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 <!-- 危機警告 -->
 <div id="seasonCard" aria-live="polite"><b id="scName"></b><img src="assets/map/truck_art.png" alt="" draggable="false"></div>
 <section class="scr" id="warn">
-  <div id="wCard"><svg class="wDash" width="465" height="300"><rect x="15.5" y="14.5" width="436" height="270" rx="20" fill="none" stroke="var(--wd)" stroke-width="5" stroke-dasharray="20 13" stroke-linecap="round"/></svg><span class="wTag">麥鬧啊</span><div class="wT" id="wT"></div><div class="wS" id="wS"></div></div>
+  <div id="wFrame"></div><div id="wCard"><svg class="wDash" width="465" height="300"><rect x="15.5" y="14.5" width="436" height="270" rx="20" fill="none" stroke="var(--wd)" stroke-width="5" stroke-dasharray="20 13" stroke-linecap="round"/></svg><span class="wTagW"><span class="wTag">麥鬧啊</span></span><div class="wT" id="wT"></div><div class="wS" id="wS"></div></div>
+  <img id="wMai" src="assets/warn/mai_cry.png" alt="" draggable="false">
   <button class="blueCap" id="wGo">GO</button>
   <button class="ib" style="left:76px;top:38px" data-act="pause" aria-label="返回上頁"><img class="ico" src="assets/ui/icon_back.svg" alt="" draggable="false">返回上頁</button>
   <button class="ib" style="left:838px;top:38px" data-act="pause" aria-label="暫停遊戲"><img class="ico" src="assets/ui/icon_pause.svg" alt="" draggable="false">暫停遊戲</button>
@@ -2074,8 +2109,8 @@ const HELP={
  soda:{n:'小蘇打水',say:'蘇打泡泡攻擊',type:'魔法師',ic:'🪄',rare:'SSR',rareT:'稀有',diff:'難',spd:1.5,mode:'single',pow:24,eff:{aphid:.5,mildew:2},desc:'潛伏在廚房裡的平民英雄，看似平凡無奇的白色粉末，溶於水後卻能施展改變環境酸鹼值的魔法。專門克制喜歡潮濕微酸環境的真菌大軍，是友善耕作裡最容易取得、對人體也超安全的居家守護者！'}
 };
 const BATTLES={
- autumn:{helpers:['scarecrow','cd','fire'],foeName:'惡鳥',foeIc:'bird',foes:[{n:'惡鳥',p:'bird',hp:30,atk:4,k:'bird',x:640,y:150},{n:'惡鳥',p:'bird',hp:30,atk:4,k:'bird',x:790,y:170},{n:'惡鳥老大',p:'bird',hp:50,atk:6,k:'bird',x:665,y:262}]},
- spring:{helpers:['lady','teaoil','soda'],foeName:'蚜蟲/白粉病怪',foeIc:'mildew',foes:[{n:'蚜蟲',p:'aphid',hp:30,atk:4,k:'aphid',x:640,y:150},{n:'白粉病怪',p:'mildew',hp:50,atk:6,k:'mildew',x:790,y:170},{n:'蚜蟲',p:'aphid',hp:30,atk:4,k:'aphid',x:665,y:262}]}
+ autumn:{helpers:['scarecrow','cd','fire'],foeName:'惡鳥',foeIc:'bird',foes:[{n:'惡鳥',p:'bird',hp:30,atk:4,k:'bird',x:633,y:155},{n:'惡鳥',p:'bird',hp:30,atk:4,k:'bird',x:779,y:177},{n:'惡鳥老大',p:'bird',hp:50,atk:6,k:'bird',x:661,y:271}]},
+ spring:{helpers:['lady','teaoil','soda'],foeName:'蚜蟲/白粉病怪',foeIc:'mildew',foes:[{n:'蚜蟲',p:'aphid',hp:30,atk:4,k:'aphid',x:633,y:155},{n:'白粉病怪',p:'mildew',hp:50,atk:6,k:'mildew',x:779,y:177},{n:'蚜蟲',p:'aphid',hp:30,atk:4,k:'aphid',x:661,y:271}]}
 };
 let SEL=null;
 function openSelect(key){SEL={key,i:0};renderSelect();show('select')}
@@ -2083,7 +2118,7 @@ function renderSelect(){
   const k=BATTLES[SEL.key].helpers[SEL.i],h=HELP[k];
   const p=$('#cPic');p.innerHTML=pic(k);p.classList.remove('swap');void p.offsetWidth;p.classList.add('swap');
   $('#cSay').textContent=h.say;$('#cName').textContent=h.n;$('#cDesc').innerHTML=h.desc;$('#cDesc').classList.toggle('long',h.desc.replace(/<[^>]+>/g,'').length>80);
-  $('#select').dataset.h=k;$('#cTypeIc').innerHTML=TYPE_IC[h.type]||'';$('#cType').textContent=h.type;$('#cRare').textContent=h.rare;$('#cRare').style.fontSize=h.rare.length>2?'17px':'22px';$('#cRareT').textContent=h.rareT;$('#cDiff').textContent=h.diff;{const R=RARE[h.rare]||RARE.SR;$('#cStat').textContent=`血量 ${R.hp}・受到的傷害 ×${R.def}`}
+  $('#select').dataset.h=k;$('#cTypeIc').innerHTML=TYPE_IC[h.type]||'';$('#cType').textContent=h.type;$('#cRare').textContent=h.rare;$('#cRare').style.fontSize=h.rare.length>2?'17px':'22px';$('#cRareT').textContent=h.rareT;if(h.rare==='SR')$('#cRare').innerHTML='<img src="assets/ui/rare_SR.png" alt="SR" style="width:62px;height:auto;display:block">';$('#cDiff').textContent=h.diff;{const R=RARE[h.rare]||RARE.SR;$('#cStat').textContent=`血量 ${R.hp}・受到的傷害 ×${R.def}`}
 }
 let BT=null,raf=0;
 let ZONES=[[0,83,0,'沒打中…'],[83,140,.3,'差一點'],[140,272,1,'不錯！'],[272,536,1.5,'完美！'],[536,667,1,'不錯！'],[667,724,.3,'差一點'],[724,757,0,'沒打中…']];
@@ -2093,7 +2128,7 @@ const TYPE_IC={
  '光學系':'<svg viewBox="0 0 40 40"><path d="M20 4 L22.5 15 L32 8 L25 17.5 L36 20 L25 22.5 L32 32 L22.5 25 L20 36 L17.5 25 L8 32 L15 22.5 L4 20 L15 17.5 L8 8 L17.5 15Z" fill="#fff"/></svg>',
  '聲波系':'<svg viewBox="0 0 40 40"><path d="M7 17 L19 12 V28 L7 23Z" fill="#fff"/><path d="M24 15 q3 5 0 10 M28 12 q5 8 0 16 M32 10 q6 10 0 20" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
  '捕食者':'<svg viewBox="0 0 40 40"><path d="M20 20 L34 12 A15 15 0 1 0 34 28Z" fill="#fff"/></svg>',
- '守護者':'',
+ '守護者':'<svg viewBox="4 2 32 36"><path d="M20 5 L32 9.5 V19 C32 27 26.5 32.5 20 35.5 C13.5 32.5 8 27 8 19 V9.5 Z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>',
  '魔法師':'<svg viewBox="0 0 40 40"><g fill="#fff"><circle cx="20" cy="9" r="6"/><circle cx="30.5" cy="16.6" r="6"/><circle cx="26.5" cy="29" r="6"/><circle cx="13.5" cy="29" r="6"/><circle cx="9.5" cy="16.6" r="6"/></g></svg>'};
 const RARE={R:{hp:120,def:.8},SR:{hp:100,def:1},SSR:{hp:80,def:1.25}};
 // 時機條：紅、黃、綠拆成一塊塊，每出招一次就隨機換位置、綠色變窄；第 3 招起色塊還會左右滑動
@@ -2109,7 +2144,7 @@ function zoneAt(x){const v=x-(BT.off||0),p=(BT.zp||[]).find(p=>v>=p.x&&v<=p.x+p.
 function startBattle(){
   const B=BATTLES[SEL.key],hk=B.helpers[SEL.i];
   const RR=RARE[HELP[hk].rare]||RARE.SR;BT={key:SEL.key,hk,h:HELP[hk],hp:RR.hp,max:RR.hp,def:RR.def,foes:B.foes.map(f=>({...f,max:f.hp,stun:false})),tgt:0,turn:0,busy:false,t0:performance.now(),x:0};
-  $('#battle').dataset.h='pk';  // 稻草人也用 PK 版面（使用者指定，跟其他角色一樣）
+  $('#battle').dataset.h='pk';$('#battle').dataset.hk=hk;  // 稻草人也用 PK 版面（使用者指定，跟其他角色一樣）
   $('#pkIcL').innerHTML=pic(hk);$('#pkNameL').textContent=BT.h.n;$('#pkNameR').textContent=B.foeName;$('#pkIcR').innerHTML=pic(B.foeIc);
   $('#hero').innerHTML=pic(hk);$('#pkMsg').textContent='點畫面讓圓圈停下！點怪獸可以換目標';
   buildZones(0);renderBattle();show('battle');cancelAnimationFrame(raf);raf=requestAnimationFrame(ringLoop);setTimeout(()=>{if(cur==='battle')coachBattle()},700);
