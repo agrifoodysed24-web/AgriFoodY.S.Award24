@@ -2487,13 +2487,13 @@ const qEsc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 const stamps=()=>(save.stamps=save.stamps||{});
 /* 市集集章確認：工作人員輸入密碼後標記「已蓋章」，避免同一關重複蓋章；三關都蓋完可確認兌換折價券 */
 const STAFF_PIN='2026';   // 工作人員密碼，活動前可改成自己的四位數
-const MK=[{k:'farm',n:2,t:'四季麥田',sub:'第一關'},{k:'factory',n:3,t:'麵粉工廠',sub:'第二關＋找標章商品'},{k:'lab',n:4,t:'麥食實驗所',sub:'第三關＋麵食試吃'}];
+const MK=[{k:'farm',n:1,t:'四季麥田',sub:'第一關'},{k:'factory',n:2,t:'麵粉工廠',sub:'第二關＋找標章商品'},{k:'lab',n:3,t:'麥食實驗所',sub:'第三關＋麵食試吃'}];
 const mkt=()=>(save.market=save.market||{});
 let mkPending=null;
 const hm=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 function renderMkt(){const M=mkt(),all=MK.every(r=>M[r.k]);
   const row=(n,t,sub,done,stampT,act,label)=>`<div class="mkRow"><em>${n}</em><b>${t}<small>${sub}</small></b><span class="mkSt ${done?'ok':'no'}">${done?'✓ 已完成':'尚未完成'}</span>${stampT?`<span class="mkDone">${label} ${hm(stampT)}</span>`:`<button data-act="mkStamp" data-k="${act}" ${done?'':'disabled'}>工作人員${act==='redeem'?'確認兌換':'蓋章'}</button>`}</div>`;
-  $('#mkRows').innerHTML=MK.map((r,i)=>row(r.n,r.t,r.sub,nodeDone(i),M[r.k],r.k,'已蓋章')).join('')+row(6,'兌換小農折價券','三關都蓋章後到服務台',all,M.redeem,'redeem','已兌換');
+  $('#mkRows').innerHTML=MK.map((r,i)=>row(r.n,r.t,r.sub,nodeDone(i),M[r.k],r.k,'已蓋章')).join('')+row(4,'兌換小農折價券','三關都蓋章後到服務台',all,M.redeem,'redeem','已兌換');
   $('#mkPin').classList.toggle('on',!!mkPending);if(mkPending){$('#mkPinT').textContent=`工作人員密碼（${mkPending==='redeem'?'兌換':MK.find(r=>r.k===mkPending).t}）`;$('#mkPinIn').value='';setTimeout(()=>$('#mkPinIn').focus(),50)}}
 function mktDue(){const M=mkt();return MK.some((r,i)=>nodeDone(i)&&!M[r.k])}
 function mkConfirm(){if(!mkPending)return;if($('#mkPinIn').value!==STAFF_PIN){toast('密碼不對，請工作人員再輸入一次',1600);beep(180,.12);$('#mkPinIn').value='';return}
