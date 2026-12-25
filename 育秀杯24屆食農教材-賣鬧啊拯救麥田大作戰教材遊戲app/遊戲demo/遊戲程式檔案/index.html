@@ -1513,7 +1513,7 @@ try{Object.assign(save,JSON.parse(localStorage.getItem('maiNao2_save')||'{}'));O
 const SLOT_MAX=10;   // 存檔點：最多 10 個；第 11 次存檔時全部清空，只留這次（最新的）當第 1 個
 let slots=[];try{slots=JSON.parse(localStorage.getItem('maiNao2_slots')||'[]')}catch(e){}
 const storeSlots=()=>{try{localStorage.setItem('maiNao2_slots',JSON.stringify(slots))}catch(e){}};
-function saveWhere(){const L=save.lab||{};if(L.cleared)return '全部完成！';if(save.factory&&save.factory.cleared)return `第三關：圖鑑 ${(L.made||[]).length}/12`;if(save.cleared)return '第二關：麵粉工廠';return `第一關：${SEASONS[save.season||0].nm}`}
+function saveWhere(){const L=save.lab||{};if(L.cleared)return '全部完成！';if(save.factory&&save.factory.cleared)return `第三關：圖鑑 ${(L.made||[]).length}/8`;if(save.cleared)return '第二關：麵粉工廠';return `第一關：${SEASONS[save.season||0].nm}`}
 function savePoint(label){
   store();const snap={time:Date.now(),where:label||saveWhere(),data:JSON.parse(JSON.stringify(save))};
   const reset=slots.length>=SLOT_MAX;if(reset)slots=[];slots.push(snap);storeSlots();
@@ -2642,7 +2642,7 @@ const FOODS=[
  {k:'bun',n:'肉包',t:'M',tier:2,ing:['flourM','yeast','water','meat'],fact:'肉包的皮跟饅頭一樣用中筋麵粉發酵，再包進肉餡蒸熟。',hint:'像饅頭，但裡面包著肉。'},
  {k:'dumpling',n:'水餃',t:'M',tier:2,ing:['flourM','water','salt','meat'],fact:'水餃皮不加酵母，中筋麵粉加水揉出彈性，煮起來才不會破。',hint:'不用發酵的皮，包肉下水煮。'},
  {k:'pizza',n:'披薩',t:'H',tier:2,ing:['flourH','yeast','tomato','cheese'],fact:'披薩餅皮用高筋麵粉，有嚼勁又拉得開，上面鋪番茄醬和起司。',hint:'有嚼勁的餅皮，紅紅的醬，還會牽絲。'}];
-const FOOD_N=FOODS.length;
+const FOOD_N=FOODS.length;const CLEAR_N=8;const goalN=()=>labSave().cleared?FOOD_N:CLEAR_N;
 const labTier=L=>TIERS.reduce((a,t,i)=>L.made.length>=t.need?i:a,0);
 const ingOpen=(k,L)=>TIERS.findIndex(t=>t.ing.includes(k))<=labTier(L);
 const TYPEN={L:'低筋',M:'中筋',H:'高筋'};
@@ -2655,7 +2655,7 @@ function renderLab(){
   $('#rBubble').innerHTML=LB.slots.map((k,i)=>`<div class="rs ${k?'has':''}" data-slot="${i}">${k?ingImg(k):''}</div>`).join('');
   const LS=labSave();$('#cards').innerHTML=ING_ORDER.map((k,i)=>{const p=i-LB.off;const vis=p>=0&&p<6;const open=ingOpen(k,LS);const ti=TIERS.findIndex(t=>t.ing.includes(k));return open?`<button class="icard ${LB.slots.includes(k)?'used':''} ${LB.fresh&&LB.fresh.includes(k)?'fresh':''}" data-ing="${k}" style="left:${138+p*120}px;${vis?'':'opacity:0;pointer-events:none'}">${ingImg(k)}<span class="icn">${ING[k].n}</span></button>`:`<button class="icard locked" data-lock="${ti}" style="left:${138+p*120}px;${vis?'':'opacity:0;pointer-events:none'}"><img src="${AS}ui/icon_lock.svg" alt="" draggable="false" style="width:30px;height:30px">做出 ${TIERS[ti].need} 種</button>`}).join('');
   const full=LB.slots.every(Boolean);$('#ovenDoor').classList.toggle('ready',full);
-  $('#labTip').textContent=full?'材料到齊了！點烤箱開始烤':`選 4 樣材料放進對話框，再點烤箱！（圖鑑 ${labSave().made.length}/${FOOD_N}）`;
+  $('#labTip').textContent=full?'材料到齊了！點烤箱開始烤':`選 4 樣材料放進對話框，再點烤箱！（圖鑑 ${labSave().made.length}/${goalN()}）`;
   $('#bookDot').classList.toggle('on',labSave().made.some(k=>!labSave().seen.includes(k)));
 }
 $('#cards').addEventListener('click',e=>{const lk=e.target.closest('[data-lock]');if(lk){const t=TIERS[+lk.dataset.lock];toast(`圖鑑收集到 ${t.need} 種就會解鎖！（現在 ${labSave().made.length} 種）`);lk.animate([{transform:'rotate(-6deg)'},{transform:'rotate(6deg)'},{transform:'none'}],{duration:240});return}
@@ -2676,7 +2676,7 @@ async function bake(){
   LB.slots=[null,null,null,null];LB.busy=false;
   if(food){const isNew=!L.made.includes(food.k);const t0=labTier(L);if(isNew)L.made.push(food.k);const t1=labTier(L);
     LB.unlock=t1>t0?t1:0;
-    const firstClear=!L.cleared&&L.made.length>=FOOD_N;
+    const firstClear=!L.cleared&&L.made.length>=CLEAR_N;
     if(firstClear){L.cleared=true;L.stars=L.fails<=3?3:L.fails<=8?2:1}
     store();if(firstClear)savePoint('第三關完成');else if(LB.unlock)savePoint(`第三關：解鎖第 ${LB.unlock+1} 階段`);showRes(food,isNew,firstClear)}
   else{L.fails++;store();showRes(null,false,false)}
@@ -2684,7 +2684,7 @@ async function bake(){
 function showRes(food,isNew,firstClear){
   $('#resTitleL').textContent=food?`變出${food.n}了～`:'變出……黑炭了！';
   $('#resFood').src=LA+(food?'food_'+food.k:'food_burnt')+'.png';
-  $('#resNote').innerHTML=food?(isNew?`新食譜！已收進麥食圖鑑（${labSave().made.length}/${FOOD_N}）`:'這道已經在圖鑑裡了')+'　點一下畫面繼續':'這幾樣材料做不出食物，打開麥食圖鑑看看提示吧　點一下畫面繼續';
+  $('#resNote').innerHTML=food?(isNew?`新食譜！已收進麥食圖鑑（${labSave().made.length}/${firstClear?CLEAR_N:goalN()}）`:'這道已經在圖鑑裡了')+'　點一下畫面繼續':'這幾樣材料做不出食物，打開麥食圖鑑看看提示吧　點一下畫面繼續';
   $('#resDot').classList.toggle('on',labSave().made.some(k=>!labSave().seen.includes(k)));
   show('labRes');const fe=$('#resFood'),fxB=$('#resFxB'),fxF=$('#resFxF'),fl=$('#resFlash');fe.classList.remove('pop','magic');fl.classList.remove('go');fxB.innerHTML='';fxF.innerHTML='';void fe.offsetWidth;
   if(food&&!RM){
@@ -2702,7 +2702,7 @@ function showRes(food,isNew,firstClear){
 $('#labRes').addEventListener('click',e=>{if(e.target.closest('[data-act]'))return;labAfterRes()});
 function labAfterRes(){if(LB&&LB.firstClear){LB.firstClear=false;const L=labSave();
   runQuiz('lab',()=>{$('#resTitle').textContent='第三關　麥食實驗所　完成！';$('#resStars').innerHTML=[1,2,3].map(k=>`<b class="${k<=L.stars?'on':''}">★</b>`).join('');
-  $('#resTxt').innerHTML=`${resStamp('lab')}麥食圖鑑 ${FOOD_N} 種全部收集完成！<br>低筋、中筋、高筋麵粉，你都會用了。`;G=null;LB.toMap=true;ov('resOv',true)});return}
+  $('#resTxt').innerHTML=`${resStamp('lab')}成功做出 ${CLEAR_N} 種麥食，第三關通關！<br>低筋、中筋、高筋麵粉，你都會用了。`;G=null;LB.toMap=true;ov('resOv',true)});return}
   renderLab();show('lab');if(LB&&LB.unlock){const t=LB.unlock;LB.unlock=0;setTimeout(()=>showUnlock(t),350)}}
 function showUnlock(t){const ks=TIERS[t].ing;LB.fresh=ks;const i0=ING_ORDER.indexOf(ks[0]);LB.off=Math.max(0,Math.min(i0,ING_ORDER.length-6));renderLab();
   $('#unlockCards').innerHTML=ks.map((k,i)=>`<div class="ucard" style="animation-delay:${200+i*140}ms">${ingImg(k)}<span>${ING[k].n}</span></div>`).join('');
