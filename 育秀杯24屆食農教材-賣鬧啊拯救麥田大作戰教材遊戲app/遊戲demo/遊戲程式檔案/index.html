@@ -1557,7 +1557,7 @@ function coachField(){const t=G.tasks[G.ti];if(!t)return;const was=G.paused;G.pa
    {t:()=>$(`#tools [data-tool="${t.tool}"]`),txt:`第一次下田！先點下面的「<b>${TOOLS[t.tool].n}</b>」工具。`,hand:ctr,bub:'above'},
    {t:()=>$(`[data-plot="${Math.max(0,pi)}"]`),txt:'再點<b>田地</b>，這塊田的工作就完成了。發亮的田都要做到喔！',hand:ctr},
    {t:'#dial',pad:0,txt:'左下角的<b>四季輪盤</b>是時間，箭頭轉完之前要把工作做完！',bub:'above',bx:220},
-   {t:'#hintBub',txt:'不知道要做什麼，就點<b>小麥的對話框</b>，他會告訴你。',hand:ctr}],()=>{G.paused=was});
+   {t:'#hintBub',txt:'不知道要做什麼，就點<b>阿麥的對話框</b>，他會告訴你。',hand:ctr}],()=>{G.paused=was});
 }
 function coachBattle(){const g=()=>[...$$('#mzw i')].find(i=>/34, 161, 97|22a161/.test(i.style.background));
   coach('battle',[
@@ -1738,7 +1738,7 @@ function wheatRow(y,n,col='#e3a92e',stem='#b98a2c'){let s='';for(let i=0;i<n;i++
 const scenes=[
  {t:'這是阿麥伯的麥田。每年秋天播種，一路照顧到收成，田裡裝滿了一家人的回憶。',a:()=>`<rect width="956" height="440" fill="#f5ebcf"/><circle cx="800" cy="90" r="50" fill="#f5c94a"/><path d="M0 250 Q478 190 956 250 V440 H0Z" fill="#e8c862"/>${wheatRow(400,60)}${person(420,280,'#d9d9d9',true,1.2)}${wheatRow(440,50)}`},
  {t:'可是有一天，阿麥伯突然生病住院了……',a:()=>`<rect width="956" height="440" fill="#f3f3f3"/><rect x="250" y="80" width="456" height="290" rx="10" fill="#fff" stroke="#000" stroke-width="5"/><rect x="453" y="110" width="50" height="120" fill="#ee5757"/><rect x="418" y="145" width="120" height="50" fill="#ee5757"/><rect x="290" y="260" width="376" height="56" rx="16" fill="#d9d9d9" stroke="#000" stroke-width="4"/>${person(350,268,'#d9d9d9',false,.75)}`},
- {t:'阿麥伯留下一封信：「這塊田是我們家的寶貝，拜託你，替我守住它。」',a:()=>`<rect width="956" height="440" fill="#8c8c8c"/><g transform="rotate(-4 478 220)"><rect x="268" y="40" width="420" height="340" rx="8" fill="#fff" stroke="#000" stroke-width="4"/>${[0,1,2,3,4].map(i=>`<line x1="300" x2="656" y1="${110+i*50}" y2="${110+i*50}" stroke="#d9d9d9" stroke-width="3"/>`).join('')}<text x="306" y="100" font-size="28" font-weight="700">給小麥：</text><text x="306" y="190" font-size="24">麥田就拜託你了。</text><text x="306" y="290" font-size="24">要好好照顧它喔！</text><text x="540" y="360" font-size="22">— 阿麥伯</text></g>`},
+ {t:'阿麥伯留下一封信：「這塊田是我們家的寶貝，拜託你，替我守住它。」',a:()=>`<rect width="956" height="440" fill="#8c8c8c"/><g transform="rotate(-4 478 220)"><rect x="268" y="40" width="420" height="340" rx="8" fill="#fff" stroke="#000" stroke-width="4"/>${[0,1,2,3,4].map(i=>`<line x1="300" x2="656" y1="${110+i*50}" y2="${110+i*50}" stroke="#d9d9d9" stroke-width="3"/>`).join('')}<text x="306" y="100" font-size="28" font-weight="700">給阿麥：</text><text x="306" y="190" font-size="24">麥田就拜託你了。</text><text x="306" y="290" font-size="24">要好好照顧它喔！</text><text x="540" y="360" font-size="22">— 阿麥伯</text></g>`},
  {t:'小麥決定回到田裡！從秋天開始，守護阿麥伯的麥田吧！',a:()=>`<rect width="956" height="440" fill="#f5ebcf"/><circle cx="140" cy="100" r="54" fill="#e0915a"/><path d="M0 270 Q478 220 956 270 V440 H0Z" fill="#cfe0a8"/>${[0,1].map(r=>[0,1,2].map(c=>`<rect x="${560+c*110}" y="${280+r*70}" width="100" height="60" rx="6" fill="#8b5a3c" stroke="#000" stroke-width="3"/>`).join('')).join('')}${person(330,290,'#f5c94a',false,1.4)}`}
 ];
 let opIdx=0,opTimer=null,opType=null;
@@ -1810,7 +1810,7 @@ function starTo(host,x,y,tx,ty,delay,onHit){
    換頁：道具卡、對話框倒下 → 換內容 → 再彈起；說話的人跳一下
    結束：所有紙卡倒下 → 整本書躺平放大 → 接平面遊戲 */
 const POP=AS+'popup/';
-const SPK={yong:'阿勇伯',mai:'小麥'};
+const SPK={yong:'阿勇伯',mai:'阿麥'};
 const PB_THEME={
  intro:{bg:'#eaf3ff',cover:'#3e6fb0',gr:'#b6d38a',title:'阿勇麵粉坊',sub:'小麥是什麼？',icon:POP+'yong.png'},
  autumn:{bg:'#f8e6c8',cover:'#d9763f',gr:'#d9a66a',title:'秋天',sub:'播種的季節・11 月（立冬・小雪）',icon:AS+'season/dial_autumn.svg'},
@@ -1824,7 +1824,7 @@ const STAGE_N={stage_01_sowing:'播種期',stage_02_emergence:'出苗期',stage_
 // 對話腳本：sp 說話的人、t 台詞、prop 前面立起來的卡（生育期或道具）、title 這頁有季節大標題
 const TALK={
  intro:[
-  {sp:'yong',title:1,t:'欸！你就是剛從都市回來的<b>小麥</b>吧？阿麥伯常常提起你！我是<b>阿勇伯</b>，在村口開了這間麵粉坊，專門跟台灣小農收麥子來磨麵粉。'},
+  {sp:'yong',title:1,t:'欸！你就是剛從都市回來的<b>阿麥</b>吧？阿麥伯常常提起你！我是<b>阿勇伯</b>，在村口開了這間麵粉坊，專門跟台灣小農收麥子來磨麵粉。'},
   {sp:'mai',t:'阿勇伯好！阿麥伯住院了，我想幫他顧好麥田……可是我連小麥到底是什麼都不太懂。'},
   {sp:'yong',prop:'prop_plant',t:'別擔心，我來教你！小麥跟稻米是親戚，都是<b>禾本科</b>植物。我們吃的是它的種子，也就是<b>麥粒</b>。小麥、稻米、玉米，合稱世界<b>三大穀物</b>。'},
   {sp:'yong',prop:'prop_grain',t:'一粒麥子有三個部分：外面的<b>麩皮</b>、裡面白白的<b>胚乳</b>、還有會長成新芽的<b>胚芽</b>。白麵粉主要是磨胚乳，連麩皮、胚芽一起磨，就是<b>全麥麵粉</b>。'},
@@ -1902,12 +1902,12 @@ function popBook(theme,onEnd){
     PB.sc=[pbLayer('scTrees',9.6,238,981,388.3,im(`scene_${T.scene||theme}_trees.svg`)),
            pbLayer('scGround',0,250,1000,84,im(`scene_${T.scene||theme}_ground.svg`)),
            pbLayer('scField',428,300,404,140,im(`scene_${T.scene||theme}_field.svg`)),
-           pbLayer('scMai',196,330,150,228,im('../characters/mai_farm.png','小麥')),
+           pbLayer('scMai',196,330,150,228,im('../characters/mai_farm.png','阿麥')),
            pbLayer('scCrop',470,360,312,70,im(`scene_${T.scene||theme}_crop.svg`))];
   }else if(sn.layers){   // 開頭阿勇伯麵粉坊：照使用者 Frame_70（店名和房子同一張、星星，加白邊；小麥）
-    PB.sc=sn.layers.map(o=>L(o.c,o,o.f?im(o.f+'.png'):im('../characters/mai_farm.png','小麥')));
+    PB.sc=sn.layers.map(o=>L(o.c,o,o.f?im(o.f+'.png'):im('../characters/mai_farm.png','阿麥')));
   }else PB.sc=[L('scTrees',sn.trees,im(sn.trees.f+'.png')),L('scGround',sn.hills,im(sn.hills.f+'.png')),
-         L('scField',sn.field,im(sn.field.f+'.png')),L('scMai',sn.boy,im('../characters/mai_farm.png','小麥'))];   // PB.sc 由後往前排：樹→山丘→田→小麥（立起時反過來，前面的先立）
+         L('scField',sn.field,im(sn.field.f+'.png')),L('scMai',sn.boy,im('../characters/mai_farm.png','阿麥'))];   // PB.sc 由後往前排：樹→山丘→田→小麥（立起時反過來，前面的先立）
   // 第 2 跨頁：白板對話（白板、兩側角色、對話框）
   PB.board=pbLayer('wbl',232,250,542,388,`<div class="wb"><div class="wbLeg l"></div><div class="wbLeg r"></div><div class="wbFrame"><div class="wbSurf"><div class="wbCont" id="wbCont"></div></div></div>
      <div class="wbTray"><button class="pbArr" data-act="pbPrev" aria-label="上一頁">←</button><div id="pbDots"></div><button class="pbArr" data-act="pbNext" id="pbNextB" aria-label="下一頁">→</button></div></div>`);
